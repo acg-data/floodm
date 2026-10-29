@@ -71,10 +71,10 @@ The mobile preview is hosted on Cloudflare Workers at https://floodmitigators-pr
 
 ```sh
 npm run build:preview
-npx wrangler deploy --name floodmitigators-preview --assets ./dist --compatibility-date 2026-10-28
+npx wrangler deploy --config wrangler.preview.jsonc
 ```
 
-The preview build adds `noindex` to every page while retaining the approved floodmitigators.com canonicals. Use the normal `npm run build` for production. Publishing the preview is currently manual; pushing this branch does not deploy it automatically.
+The preview build adds `noindex` to every page while retaining the approved floodmitigators.com canonicals. The preview config enables the nearest language-specific `404.html` for missing routes. Use the normal `npm run build` for production. Publishing the preview is currently manual; pushing this branch does not deploy it automatically.
 
 Both builds run the SEO contract automatically. `npm run seo:production` or `npm run seo:staging` rechecks the matching existing build. The audit covers metadata, canonicals, language alternatives, sitemap entries, links, image files and legacy redirects; it treats error and utility pages according to their intentional indexing policy. See [the mobile/SEO audit](docs/seo-mobile-audit.md) for results and limits.
 

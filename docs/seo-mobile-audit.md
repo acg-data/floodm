@@ -21,6 +21,7 @@ The 110 built HTML files comprise 108 normal pages and two error documents. Four
 
 - Shortened 42 Spanish search descriptions and kept social descriptions consistent with them. The audit's title/description length ranges are editorial checks, not Google's ranking thresholds.
 - Removed misleading canonical and language-alternate metadata from both 404 documents. Their language links return to the appropriate home pages.
+- Configured the Cloudflare test deployment to serve the nearest English or Spanish error document with HTTP 404 for unknown URLs, replacing its previous blank 404 response. [Cloudflare static-site routing](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
 - Checked the existing WordPress sitemap's fourteen page URLs against retained URLs or direct redirects. Added the missing legacy flood-guide redirect and compatibility redirects for the old sitemap paths.
 - Added `scripts/seo-audit.mjs` to both build modes. It checks metadata uniqueness, H1s, document language, responsive viewport, canonicals, reciprocal English/Spanish alternatives, sitemap membership, internal links/fragments, reachability, JSON-LD syntax, image dimensions/files and indexing rules.
 - Added an editorial inventory gate: production builds reject new routes that are absent from the plan or are still proposed. Existing pages remain available; proposed expansion pages are not published.
@@ -36,8 +37,9 @@ Lighthouse 13.6.0, Chromium headless, mobile emulation:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prior deployed test site | 99 | 100 | 100 | 69 | 1.5s | 90ms | 0 |
 | Updated production build, localhost | 98 | 100 | 100 | 100 | 1.9s | 0ms | 0 |
+| Final deployed test site | 100 | 100 | 100 | 69 | 1.3s | 0ms | 0 |
 
-These are individual laboratory runs on different origins, not a controlled speed comparison or field Core Web Vitals. Runtime and network variation affect scores. The earlier public SEO score reflects intentional noindex protection. Production metadata was tested using the production build; the public test deployment must retain noindex. [Lighthouse documentation](https://developer.chrome.com/docs/lighthouse/overview/).
+These are individual laboratory runs, not a controlled speed comparison or field Core Web Vitals. Runtime, origin and network variation affect scores. Both public SEO scores reflect intentional noindex protection; the final public run's only failed SEO item is the indexing block. Production metadata was tested using the production build; the public test deployment must retain noindex. [Lighthouse documentation](https://developer.chrome.com/docs/lighthouse/overview/).
 
 The smallest generated variants total about 219 KB versus 2.30 MB for their corresponding master files. This measures those image variants only; it is not a claim that total page transfer or load time fell by 90%.
 
@@ -54,3 +56,9 @@ When the main domain is switched to this site, use the normal production build, 
 See [the Houston 250-page proposal](houston-250-page-plan.md), [CSV inventory](../seo/page-plan.csv) and [JSON inventory](../seo/page-plan.json). The target is **250 total content URLs: 125 English and 125 Spanish**. New local pages need distinct useful information and verified evidence; proposed case studies are placeholders in the plan, never fabricated completed jobs.
 
 Detailed generated test reports and browser screenshots are under the ignored `qa-bilingual/seo-mobile/` folder. Reproduce the build checks with `npm run build` or `npm run build:preview`; use `npm run qa:home`, `npm run qa:spanish` and `node scripts/qa.mjs` for browser checks.
+
+## Deployment verification
+
+The update is deployed at [the Workers test site](https://floodmitigators-preview.justin-b75.workers.dev), version `58d5dbe9-b956-4866-9b0a-069163147e86`. Live checks confirmed matching built HTML in both languages, the culvert image and form option, phone navigation, all house view/basement/next/reset/selection controls, direct legacy redirects, language-specific HTTP 404 responses and the one-year cache header for hashed delivery images.
+
+GitHub rejected the push with HTTP 403 and “Your account is suspended.” Changes are committed locally; the Cloudflare deployment succeeded independently. Repository synchronization remains unresolved until GitHub access is restored.

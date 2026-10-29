@@ -1,0 +1,9 @@
+{
+  // Explicitly scoped to the existing Workers test site.
+  "name": "floodmitigators-preview",
+  "compatibility_date": "2026-10-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
