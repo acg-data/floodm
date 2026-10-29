@@ -1,5 +1,7 @@
 # Interactive house and shorter home page
 
+Historical record of the first shortened homepage. The user's subsequent feedback restores the basement and replaces the partial route controls; see [the current repair record](interactive-house-repair.md) for the shipped house component, assets and prompts.
+
 The user approved the shorter version on October 29, 2026. Preserve the established navy/blue/ice identity, hero and compact credentials. Replace the previous house/benefits band with the supplied house reference edited into a calm, unlabelled post-rain scene. Six native-button hotspots reveal one drainage explanation at a time; an optional SVG route is explicitly illustrative. Support touch, keyboard navigation, reduced motion and a readable no-JavaScript fallback in English and Spanish.
 
 Home keeps: hero/estimate, four credentials, interactive house, four service cards, Google review excerpts, collapsed Google location widget, three-step process, four FAQs and final contact action. Full credentials/company story remain on About, work photographs on Our Work, aftercare on Warranty & Care, calculator on its dedicated page, and guides on Resources. The complete rainfall chart and sourced facts now have a dedicated resource page. The removed basement/cutaway is not replaced with a fictional underground room.

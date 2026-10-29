@@ -1,46 +1,25 @@
-// Percent positions on the edited, uncropped 2:1 house image.
-// Routes are illustrative connections, not an engineered installation plan.
-export const homeDrainageSpots = [
-  {
-    title: 'Roof runoff', x: 31.6, y: 29,
-    problem: 'An overflowing gutter drops roof water beside the house instead of carrying it to a downspout.',
-    solution: 'Check the gutter and downspout, then give the collected water a clear discharge route away from the slab.',
-    href: '/downspout-catch-basin-houston/', link: 'Explore downspout drainage',
-    route: 'M316 290 L340 495 Q340 540 400 550 L610 570 Q730 580 810 710 L920 825',
-  },
-  {
-    title: 'Water at the foundation', x: 40.2, y: 54,
-    problem: 'A downspout ending at the wall concentrates rainwater right beside the foundation.',
-    solution: 'A solid drain line can carry roof runoff to a suitable outlet. We check the slope and discharge point in person.',
-    href: '/downspout-catch-basin-houston/', link: 'See downspout solutions',
-    route: 'M402 540 Q440 585 535 595 L710 650 Q820 700 920 825',
-  },
-  {
-    title: 'Low spots in the lawn', x: 22.5, y: 79,
-    problem: 'Water settles in a low area and leaves the lawn soggy long after the rain stops.',
-    solution: 'Grading, a surface inlet or a French drain may help, depending on where the water starts and where it can leave.',
-    href: '/french-drain-installation-houston/', link: 'Explore yard and French drains',
-    route: 'M225 790 Q335 860 510 840 L745 825 L920 825',
-  },
-  {
-    title: 'Water trapped in planting beds', x: 53, y: 57,
-    problem: 'Bed edging and low soil can hold water against plants and along the house.',
-    solution: 'Adjust the surface drainage and create a path out of the bed, with an inlet where the site calls for one.',
-    href: '/grading-drainage-houston/', link: 'See grading and runoff solutions',
-    route: 'M530 570 Q590 620 685 650 Q810 715 920 825',
-  },
-  {
-    title: 'Pooling on the patio', x: 14.3, y: 44,
-    problem: 'Rainwater stays on the paving instead of flowing away from the places you walk and gather.',
-    solution: 'A channel drain or a change in grading can collect surface water and carry it toward an appropriate outlet.',
-    href: '/channel-drain-houston/', link: 'Explore channel and surface drains',
-    route: 'M143 440 Q190 525 285 555 Q340 570 375 625 L510 755 Q665 820 920 825',
-  },
-  {
-    title: 'A blocked surface drain', x: 91, y: 64,
-    problem: 'Leaves, mulch and sediment cover the inlet and slow the escape of water from the driveway.',
-    solution: 'Clear the inlet and check the line and outlet. Cleaning or hydro jetting may restore flow if the blockage is deeper.',
-    href: '/drain-cleaning-services-houston/', link: 'See drain cleaning and maintenance',
-    route: 'M910 640 Q940 720 920 825',
-  },
-] as const;
+// Coordinates are percentages on the two complete 2:1 cutaway illustrations.
+export type HouseView = 'problems' | 'system';
+export type HouseSpot = { title:string; x:number; y:number; zone:'outside'|'basement'; problem:string; solution:string; href:string; link:string };
+export const homeDrainageSpots: HouseSpot[] = [
+ {title:'Overflowing gutters',x:31.6,y:27,zone:'outside',problem:'Roof water spills over the gutter and lands beside the wall.',solution:'Check the gutter and downspout, then carry collected roof water away from the foundation.',href:'/downspout-catch-basin-houston/',link:'Explore downspout drainage'},
+ {title:'Downspout at the foundation',x:34.5,y:50,zone:'outside',problem:'The downspout ends next to the house, concentrating runoff at the foundation.',solution:'Connect the downspout to a suitable discharge route instead of leaving the water at the wall.',href:'/downspout-catch-basin-houston/',link:'See downspout solutions'},
+ {title:'Ground slopes toward the home',x:26.6,y:53.5,zone:'outside',problem:'The surface directs rainwater back toward the house instead of away from it.',solution:'Assess the grading and available outlet together before reshaping the surface or adding a drain.',href:'/grading-drainage-houston/',link:'Explore grading and runoff'},
+ {title:'Water trapped in planting beds',x:53.5,y:55,zone:'outside',problem:'Edging and low soil hold water around plants and along the house.',solution:'Give the bed a surface drainage path and collect water where the site needs an inlet.',href:'/grading-drainage-houston/',link:'See grading solutions'},
+ {title:'Low spots in the lawn',x:22.7,y:77,zone:'outside',problem:'Rainwater settles in the low part of the lawn and keeps the soil wet.',solution:'A surface inlet, French drain or grading change may help, depending on the source and the outlet.',href:'/french-drain-installation-houston/',link:'Explore yard and French drains'},
+ {title:'Pooling on the patio',x:16.4,y:43,zone:'outside',problem:'Water stays on the patio instead of moving off the paving.',solution:'A channel drain or a grading adjustment can collect surface water and direct it toward an appropriate outlet.',href:'/channel-drain-houston/',link:'Explore channel drains'},
+ {title:'Blocked surface drain',x:91.8,y:60.8,zone:'outside',problem:'Leaves and debris cover the driveway inlet and slow the escape of surface water.',solution:'Clear the inlet and inspect the connected line and outlet; a deeper blockage may need cleaning or hydro jetting.',href:'/drain-cleaning-services-houston/',link:'See drain cleaning'},
+ {title:'Soil erosion from runoff',x:88.1,y:73.8,zone:'outside',problem:'Concentrated runoff washes soil away near the paving and foundation edge.',solution:'Manage the source, surface flow and discharge point together so water is not released onto vulnerable soil.',href:'/grading-drainage-houston/',link:'Explore runoff management'},
+ {title:'Water through foundation cracks',x:59,y:76.3,zone:'basement',problem:'The cutaway shows water entering through a crack in a below-ground wall.',solution:'An assessment should distinguish exterior drainage from a separate foundation or waterproofing issue.',href:'/contact/',link:'Talk through the water entry'},
+ {title:'Seepage at the wall-floor joint',x:55.8,y:84,zone:'basement',problem:'Water enters where the below-ground wall meets the floor.',solution:'Look at the water outside the wall, the foundation condition, collection drainage and discharge route together.',href:'/contact/',link:'Request an onsite assessment'},
+ {title:'Basement flooding',x:72,y:89,zone:'basement',problem:'Water has collected across the basement floor in this illustrative cutaway.',solution:'Trace where it enters, how it can be collected and whether a pump is needed to reach an appropriate outlet.',href:'/sump-pump-installation-houston/',link:'Explore sump pump systems'},
+];
+export const homeDrainageSystem: HouseSpot[] = [
+ {title:'Roof water collection',x:39.5,y:54.5,zone:'outside',problem:'Gutters and downspouts collect roof runoff before it spills beside the house.',solution:'Solid conveyance pipe carries collected roof water away from the foundation.',href:'/downspout-catch-basin-houston/',link:'See downspout drainage'},
+ {title:'Surface collection points',x:87,y:64,zone:'outside',problem:'A surface inlet and driveway channel catch water from the lawn and paving.',solution:'Keep grates clear and connect collection points to a designed line and outlet.',href:'/channel-drain-houston/',link:'See surface and channel drains'},
+ {title:'Foundation perimeter drain',x:49,y:84,zone:'basement',problem:'The exposed gravel trench and perforated pipe illustrate collection outside the below-ground wall.',solution:'A perimeter drain needs a suitable route to discharge, with a pump where gravity alone cannot do the job.',href:'/french-drain-installation-houston/',link:'Explore collection drainage'},
+ {title:'Sump basin and pump',x:58.5,y:84,zone:'basement',problem:'The low collection basin holds water for the pump to lift.',solution:'The pump sends collected water into the discharge line. Capacity, controls and maintenance depend on the site.',href:'/sump-pump-installation-houston/',link:'Explore sump pump systems'},
+ {title:'Solid discharge line',x:76,y:92,zone:'basement',problem:'The discharge pipe carries water away after collection or pumping.',solution:'The line needs a clear, appropriate outlet so collected water is not sent back toward the house.',href:'/downspout-catch-basin-houston/',link:'Explore drainage connections'},
+ {title:'Drainage outlet',x:90,y:95,zone:'outside',problem:'The system ends at a discharge point away from the foundation.',solution:'We check the actual elevation, outlet conditions and site requirements before choosing where water can leave.',href:'/contact/',link:'Plan an onsite assessment'},
+ {title:'Grading and ongoing care',x:21,y:54,zone:'outside',problem:'The surface and the buried system need to work together after installation.',solution:'Maintain the surface flow path, clear inlets and check the pump, lines and outlet as part of ongoing care.',href:'/warranty-and-care/',link:'See warranty and ongoing care'},
+];

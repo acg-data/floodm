@@ -1,72 +1,159 @@
 ---
-import { homeDrainageSpots as spots } from '../data/home-drainage-spots';
+import { homeDrainageSpots, homeDrainageSystem } from '../data/home-drainage-spots';
+const views = [
+ {id:'problems', title:'Water problems', spots:homeDrainageSpots, image:'houston-drainage-problems-v2', alt:'Brick home with roof runoff, pooled water and a full basement cutaway showing cracks, seepage and a flooded floor', heading:'11 places water can get in', intro:'Explore the yard, roof and basement. Choose an area or tap a marker to see the issue up close.', label:'Choose a water problem'},
+ {id:'system', title:'Complete drainage system', spots:homeDrainageSystem, image:'houston-drainage-system-v2', alt:'Same home and basement cutaway with gutters, surface inlets, buried collection pipes, a sump pump, discharge line and outlet exposed', heading:'See how the system connects', intro:'Follow water from the roof and surface inlets to collection pipes, the pump and the outlet away from the house.', label:'Choose a system part'}
+];
 ---
 <section class="section interactive-home" id="home-drainage" aria-labelledby="homeDrainageH" data-home-house>
-  <div class="wrap">
-    <div class="home-tour-heading">
-      <div><h2 id="homeDrainageH">Where does the water<br>go at your home?</h2><p>Start with the places it collects. See what may help.</p></div>
-      <button class="house-route-toggle house-enhanced" type="button" aria-pressed="false" data-house-route-toggle><svg aria-hidden="true"><use href="#i-drop"/></svg><span data-route-off>Show a drainage route</span><span data-route-on hidden>Hide the drainage route</span></button>
-    </div>
-    <figure class="home-tour-figure">
-      <div class="home-tour-photo">
-        <img src="/assets/photos/houston-drainage-home-1600.webp" srcset="/assets/photos/houston-drainage-home-800.webp 800w, /assets/photos/houston-drainage-home-1600.webp 1600w" sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1180px) calc(100vw - 64px), 1116px" width="1600" height="800" alt="Illustrative brick home after rain, with pooling in the lawn, wet planting beds, roof runoff and a leaf-blocked driveway drain" loading="lazy" decoding="async">
-        <svg class="home-tour-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" data-house-route data-route-visible="false">
-          {spots.map((spot, i) => <g data-house-route-path={i} data-route-selected={String(i === 0)}><path class="route-underlay" d={spot.route}/><path class="route-flow" d={spot.route}/><circle cx="920" cy="825" r="10"/></g>)}
-        </svg>
-        <div class="home-hotspots house-enhanced" role="tablist" aria-label="Explore six drainage trouble spots">
-          {spots.map((spot, i) => <button type="button" class="home-hotspot" role="tab" id={`home-spot-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`home-spot-panel-${i}`} aria-label={`${i + 1}. ${spot.title}`} tabindex={i === 0 ? 0 : -1} style={`--spot-x:${spot.x}%;--spot-y:${spot.y}%`} data-house-spot={i}><span aria-hidden="true">{i + 1}</span></button>)}
-        </div>
-      </div>
-      <figcaption><span>AI-edited illustration · not a customer project.</span><span class="house-instruction house-enhanced">Tap a number to explore.</span></figcaption>
-    </figure>
-    <p class="home-route-note" data-house-route-note hidden>Illustrative route only. We confirm the slope, outlet and system design onsite.</p>
-    <div class="home-spot-panels" aria-live="polite" aria-atomic="true">
-      {spots.map((spot, i) => <div class="home-spot-panel" id={`home-spot-panel-${i}`} role="tabpanel" aria-labelledby={`home-spot-${i}`} tabindex="0" data-house-panel={i}>
-        <div><h3>{spot.title}</h3><p>{spot.problem}</p></div>
-        <div><p><strong>What may help:</strong> {spot.solution}</p><a class="link-arrow" href={spot.href}>{spot.link}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-      </div>)}
-    </div>
-    <div class="home-tour-bottom">
-      <div class="home-tour-paging house-enhanced"><button type="button" data-house-prev aria-label="Previous drainage spot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span aria-hidden="true"><span data-house-current>1</span> / {spots.length}</span><button type="button" data-house-next aria-label="Next drainage spot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-      <a class="link-arrow" href="/runoff-calculator/">How much water leaves your roof? <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+ <div class="wrap">
+  <div class="home-tour-heading"><h2 id="homeDrainageH">Where does the water<br>go at your home?</h2><p>Explore the whole home, above and below ground.</p></div>
+  <div class="house-view-switch house-enhanced" role="group" aria-label="House illustration view">
+   {views.map((view,i)=><button type="button" data-house-view={view.id} aria-pressed={i===0} aria-controls={'house-view-'+view.id}>{view.title}</button>)}
   </div>
+  <div class="house-load-status house-enhanced" role="status" aria-live="polite">
+   <span data-house-loading hidden>Loading the house view…</span>
+   <span data-house-error hidden>The picture could not load. <button type="button" data-house-retry>Try again</button> or <a data-house-image-link href="/assets/photos/houston-drainage-system-v2-1600.webp">open the illustration</a>.</span>
+  </div>
+  <div class="house-stage" data-house-stage>
+   {views.map(view=><div class="house-view" id={'house-view-'+view.id} data-house-group={view.id}>
+    <figure class="home-tour-figure">
+     <div class="home-tour-photo" data-house-viewport>
+      <div class="house-scene" data-house-scene>
+       <img src={'/assets/photos/'+view.image+'-1600.webp'} srcset={'/assets/photos/'+view.image+'-800.webp 800w, /assets/photos/'+view.image+'-1600.webp 1600w'} sizes="(max-width:900px) calc(100vw - 32px), 800px" width="1600" height="800" alt={view.alt} loading="eager" decoding="async" data-house-image>
+       <div class="home-hotspots house-enhanced" role="group" aria-label={view.label}>
+        {view.spots.map((spot,i)=><button type="button" class="home-hotspot" aria-pressed="false" aria-label={(i+1)+'. '+spot.title} aria-controls={'house-'+view.id+'-detail'} data-house-spot={i} data-x={spot.x} data-y={spot.y} data-zone={spot.zone} style={'left:'+spot.x+'%;top:'+spot.y+'%'}><span aria-hidden="true">{i+1}</span></button>)}
+       </div>
+      </div>
+      <span class="house-photo-label house-enhanced" data-house-photo-label>{view.title}</span>
+     </div>
+     <figcaption>AI-edited illustration · not a customer project. Site-specific drainage design varies.</figcaption>
+    </figure>
+    <div class="house-detail">
+     <div class="house-selection house-enhanced">
+      <label for={'house-select-'+view.id}>{view.label}</label>
+      <select id={'house-select-'+view.id} data-house-select><option value="">Whole home overview</option>{view.spots.map((spot,i)=><option value={i}>{i+1}. {spot.title}</option>)}</select>
+      <div class="house-control-row">
+       <div class="home-tour-paging"><button type="button" data-house-prev aria-label="Previous area"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span data-house-count>—</span><button type="button" data-house-next aria-label="Next area"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+       <button type="button" class="house-text-button" data-house-basement>Basement close-up</button>
+      </div>
+     </div>
+     <div class="house-explanation" id={'house-'+view.id+'-detail'} aria-live="polite" aria-atomic="true">
+      <div data-house-overview><h3>{view.heading}</h3><p>{view.intro}</p></div>
+      {view.spots.map((spot,i)=><div class="home-spot-panel" data-house-panel={i}><h3>{spot.title}</h3><p>{spot.problem}</p><p>{spot.solution}</p><a class="link-arrow" href={spot.href}>{spot.link}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>)}
+     </div>
+     <button class="house-text-button house-reset house-enhanced" type="button" data-house-reset>Show the whole home</button>
+    </div>
+   </div>)}
+  </div>
+  <div class="home-tour-bottom"><p>We check the source, slope and outlet onsite.</p><a class="link-arrow" href="/runoff-calculator/">How much water leaves your roof? <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+ </div>
 </section>
 <script>
-  document.querySelectorAll<HTMLElement>('[data-home-house]').forEach(root => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-house-spot]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-house-panel]')];
-    const paths = [...root.querySelectorAll<SVGGElement>('[data-house-route-path]')];
-    let selected = 0;
-    function select(index: number, focus = false) {
-      selected = (index + tabs.length) % tabs.length;
-      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === selected)); tab.tabIndex = i === selected ? 0 : -1; });
-      panels.forEach((panel, i) => { panel.hidden = i !== selected; });
-      paths.forEach((path, i) => { path.setAttribute('data-route-selected', String(i === selected)); });
-      root.querySelector('[data-house-current]')!.textContent = String(selected + 1);
-      if (focus) tabs[selected].focus({ preventScroll: true });
-    }
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', event => {
-        const offset = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 0;
-        if (!offset && !['Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        select(event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : selected + offset, true);
-      });
+ document.querySelectorAll<HTMLElement>('[data-home-house]').forEach(root=>{
+  const groups=[...root.querySelectorAll<HTMLElement>('[data-house-group]')];
+  const viewButtons=[...root.querySelectorAll<HTMLButtonElement>('[data-house-view]')];
+  const stage=root.querySelector<HTMLElement>('[data-house-stage]')!;
+  const loading=root.querySelector<HTMLElement>('[data-house-loading]')!;
+  const error=root.querySelector<HTMLElement>('[data-house-error]')!;
+  let active='problems', requested=active, sequence=0;
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n));
+  function reveal(){
+   if(matchMedia('(max-width:900px)').matches) stage.scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
+  }
+  groups.forEach(group=>{
+   const state={selected:null as number|null,zoom:1,tx:0,ty:0};
+   const viewport=group.querySelector<HTMLElement>('[data-house-viewport]')!;
+   const scene=group.querySelector<HTMLElement>('[data-house-scene]')!;
+   const pins=[...group.querySelectorAll<HTMLButtonElement>('[data-house-spot]')];
+   const panels=[...group.querySelectorAll<HTMLElement>('[data-house-panel]')];
+   const select=group.querySelector<HTMLSelectElement>('[data-house-select]')!;
+   const overview=group.querySelector<HTMLElement>('[data-house-overview]')!;
+   const image=group.querySelector<HTMLImageElement>('[data-house-image]')!;
+   const overviewSizes=image.sizes;
+   function positionPins(){
+    const {width,height}=viewport.getBoundingClientRect();if(!width)return;
+    const placed:{x:number;y:number}[]=[];
+    const ordered=[...pins].sort((a,b)=>Number(b.dataset.houseSpot===String(state.selected))-Number(a.dataset.houseSpot===String(state.selected)));
+    ordered.forEach(pin=>{
+     let x=(state.tx+Number(pin.dataset.x)/100*state.zoom)*width;
+     let y=(state.ty+Number(pin.dataset.y)/100*state.zoom)*height;
+     const selected=Number(pin.dataset.houseSpot)===state.selected;
+     if(selected){x=clamp(x,24,width-24);y=clamp(y,24,height-24);}
+     const visible=x>=23&&x<=width-23&&y>=23&&y<=height-23&&!placed.some(p=>Math.abs(p.x-x)<48&&Math.abs(p.y-y)<48);
+     pin.hidden=!visible;
+     if(visible)placed.push({x,y});
+     pin.style.left=((x/width-state.tx)/state.zoom*100)+'%';
+     pin.style.top=((y/height-state.ty)/state.zoom*100)+'%';
     });
-    root.querySelector('[data-house-prev]')?.addEventListener('click', () => select(selected - 1));
-    root.querySelector('[data-house-next]')?.addEventListener('click', () => select(selected + 1));
-    const toggle = root.querySelector<HTMLButtonElement>('[data-house-route-toggle]')!;
-    toggle.addEventListener('click', () => {
-      const show = toggle.getAttribute('aria-pressed') !== 'true';
-      toggle.setAttribute('aria-pressed', String(show));
-      root.querySelector<HTMLElement>('[data-route-off]')!.hidden = show;
-      root.querySelector<HTMLElement>('[data-route-on]')!.hidden = !show;
-      root.querySelector('[data-house-route]')!.setAttribute('data-route-visible', String(show));
-      root.querySelector<HTMLElement>('[data-house-route-note]')!.hidden = !show;
+   }
+   function choose(index:number|null,scroll=true,focus=false){
+    state.selected=index===null?null:(index+pins.length)%pins.length;
+    const pin=state.selected===null?null:pins[state.selected];
+    image.sizes=pin?'(max-width:900px) 800px, 1600px':overviewSizes;
+    state.zoom=pin?(pin.dataset.zone==='basement'?2.1:1.6):1;
+    state.tx=pin?clamp(.5-Number(pin.dataset.x)/100*state.zoom,1-state.zoom,0):0;
+    state.ty=pin?clamp(.5-Number(pin.dataset.y)/100*state.zoom,1-state.zoom,0):0;
+    scene.style.transform='translate('+state.tx*100+'%,'+state.ty*100+'%) scale('+state.zoom+')';
+    scene.style.setProperty('--pin-scale',String(1/state.zoom));
+    group.dataset.selected=state.selected===null?'overview':String(state.selected);
+    pins.forEach((p,i)=>p.setAttribute('aria-pressed',String(i===state.selected)));
+    panels.forEach((panel,i)=>panel.hidden=i!==state.selected);
+    overview.hidden=state.selected!==null;
+    select.value=state.selected===null?'':String(state.selected);
+    group.querySelector<HTMLElement>('[data-house-count]')!.textContent=state.selected===null?'— / '+pins.length:(state.selected+1)+' / '+pins.length;
+    group.querySelector<HTMLElement>('[data-house-photo-label]')!.textContent=state.selected===null?viewButtons.find(b=>b.dataset.houseView===group.dataset.houseGroup)!.textContent:select.selectedOptions[0].textContent;
+    group.querySelector<HTMLElement>('[data-house-reset]')!.hidden=state.selected===null;
+    positionPins();
+    if(focus&&pin)pin.focus({preventScroll:true});
+    if(scroll)reveal();
+   }
+   pins.forEach((pin,i)=>{
+    pin.addEventListener('click',()=>choose(i));
+    pin.addEventListener('keydown',event=>{
+     const offset=['ArrowRight','ArrowDown'].includes(event.key)?1:['ArrowLeft','ArrowUp'].includes(event.key)?-1:0;
+     if(!offset&&!['Home','End'].includes(event.key))return;
+     event.preventDefault();choose(event.key==='Home'?0:event.key==='End'?pins.length-1:i+offset,true,true);
     });
-    select(0);
-    root.dataset.ready = 'true';
+   });
+   select.addEventListener('change',()=>choose(select.value===''?null:Number(select.value)));
+   group.querySelector('[data-house-prev]')!.addEventListener('click',()=>choose((state.selected??0)-1));
+   group.querySelector('[data-house-next]')!.addEventListener('click',()=>choose(state.selected===null?0:state.selected+1));
+   group.querySelector('[data-house-reset]')!.addEventListener('click',()=>choose(null));
+   group.querySelector('[data-house-basement]')!.addEventListener('click',()=>choose(group.dataset.houseGroup==='problems'?10:3));
+   group.addEventListener('house-reset',()=>choose(null,false));
+   new ResizeObserver(positionPins).observe(viewport);
+   image.decode().catch(()=>{});choose(null,false);
   });
+  async function switchView(view:string,retry=false){
+   requested=view;const token=++sequence;
+   const group=groups.find(g=>g.dataset.houseGroup===view)!;
+   const img=group.querySelector<HTMLImageElement>('[data-house-image]')!;
+   root.setAttribute('aria-busy','true');loading.hidden=false;error.hidden=true;
+   try{
+    if(retry){
+     img.srcset=img.srcset.replace(/\?retry=\d+/g,'').replace(/\.webp/g,'.webp?retry='+Date.now());
+     img.src=img.src.split('?')[0]+'?retry='+Date.now();
+    }
+    await img.decode();
+    if(token!==sequence)return;
+    active=view;
+    groups.forEach(g=>g.hidden=g!==group);
+    viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.houseView===active)));
+    group.dispatchEvent(new Event('house-reset'));
+   }catch{
+    if(token!==sequence)return;
+    error.hidden=false;
+    root.querySelector<HTMLAnchorElement>('[data-house-image-link]')!.href=img.src;
+   }finally{
+    if(token===sequence){loading.hidden=true;root.setAttribute('aria-busy','false');}
+   }
+  }
+  viewButtons.forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.houseView!)));
+  root.querySelector('[data-house-retry]')!.addEventListener('click',()=>switchView(requested,true));
+  groups.forEach(group=>group.hidden=group.dataset.houseGroup!==active);
+  root.dataset.ready='true';
+  void switchView(active);
+ });
 </script>

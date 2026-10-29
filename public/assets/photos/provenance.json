@@ -59,5 +59,39 @@
     "modifications": "Removed baked-in labels and basement cutaway; natural photographic lighting and water; resized and encoded as WebP.",
     "created": "2026-10-29",
     "promptRecord": "docs/interactive-home-refresh.md"
+  },
+  {
+    "id": "houston-drainage-problems-v2",
+    "reference": "User-supplied codex-clipboard-c0e9a6ef-399f-47f1-bc2f-99395850aa97.png",
+    "creator": "AI image edit from user-provided reference",
+    "tool": "Built-in image_gen",
+    "source": "exec-3dfa6f02-981b-4b98-98b4-b445e7973e6b.png",
+    "width": 1774,
+    "height": 887,
+    "files": [
+      "houston-drainage-problems-v2-800.webp",
+      "houston-drainage-problems-v2-1600.webp"
+    ],
+    "use": "Educational house cutaway; not a real customer project or a site-specific engineered drainage plan.",
+    "modifications": "Retained the full basement cutaway; removed baked-in labels; reduced glossy treatment. System view adds exposed illustrative drainage connections, pump and outlet. Resized and encoded as WebP.",
+    "created": "2026-10-29",
+    "promptRecord": "docs/interactive-house-repair.md"
+  },
+  {
+    "id": "houston-drainage-system-v2",
+    "reference": "User-supplied codex-clipboard-c0e9a6ef-399f-47f1-bc2f-99395850aa97.png",
+    "creator": "AI image edit from user-provided reference",
+    "tool": "Built-in image_gen",
+    "source": "exec-dc98639d-e4be-4785-8a05-a068d1e9331d.png",
+    "width": 1774,
+    "height": 887,
+    "files": [
+      "houston-drainage-system-v2-800.webp",
+      "houston-drainage-system-v2-1600.webp"
+    ],
+    "use": "Educational house cutaway; not a real customer project or a site-specific engineered drainage plan.",
+    "modifications": "Retained the full basement cutaway; removed baked-in labels; reduced glossy treatment. System view adds exposed illustrative drainage connections, pump and outlet. Resized and encoded as WebP.",
+    "created": "2026-10-29",
+    "promptRecord": "docs/interactive-house-repair.md"
   }
 ]
