@@ -1,5 +1,17 @@
 # Review widget and public copy cleanup
 
+## Latest update: continuous review cards
+
+The user's later screenshot replaces the compact summary/sidebar layout described below. The current widget uses three centered cards on desktop, two on tablets and a swipeable row on phones: original Google mark, warm gold stars, reviewer name, the unchanged verified excerpt and its Google source link. A centered free-estimate button and the existing rating/warranty proof sit beneath the row. The Google mark was retrieved unchanged from https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png on October 29, 2026 and is stored at `public/assets/icons/google-g.png` (96 × 96).
+
+The row moves continuously at 24 CSS pixels per second, wrapping through identical visual buffers. Buffer copies are hidden from the accessibility tree and keyboard order; the three source reviews remain server-rendered. Manual arrow/keyboard navigation wraps in both directions. Hovering or focusing the cards holds movement; a swipe or manual navigation pauses it until Play is selected. Motion stops offscreen, when the tab is hidden and when reduced motion is requested. No JavaScript leaves the original reviews readable and horizontally scrollable, with no inert controls displayed.
+
+The source records, checked rating/date, write-review link, collapsed business map and main-domain crawl controls are retained. This remains an owned component with selected saved reviews, not a live Google feed. No third-party service or animation library was introduced.
+
+Validation: Astro diagnostics and the bilingual staging SEO contract pass. The dedicated review suite covers twelve widths from 320 to 1789px in both languages, desktop/phone axe scans, repeated loop-boundary crossings, pause/play, focus/hover/offscreen holds, runtime reduced-motion changes, native phone touch scrolling, the estimate link, no-JavaScript scrolling and review controls at 200% text. Run `npm run qa:reviews -- --screenshots` for the optional desktop/phone screenshot batch saved in `qa-bilingual/review-widget/`. Earlier validation below records the previous version, not additional checks of this update.
+
+## Earlier compact widget
+
 October 29, 2026: the user asked to remove AI/preview wording and replace the oversized review excerpts with a proper widget.
 
 The homepage now uses a compact, responsive carousel with a Google source/rating summary, three previously verified review excerpts, reviewer names and initials, individual five-star labels, a link to the Google Business Profile, a write-review link for the verified Place ID, and previous/next controls. Two reviews fit beside the rating summary on desktop; one appears at a time on phones. Swipe, horizontal keyboard navigation, disabled ends, reduced motion and a readable no-JavaScript scroller are supported.

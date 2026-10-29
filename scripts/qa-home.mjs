@@ -42,7 +42,7 @@ try {
     assert(await page.locator('.mini-credentials + .interactive-home').count()===1,'Interactive house is not the next feature');
     assert(await page.locator('[data-house-spot]').count()===18,'Eleven problems and seven system parts missing');
     assert((await page.locator('[data-house-group="problems"] img').getAttribute('src')).includes('houston-drainage-problems-v2-1600.webp'),'Cutaway problem image missing');
-    assert((await page.locator('.gr-card blockquote').allTextContents()).join('|')==='“John and Manny were incredibly helpful from day one”|“the communication was great. He was very knowledgeable.”|“their integrity and transparency”','Original review excerpts changed');
+    assert((await page.locator('[data-review-card] blockquote').allTextContents()).join('|')==='“John and Manny were incredibly helpful from day one”|“the communication was great. He was very knowledgeable.”|“their integrity and transparency”','Original review excerpts changed');
     assert(!await page.locator('.reviews-location').getAttribute('open'),'Google map should start collapsed');
     assert(await page.locator('iframe[data-google-business-map]').count()===1,'Google Business widget missing');
     assert(await page.locator('#dd-locations a').count()===18,'Locations dropdown missing communities');
