@@ -8,12 +8,12 @@ const views = [
 <section class="section interactive-home" id="home-drainage" aria-labelledby="homeDrainageH" data-home-house>
  <div class="wrap">
   <div class="home-tour-heading"><h2 id="homeDrainageH">Where does the water<br>go at your home?</h2><p>Explore the whole home, above and below ground.</p></div>
-  <div class="house-view-switch house-enhanced" role="group" aria-label="House illustration view">
+  <div class="house-view-switch house-enhanced" role="group" aria-label="House view">
    {views.map((view,i)=><button type="button" data-house-view={view.id} aria-pressed={i===0} aria-controls={'house-view-'+view.id}>{view.title}</button>)}
   </div>
   <div class="house-load-status house-enhanced" role="status" aria-live="polite">
    <span data-house-loading hidden>Loading the house view…</span>
-   <span data-house-error hidden>The picture could not load. <button type="button" data-house-retry>Try again</button> or <a data-house-image-link href="/assets/photos/houston-drainage-system-v2-1600.webp">open the illustration</a>.</span>
+   <span data-house-error hidden>The picture could not load. <button type="button" data-house-retry>Try again</button> or <a data-house-image-link href="/assets/photos/houston-drainage-system-v2-1600.webp">open the image</a>.</span>
   </div>
   <div class="house-stage" data-house-stage>
    {views.map(view=><div class="house-view" id={'house-view-'+view.id} data-house-group={view.id}>
@@ -27,7 +27,6 @@ const views = [
       </div>
       <span class="house-photo-label house-enhanced" data-house-photo-label>{view.title}</span>
      </div>
-     <figcaption>AI-edited illustration · not a customer project. Site-specific drainage design varies.</figcaption>
     </figure>
     <div class="house-detail">
      <div class="house-selection house-enhanced">

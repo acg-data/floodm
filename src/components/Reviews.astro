@@ -4,23 +4,117 @@ import Stars from './Stars.astro';
 import GoogleBusiness from './GoogleBusiness.astro';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
+const writeReviewUrl = 'https://search.google.com/local/writereview?placeid=ChIJiQ8kmmnztUwRIJOUh4a9vVo';
 ---
-<section class:list={['section', 'homeowner-reviews', { compact }]} id="reviews" aria-labelledby="reviewsH">
-  <div class="wrap">
-    <div class="reviews-heading">
-      <div><h2 id="reviewsH">Houston homeowners.<br>In their own words.</h2><p>Real feedback, published on Google.</p></div>
-      <a class="reviews-rating" href={reviewSummary.url} target="_blank" rel="noopener"><strong>{reviewSummary.rating}<span>/ 5</span></strong><span><Stars/><span>Based on {reviewSummary.count} Google reviews <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a>
+<section class="section homeowner-reviews" id="reviews" aria-labelledby="reviewsH">
+ <div class="wrap">
+  <h2 id="reviewsH">What Houston homeowners say.</h2>
+  <div class="google-review-widget" data-review-widget>
+   <div class="gr-summary">
+    <a class="gr-source" href={reviewSummary.url} target="_blank" rel="noopener"><span translate="no" data-no-translate>Google</span><span>Reviews</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="gr-score"><strong>{reviewSummary.rating}</strong><div><Stars label="4.8 out of 5 stars"/><a href={reviewSummary.url} target="_blank" rel="noopener">Based on {reviewSummary.count} reviews</a></div></div>
+    <a class="gr-write" href={writeReviewUrl} target="_blank" rel="noopener">Write a review <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   </div>
+   <div class="gr-carousel">
+    <div class="gr-track" data-review-track tabindex="0" role="group" aria-label="Customer reviews; swipe or use the arrow keys">
+     {reviews.map((review,i)=><article class="gr-card" data-review-card aria-label={'Review '+(i+1)+' of '+reviews.length}>
+      <div class="gr-author"><span class="gr-avatar" aria-hidden="true">{review.initials}</span><div><h3 data-no-translate>{review.author}</h3><a href={reviewSummary.url} target="_blank" rel="noopener">Review on Google</a></div></div>
+      <Stars label="5 out of 5 stars"/>
+      <blockquote lang="en" data-no-translate>&ldquo;{review.excerpt}&rdquo;</blockquote>
+      <a class="gr-read" href={reviewSummary.url} target="_blank" rel="noopener">Read on Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+     </article>)}
     </div>
-    {!compact && <GoogleBusiness />}
-    <div class="reviews-grid">
-      {reviews.map(review => <figure class="homeowner-review">
-        <Stars label="5 out of 5 stars"/>
-        <h3>{review.topic}</h3>
-        <blockquote lang="en" data-no-translate>&ldquo;{review.excerpt}&rdquo;</blockquote>
-        <figcaption><span class="review-avatar" aria-hidden="true">{review.initials}</span><span><b data-no-translate>{review.author}</b><a href={reviewSummary.url} target="_blank" rel="noopener">Read on Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></span></figcaption>
-      </figure>)}
+    <div class="gr-carousel-footer">
+     <p>Selected Google reviews</p>
+     <div class="gr-controls" data-review-controls hidden><button type="button" data-review-prev aria-label="Previous reviews"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="gr-counter" data-review-counter aria-live="polite" aria-atomic="true">1 / 3</span><button type="button" data-review-next aria-label="Next reviews"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </div>
-    <p class="review-source-note">Selected excerpts; original reviews are in English. Rating and review count checked <time datetime={reviewSummary.checkedISO}>{reviewSummary.checked}</time>. <a href={reviewSummary.url} target="_blank" rel="noopener">Read all reviews on Google</a>.</p>
-    {compact && <details class="reviews-location"><summary>Our Houston location on Google <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><GoogleBusiness /></details>}
+   </div>
+   <div class="gr-widget-footer"><span>Rating checked <time datetime={reviewSummary.checkedISO}>{reviewSummary.checked}</time></span><a href={reviewSummary.url} target="_blank" rel="noopener">Read all {reviewSummary.count} reviews <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
+  {!compact && <GoogleBusiness />}
+  {compact && <details class="reviews-location"><summary>Find us in Houston <svg aria-hidden="true"><use href="#i-chev"/></svg></summary><GoogleBusiness /></details>}
+ </div>
 </section>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-review-widget]').forEach(root=>{
+  const track=root.querySelector<HTMLElement>('[data-review-track]')!;
+  const cards=[...root.querySelectorAll<HTMLElement>('[data-review-card]')];
+  const previous=root.querySelector<HTMLButtonElement>('[data-review-prev]')!;
+  const next=root.querySelector<HTMLButtonElement>('[data-review-next]')!;
+  const controls=root.querySelector<HTMLElement>('[data-review-controls]')!;
+  const counter=root.querySelector<HTMLElement>('[data-review-counter]')!;
+  let current=0,last=0;
+  function measure(){
+   const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:track.clientWidth;
+   const max=Math.max(0,track.scrollWidth-track.clientWidth);
+   last=step?Math.ceil((max-2)/step):0;last=Math.max(0,last);
+   current=max-track.scrollLeft<3?last:Math.min(last,Math.round(track.scrollLeft/step));
+   previous.disabled=current===0;next.disabled=current>=last;
+   counter.textContent=(current+1)+' / '+(last+1);
+   controls.hidden=last===0;root.dataset.reviewPage=String(current);
+  }
+  function go(index:number){
+   const target=Math.max(0,Math.min(last,index));
+   const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:track.clientWidth;
+   track.scrollTo({left:Math.min(track.scrollWidth-track.clientWidth,target*step),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  previous.addEventListener('click',()=>go(current-1));
+  next.addEventListener('click',()=>go(current+1));
+  track.addEventListener('scroll',measure,{passive:true});
+  track.addEventListener('keydown',event=>{
+   if(event.target!==track)return;
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+   event.preventDefault();go(event.key==='Home'?0:event.key==='End'?last:current+(event.key==='ArrowRight'?1:-1));
+  });
+  new ResizeObserver(measure).observe(track);
+  measure();root.dataset.ready='true';
+ });
+</script>
+<style>
+ .homeowner-reviews{background:var(--white);scroll-margin-top:100px}
+ .homeowner-reviews h2{font-size:clamp(1.8rem,3vw,2.35rem);margin-bottom:26px;max-width:25ch;text-wrap:initial}
+ .google-review-widget{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}
+ .gr-summary{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding:26px;border-right:1px solid var(--line);background:var(--ice)}
+ .gr-source{display:flex;align-items:center;gap:6px;color:var(--navy);font-size:.85rem;line-height:1.4}
+ .gr-source > span:first-child{font-size:1.3rem;font-weight:700;letter-spacing:-.045em}
+ .gr-source > svg{width:14px;height:14px;margin-left:3px}
+ .gr-score{display:flex;align-items:center;gap:13px}
+ .gr-score > strong{font-size:2.7rem;line-height:1.1;font-weight:750;letter-spacing:-.06em;color:var(--navy)}
+ .gr-score > div{display:flex;flex-direction:column;gap:6px}
+ .gr-score :global(.review-stars){color:#966207}
+ .gr-score > div > a{font-size:.65rem;color:var(--muted);white-space:nowrap}
+ .gr-write{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 15px;background:var(--blue);color:var(--white);border-radius:7px;font-size:.77rem;font-weight:700;line-height:1.4}
+ .gr-write:hover{background:var(--blue-press)}
+ .gr-write svg,.gr-read svg,.gr-widget-footer svg{width:15px;height:15px;flex-shrink:0}
+ .gr-carousel{min-width:0;padding:22px 22px 0}
+ .gr-track{position:relative;display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;padding-bottom:8px}
+ .gr-card{flex:0 0 calc((100% - 16px)/2);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;scroll-snap-align:start;border:1px solid var(--line);border-radius:9px;padding:20px;min-height:230px}
+ .gr-author{display:flex;gap:10px;align-items:center;width:100%}
+ .gr-avatar{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#dbeaf4;color:var(--navy);font-weight:750;font-size:.74rem}
+ .gr-card:nth-child(2) .gr-avatar{background:#e5eddf;color:#304b2c}
+ .gr-card:nth-child(3) .gr-avatar{background:#f2e7d9;color:#634b2b}
+ .gr-author > div{min-width:0}
+ .gr-author h3{font-size:.8rem;line-height:1.4;letter-spacing:0;text-wrap:initial;overflow-wrap:anywhere}
+ .gr-author a{font-size:.65rem;line-height:1.5;color:var(--muted)}
+ .gr-card :global(.review-stars){color:#966207}
+ .gr-card :global(.review-stars svg){width:14px;height:14px}
+ .gr-card blockquote{margin:0;color:var(--navy);font-size:.95rem;line-height:1.6;flex:1}
+ .gr-read{display:flex;align-items:center;gap:7px;font-size:.7rem;font-weight:700;min-height:28px}
+ .gr-carousel-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:59px;padding-block:7px}
+ .gr-carousel-footer p{font-size:.66rem;color:var(--muted)}
+ .gr-controls{display:flex;align-items:center;gap:9px}
+ .gr-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:50%;background:var(--white);color:var(--navy);cursor:pointer}
+ .gr-controls button:hover:enabled{background:var(--ice);border-color:var(--blue)}
+ .gr-controls button:disabled{opacity:.38;cursor:default}
+ .gr-controls svg{width:16px;height:16px}
+ .gr-controls button:first-child svg{transform:rotate(180deg)}
+ .gr-counter{font-size:.67rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px;text-align:center}
+ .gr-widget-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 22px;border-top:1px solid var(--line)}
+ .gr-widget-footer > span{font-size:.65rem;line-height:1.5;color:var(--muted)}
+ .gr-widget-footer > a{display:flex;align-items:center;gap:8px;font-size:.73rem;font-weight:700;line-height:1.5}
+ .homeowner-reviews > .wrap > :global(.google-business-widget){margin-top:24px}
+ @media(max-width:1000px){.google-review-widget{grid-template-columns:200px minmax(0,1fr)}.gr-summary{padding:22px 18px}.gr-card{padding:16px}}
+ @media(max-width:800px){.google-review-widget{grid-template-columns:1fr}.gr-summary{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px 22px;border-right:0;border-bottom:1px solid var(--line)}.gr-score > strong{font-size:2.1rem}.gr-source{flex-wrap:wrap}.gr-source > span:first-child{font-size:1.2rem}.gr-write{padding-inline:12px}.gr-card{padding:20px}.gr-carousel{padding-top:20px}}
+ @media(max-width:600px){.gr-summary{display:grid;grid-template-columns:1fr auto;gap:15px;padding:20px}.gr-source{grid-column:1/-1}.gr-score > div > a{font-size:.65rem}.gr-carousel{padding:16px 16px 0}.gr-card{flex-basis:100%;min-height:216px;gap:13px}.gr-author h3{font-size:.83rem}.gr-author a{font-size:.69rem}.gr-card blockquote{font-size:1rem}.gr-widget-footer{padding:13px 16px;align-items:flex-start;flex-direction:column;gap:6px}.gr-carousel-footer p{font-size:.64rem}.gr-write{font-size:.73rem;padding-inline:12px}.homeowner-reviews h2{max-width:20ch;margin-bottom:22px}}
+ @media(max-width:360px){.gr-summary{padding:18px 16px;column-gap:8px}.gr-write{font-size:.68rem;padding:10px}.gr-score{gap:8px}.gr-score > strong{font-size:1.9rem}.gr-score > div > a{font-size:.6rem}.gr-card{padding:16px}}
+</style>

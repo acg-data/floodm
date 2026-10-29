@@ -67,9 +67,6 @@
 .reviews-location > summary{padding:19px 0;color:var(--blue);font-size:.9rem;font-weight:700}
 .reviews-location > summary > svg{width:17px;height:17px;flex-shrink:0}
 .reviews-location > .google-business-widget{margin-bottom:18px}
-.homeowner-reviews.compact .reviews-heading{margin-bottom:20px}
-.homeowner-reviews.compact .homeowner-review{gap:13px;padding-block:24px}
-.homeowner-reviews.compact .review-source-note{margin-top:10px}
 
 @media(max-width:1100px){[data-ready] .house-view{grid-template-columns:minmax(0,1fr) 280px;gap:20px}.house-control-row{gap:5px}.house-text-button{font-size:.7rem}}
 @media(max-width:960px){.home-services .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-services .svc-img{aspect-ratio:5/2.3}}
