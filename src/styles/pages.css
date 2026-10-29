@@ -2,8 +2,6 @@
    from the tokens and patterns in fm.css so new pages read as the same site. */
 
 /* ---- Top bar link ---- */
-.topbar a.tb-em{color:var(--on-navy);font-weight:500}
-.topbar a.tb-em:hover{color:var(--sky)}
 
 /* ---- Navigation dropdowns ---- */
 .nav-group{position:relative}

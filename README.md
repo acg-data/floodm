@@ -31,6 +31,7 @@ Every page has its own title, description, share image and structured data (busi
 ## Common edits
 
 - **Phone, email, hours, warranty wording:** `src/data/site.ts`.
+- **Top contact strip:** the former marketing/emergency text was removed. It shows the phone and language switch. Set `site.license` only when the owner provides the actual license label/type and number; no license number is currently recorded or displayed.
 - **Form submissions:** set `PUBLIC_LEAD_ENDPOINT` (in Cloudflare Pages environment variables, or a `.env` file) to any URL that accepts a JSON POST — Formspree, a Supabase Edge Function, a Cloudflare Pages Function. Until then, forms open the visitor’s email app addressed to info@floodmitigators.com; the visitor must press send to deliver the request.
 - **Google Business location and reviews:** `src/data/google-business.ts` stores the verified listing and official Google Maps embed. The card includes Google's business pin and rating/review entry point. `src/data/reviews.ts` holds the dated rating/count and selected original review excerpts; these static excerpts are not an automatically refreshed review feed.
 - **Moving review cards:** `src/components/Reviews.astro` displays three centered cards on desktop and a swipeable row on phones. It loops while visible, pauses for hover/focus and stops after manual navigation until Play is selected. Reduced-motion and no-JavaScript visitors get a static scroller. `npm run qa:reviews` checks the loop, controls, source records and bilingual accessibility.

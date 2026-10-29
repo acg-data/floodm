@@ -9,10 +9,13 @@ const path = Astro.url.pathname;
 const here = (href: string) => (path === href ? 'page' : undefined);
 ---
 
-<div class="topbar" role="region" aria-label="Contact and hours">
+<div class="topbar" role="region" aria-label="Contact information">
   <div class="wrap">
-    <span class="tb-left"><span>Houston yard drainage</span><span class="tb-dot" aria-hidden="true"></span><span class="tb-hide-sm">Family-owned</span><span class="tb-dot" aria-hidden="true"></span><span class="tb-hide-sm">3-year warranty</span><span class="tb-dot" aria-hidden="true"></span><a class="tb-hide-sm tb-em" href="/emergency/">24/7 emergency response</a></span>
-    <span class="tb-right"><a class="tb-phone" href={site.phone.href}>Call or text {site.phone.display}</a><span class="language-switch" role="group" aria-label="Website language"><a href={path} lang="en" hreflang="en-US" data-language="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href={`/es${path}`} lang="es" hreflang="es-US" data-language="es">Español</a></span></span>
+    <span class="tb-left">
+      {site.license && <span class="tb-license">{site.license.label} <strong>#{site.license.number}</strong></span>}
+      <a class="tb-phone" href={site.phone.href}><svg aria-hidden="true"><use href="#i-phone"/></svg><span>Call or text {site.phone.display}</span></a>
+    </span>
+    <span class="tb-right"><span class="language-switch" role="group" aria-label="Website language"><a href={path} lang="en" hreflang="en-US" data-language="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href={`/es${path}`} lang="es" hreflang="es-US" data-language="es">Español</a></span></span>
   </div>
 </div>
 

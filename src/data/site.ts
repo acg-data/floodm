@@ -6,6 +6,8 @@ export const site = {
   description:
     'Family-owned yard drainage and flood mitigation for Houston homes. French drains, grading, downspout lines, cleaning and property assessments from Manny’s local team.',
   phone: { display: '(281) 849-1082', href: 'tel:+12818491082', e164: '+12818491082' },
+  // Set only after the owner supplies the license type/label and actual number.
+  license: null as { label: string; number: string } | null,
   sms: 'sms:+12818491082',
   email: 'info@floodmitigators.com',
   city: 'Houston',

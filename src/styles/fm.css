@@ -393,12 +393,13 @@ dialog::backdrop{background:rgba(11,35,53,.6);backdrop-filter:blur(3px)}
 
 /* ---- Additions (same tokens and patterns as above) ---- */
 .topbar .tb-left{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.topbar .tb-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.4)}
 .topbar .tb-right{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.topbar a.tb-phone{color:var(--white);font-variant-numeric:tabular-nums}
+.topbar a.tb-phone{display:inline-flex;align-items:center;gap:8px;color:var(--white);font-variant-numeric:tabular-nums}
+.topbar .tb-phone svg{width:14px;height:14px;flex-shrink:0}
+.topbar .tb-license{overflow-wrap:anywhere}
 .topbar a.tb-phone:hover{color:var(--sky)}
 @media (min-width:1081px) and (max-width:1100px){.nav{gap:22px}}
-@media (max-width:760px){.topbar .tb-left .tb-hide-sm,.topbar .tb-left .tb-dot,.topbar .tb-snap{display:none}.topbar .wrap{justify-content:center;text-align:center}}
+@media (max-width:760px){.topbar .tb-left{justify-content:center}.topbar .wrap{justify-content:center;text-align:center}}
 
 .btn-outline{background:var(--white);color:var(--navy);border:1.5px solid var(--line-strong)}
 .btn-outline:hover{border-color:var(--blue);color:var(--blue)}
