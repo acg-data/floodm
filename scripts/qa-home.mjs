@@ -43,7 +43,8 @@ try {
     assert(await page.locator('[data-house-spot]').count()===18,'Eleven problems and seven system parts missing');
     assert((await page.locator('[data-house-group="problems"] img').getAttribute('src')).includes('houston-drainage-problems-v2-1600.webp'),'Cutaway problem image missing');
     assert((await page.locator('[data-review-card] blockquote').allTextContents()).join('|')==='“John and Manny were incredibly helpful from day one”|“the communication was great. He was very knowledgeable.”|“their integrity and transparency”','Original review excerpts changed');
-    assert(!await page.locator('.reviews-location').getAttribute('open'),'Google map should start collapsed');
+    assert(!await page.locator('details.reviews-location').count(),'Google location must not be a dropdown');
+    assert(await page.locator('.reviews-location iframe[data-google-business-map]').isVisible(),'Google location must be visible');
     assert(await page.locator('iframe[data-google-business-map]').count()===1,'Google Business widget missing');
     assert(await page.locator('#dd-locations a').count()===18,'Locations dropdown missing communities');
     assert(!await page.locator('a').evaluateAll(a=>a.some(el=>getComputedStyle(el).textDecorationLine.includes('underline'))),'Link underlines returned');
@@ -125,10 +126,9 @@ try {
     });
     await page.locator('[data-house-group="system"]').waitFor({state:'visible'});
     assert(await page.locator('[data-house-view="system"]').getAttribute('aria-pressed')==='true','Rapid mode switching race');
-    await page.locator('.reviews-location summary').focus();await page.keyboard.press('Enter');
-    assert(await page.locator('iframe[data-google-business-map]').isVisible(),'Google map keyboard failed');
-    await accessibility(page,language+' expanded Google widget');
-    await page.locator('.reviews-location summary').click();
+    await page.locator('.reviews-location').scrollIntoViewIfNeeded();
+    assert(await page.locator('iframe[data-google-business-map]').isVisible(),'Google map is not visible');
+    await accessibility(page,language+' visible Google location');
     for(const width of [1280,390]){
       await page.setViewportSize({width,height:900});await page.evaluate(()=>scrollTo(0,0));
       if(width===390)await page.locator('#menuBtn').click();

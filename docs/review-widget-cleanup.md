@@ -1,5 +1,9 @@
 # Review widget and public copy cleanup
 
+## Footer removal and visible location
+
+The latest user request removes the rating/count proof, warranty proof, checked date, read-all link and write-review link beneath the moving cards. The free-estimate button, carousel controls and individual review source links remain. “Find us in Houston” is now a normal heading with the business information and map displayed directly, with no disclosure or dropdown, in both languages. The verified source data and hero proof are unchanged.
+
 ## Latest update: continuous review cards
 
 The user's later screenshot replaces the compact summary/sidebar layout described below. The current widget uses three centered cards on desktop, two on tablets and a swipeable row on phones: original Google mark, warm gold stars, reviewer name, the unchanged verified excerpt and its Google source link. A centered free-estimate button and the existing rating/warranty proof sit beneath the row. The Google mark was retrieved unchanged from https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png on October 29, 2026 and is stored at `public/assets/icons/google-g.png` (96 × 96).

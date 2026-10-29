@@ -26,7 +26,9 @@ try{
   assert(await root.locator('[data-review-clone]').count()===6,'Loop buffers missing');
   assert((await root.locator('[data-review-card] blockquote').allTextContents()).join('|')==='“John and Manny were incredibly helpful from day one”|“the communication was great. He was very knowledgeable.”|“their integrity and transparency”','Review text changed');
   assert((await root.locator('[data-review-card] h3').allTextContents()).join('|')==='Yandy Fidalgo|Tiana Rodgers (Marvelous Peacock)|Sarah Pearson','Review attribution changed');
-  assert(await root.locator('.gr-write').getAttribute('href')==='https://search.google.com/local/writereview?placeid=ChIJiQ8kmmnztUwRIJOUh4a9vVo','Write-review link incorrect');
+  assert(!await root.locator('.gr-proof,.gr-widget-footer,.gr-write,.gr-score,.gr-warranty').count(),'Removed review footer remains');
+  assert(!await page.locator('details.reviews-location,.reviews-location summary').count(),'Location still uses a dropdown');
+  assert(await page.locator('.reviews-location iframe[data-google-business-map]').isVisible(),'Location map is not immediately visible');
   assert(await root.locator('[data-review-clone] a').evaluateAll(links=>links.every(a=>a.tabIndex===-1&&a.closest('[aria-hidden=true]'))),'Duplicate reviews enter keyboard tree');
   assert(await root.locator('[data-review-toggle]').isHidden(),'Reduced motion autoplay control should be hidden');
   for(const width of [1789,1440,1280,1024,960,900,800,768,600,414,390,320]){
@@ -56,7 +58,7 @@ try{
   for(const width of [320,390]){
    await page.setViewportSize({width,height:844});
    const style=await page.addStyleTag({content:'html{font-size:200%!important}'});
-   assert(await root.evaluate(el=>el.getBoundingClientRect().right<=innerWidth&&[...el.querySelectorAll('.gr-controls,.gr-conversion,.gr-widget-footer')].every(child=>child.scrollWidth<=child.clientWidth+1)),'200% review text overflow '+language+' '+width);
+   assert(await root.evaluate(el=>el.getBoundingClientRect().right<=innerWidth&&[...el.querySelectorAll('.gr-controls,.gr-conversion')].every(child=>child.scrollWidth<=child.clientWidth+1)),'200% review text overflow '+language+' '+width);
    await style.evaluate(el=>el.remove());
   }
   results.flows.push(language+': real records/links; twelve widths; arrows wrap both directions, keyboard, native scroll, review controls at 200% text, reduced motion and axe');
@@ -96,6 +98,8 @@ try{
   await moving.waitForFunction(()=>document.querySelector('[data-review-widget]').dataset.reviewState==='paused');
   assert(Math.abs(await track.evaluate(el=>el.scrollLeft)-beforeSwipe)>30,'Real phone swipe failed');
   await toggle.tap();
+  await moving.mouse.move(0,0); // Clear any synthetic mouse hover left by touch emulation.
+  await moving.evaluate(()=>document.activeElement.blur());
   await moving.waitForFunction(()=>document.querySelector('[data-review-widget]').dataset.reviewState==='playing');
   await track.focus();await moving.waitForFunction(()=>document.querySelector('[data-review-widget]').dataset.reviewState==='paused');
   const held=await track.evaluate(el=>el.scrollLeft);await moving.waitForTimeout(180);assert(Math.abs(await track.evaluate(el=>el.scrollLeft)-held)<1,'Keyboard reading not held');
