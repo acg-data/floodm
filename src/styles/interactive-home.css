@@ -52,11 +52,26 @@
 .home-tour-bottom p{font-size:.78rem;color:var(--muted)}
 .home-tour-bottom > .link-arrow{font-size:.8rem}
 .home-services .svc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.home-services .svc-img{aspect-ratio:4/3}
+.home-services .svc-img{aspect-ratio:5/2.4}
 .home-services .svc-body{padding:19px}
 .home-services .svc-body h3{font-size:1.05rem;line-height:1.35}
 .home-services .svc-body p{font-size:.85rem}
 .home-services::before{display:none}
+.home-maintenance{margin-top:36px}
+.home-maintenance > h3{font-size:1.3rem;margin-bottom:10px}
+.home-maintenance > p{color:var(--muted);font-size:.9rem}
+.maintenance-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;list-style:none;padding:0;margin:20px 0 0}
+.maintenance-options li{min-width:0;border-top:1px solid var(--line-strong)}
+.maintenance-options a{display:flex;align-items:flex-start;gap:14px;padding:20px 0;color:var(--navy);min-height:96px}
+.maintenance-options a:hover{color:var(--blue)}
+.maintenance-options .maintenance-icon{width:30px;height:30px;flex-shrink:0;color:var(--blue)}
+.maintenance-options a > span{display:grid;gap:6px;min-width:0}
+.maintenance-options strong{font-size:.93rem;font-weight:700;line-height:1.4}
+.maintenance-options a > span > span{color:var(--muted);font-size:.82rem;line-height:1.6}
+.maintenance-options .maintenance-arrow{width:18px;height:18px;flex-shrink:0;color:var(--blue);margin-left:auto;margin-top:3px}
+.home-root-care{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;border-top:1px solid var(--line-strong);padding-top:20px;margin-top:4px;font-size:.85rem}
+.home-root-care a{font-weight:700}
+.home-root-care > span{color:var(--muted);font-size:.82rem;line-height:1.6}
 .home-services-bottom{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-top:28px}
 .home-services-bottom p{color:var(--muted);font-size:.9rem;max-width:60ch}
 .home-services-bottom a{flex-shrink:0;font-size:.9rem}
@@ -72,5 +87,6 @@
 @media(max-width:960px){.home-services .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-services .svc-img{aspect-ratio:5/2.3}}
 @media(max-width:900px){[data-ready] .house-view{grid-template-columns:1fr;gap:16px}.house-detail{max-width:650px}.house-control-row{justify-content:flex-start;gap:24px}.house-text-button{font-size:.78rem}.home-tour-photo{max-width:800px}.house-explanation p{font-size:.88rem}.house-selection{margin-bottom:14px}.house-photo-label{font-size:.7rem}}
 @media(max-width:700px){.home-tour-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}.home-tour-heading p{font-size:.9rem;max-width:none}.home-tour-bottom{align-items:flex-start;flex-direction:column;gap:12px}.home-services-bottom{align-items:flex-start;flex-direction:column;gap:18px}.interactive-home{padding-top:36px}.home-quick-links{gap:15px 22px}.house-view-switch button{font-size:.76rem;padding:10px 12px}.house-explanation h3{font-size:1.15rem}.home-hotspot{font-size:.8rem}.home-hotspot > span{width:30px;height:30px}}
+@media(max-width:600px){.maintenance-options{grid-template-columns:1fr}.maintenance-options a{min-height:88px;padding-block:18px}}
 @media(max-width:480px){.home-services .svc-grid{grid-template-columns:1fr}.home-services .svc-img{aspect-ratio:5/2}.home-services .svc-body{padding:18px 20px}.house-view-switch{gap:6px}.house-view-switch button{flex:1;padding:10px 8px}.house-photo-label{top:7px;left:7px;font-size:.65rem;padding:5px 7px}.house-control-row{justify-content:space-between;gap:6px}.house-selection select{font-size:16px}.house-explanation p{font-size:.83rem}.home-tour-figure figcaption{font-size:.64rem}}
 @media(prefers-reduced-motion:no-preference){.house-scene{transition:transform .28s ease}}

@@ -4,7 +4,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { services } from '../data/services';
+import { installServices, maintainServices, servicePath } from '../data/services';
 import { faqLd } from '../lib/schema';
 import { site } from '../data/site';
 import { onsiteFaqs } from '../data/onsite-faqs';
@@ -13,9 +13,9 @@ import InteractiveHome from '../components/InteractiveHome.astro';
 import Reviews from '../components/Reviews.astro';
 import MiniCredentials from '../components/MiniCredentials.astro';
 
-const featuredSlugs = ['french-drain-installation-houston', 'sump-pump-installation-houston', 'grading-drainage-houston', 'downspout-catch-basin-houston'];
-const featuredServices = featuredSlugs.map(slug => services.find(service => service.slug === slug)!);
 const faqs = [onsiteFaqs[0], onsiteFaqs[2], onsiteFaqs[4], onsiteFaqs[7]];
+const cleaningServices = maintainServices.filter(s => s.slug !== 'rootrerouter');
+const rootCare = maintainServices.find(s => s.slug === 'rootrerouter');
 
 ---
 
@@ -37,9 +37,17 @@ const faqs = [onsiteFaqs[0], onsiteFaqs[2], onsiteFaqs[4], onsiteFaqs[7]];
         <p class="lede">We assess your property in person, then design around the way water moves.</p>
       </div>
       <div class="svc-grid">
-        {featuredServices.map((s) => <ServiceCard service={s} />)}
+        {installServices.map((s) => <ServiceCard service={s} />)}
       </div>
-      <div class="home-services-bottom"><p>Need cleaning, repairs or another drainage service?</p><a class="link-arrow" href="/services/">See all drainage services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="home-maintenance">
+        <h3>Cleaning &amp; maintenance</h3>
+        <p>Keep your existing drains, lines and culverts flowing.</p>
+        <ul class="maintenance-options">
+          {cleaningServices.map(s => <li><a href={servicePath(s)}><svg class="maintenance-icon" aria-hidden="true"><use href={'#'+s.icon}/></svg><span><strong>{s.name}</strong><span>{s.summary}</span></span><svg class="maintenance-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>)}
+        </ul>
+        {rootCare && <p class="home-root-care"><a href={servicePath(rootCare)}>{rootCare.name}</a><span>{rootCare.summary}</span></p>}
+      </div>
+      <div class="home-services-bottom"><p>Not sure which option fits your property? We’ll assess it in person.</p><a class="link-arrow" href="/services/">Explore all drainage services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 

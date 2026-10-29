@@ -28,9 +28,15 @@ try {
     await page.evaluate(async()=>{await document.fonts.ready;for(const image of document.images){image.loading='eager';await image.decode().catch(()=>{});}});
     assert(!await page.locator('#reports,#snapForm,#areas,.houston-coverage,#houston-facts,#runoff,#crew,#about,#credentials,.aftercare,.project-gallery,.res-grid,.trust').count(),'Removed home content remains');
     assert(!await page.locator('a[href*="/reports/"]').count(),'Home promotes remote reports');
-    assert(await page.locator('.home-services .svc').count()===4,'Home must show four key services');
+    assert(await page.locator('.home-services .svc').count()===7,'Home must show all seven drainage installation options');
+    assert(await page.locator('.maintenance-options a').count()===4,'Home must show all four cleaning and maintenance options');
+    assert(await page.locator('.home-root-care a').count()===1,'Root Re-Router soil-care option missing');
+    for(const href of await page.locator('.home-services .svc,.maintenance-options a,.home-root-care a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))) assert((await readFile('dist'+href+'index.html','utf8')).length>0,'Service link has no destination: '+href);
     assert(await page.locator('#faq details').count()===4,'Home must show four FAQs');
-    assert(await page.locator('.home-hero + .mini-credentials .credential-pop-row li').count()===4,'Credentials are not directly below the hero');
+    assert(await page.locator('.home-hero + .mini-credentials .credential-pop-row li').count()===6,'Six credentials must sit directly below the hero');
+    assert(!await page.locator('.home-hero-wave').count(),'Decorative wave remains behind credentials');
+    assert(await page.locator('.credential-pop-row').evaluate(el=>{const hero=document.querySelector('.home-hero').getBoundingClientRect();return el.getBoundingClientRect().top>=hero.bottom&&parseFloat(getComputedStyle(el).marginTop)>=0}),'Credential row overlaps hero');
+    assert(await page.locator('.credential-pop-row a').evaluateAll(links=>links.every(el=>{const s=getComputedStyle(el);return s.boxShadow==='none'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.transform==='none'})),'Credentials still have decorated tiles');
     assert(await page.locator('.mini-credentials + .interactive-home').count()===1,'Interactive house is not the next feature');
     assert(await page.locator('[data-house-spot]').count()===18,'Eleven problems and seven system parts missing');
     assert((await page.locator('[data-house-group="problems"] img').getAttribute('src')).includes('houston-drainage-problems-v2-1600.webp'),'Cutaway problem image missing');
