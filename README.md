@@ -2,7 +2,7 @@
 
 Website for **Flood Mitigators**, the family-owned Houston flood assessment and drainage company started by owner **Manny** after Hurricane Harvey.
 
-The look follows the original Flood Mitigators brand — Plus Jakarta Sans and the navy/blue/sky/ice palette — across a full [Astro](https://astro.build) site. The home page focuses on onsite Houston drainage assessments, installation, real work, credentials, Google reviews and the runoff calculator. It builds to plain static files.
+The look follows the original Flood Mitigators brand — Plus Jakarta Sans and the navy/blue/sky/ice palette — across a full [Astro](https://astro.build) site. The home page focuses on onsite Houston drainage assessments, installation, credentials and Google reviews. Facts, calculators and detailed resources have their own pages. It builds to plain static files.
 
 ## What’s on the site (54 pages in each language)
 
@@ -10,7 +10,7 @@ English pages have matching Spanish pages at `/es/`, with a language switch that
 
 | Section | Pages |
 | --- | --- |
-| Home | `/` — compact onsite-service overview with the interactive house, four services, Google reviews, process, four FAQs and an estimate form |
+| Home | `/` — compact onsite-service overview with the interactive house, seven installation cards, four cleaning links, soil care, Google reviews, process, four FAQs and an estimate form |
 | Reports | Existing `/reports/` and product URLs remain available; the remote-report funnel is removed from the home page and main navigation |
 | Services | `/services/` and 12 service pages, including Root Re-Router alongside drainage installation, cleaning and maintenance. Pages that already exist on floodmitigators.com keep their URLs. |
 | Service areas | `/service-areas/` and 17 neighborhood pages (Memorial, Energy Corridor, Meyerland, Kingwood, Katy, Sugar Land…) |
@@ -33,9 +33,10 @@ Every page has its own title, description, share image and structured data (busi
 - **Phone, email, hours, warranty wording:** `src/data/site.ts`.
 - **Form submissions:** set `PUBLIC_LEAD_ENDPOINT` (in Cloudflare Pages environment variables, or a `.env` file) to any URL that accepts a JSON POST — Formspree, a Supabase Edge Function, a Cloudflare Pages Function. Until then, forms open the visitor’s email app addressed to info@floodmitigators.com; the visitor must press send to deliver the request.
 - **Google Business location and reviews:** `src/data/google-business.ts` stores the verified listing and official Google Maps embed. The card includes Google's business pin and rating/review entry point. `src/data/reviews.ts` holds the dated rating/count and selected original review excerpts; these static excerpts are not an automatically refreshed review feed.
-- **Manny’s photo:** the current portrait is AI-generated and visibly labeled as temporary. Replace `site.owner.photo` in `src/data/site.ts` with the real photo path, set `photoIsPlaceholder` to false, and update the portrait alt text and caption in `src/components/Manny.astro`.
+- **Manny’s photo:** the About section currently uses an actual project photograph. When an approved portrait is available, update `src/components/Manny.astro` with its path, dimensions and accurate alt text.
 - **Project photographs and credentials:** `public/assets/source/` contains optimized copies of the current business site’s photographs, original logo and credential artwork. `src/data/media.ts` records source URLs and captions. The gallery describes visible work without inventing project locations or outcomes.
-- **Interactive house:** `src/components/InteractiveHome.astro`, `src/data/home-drainage-spots.ts` and `src/styles/interactive-home.css`. The supplied house reference was edited with the built-in image tool; optimized files live in `public/assets/photos/houston-drainage-home-*.webp`. `docs/interactive-home-refresh.md` records the prompt and provenance. The image and example routes are illustrative, with six touch/keyboard hotspots and a no-JavaScript fallback.
+- **Interactive house:** `src/components/InteractiveHome.astro`, `src/data/home-drainage-spots.ts` and `src/styles/interactive-home.css`. The supplied house reference was edited with the built-in image tool; provenance is in `docs/interactive-home-refresh.md`. The two views include a basement cutaway, eleven problem spots, seven system components, zoom controls and a no-JavaScript fallback. Phone overviews use smaller responsive images while zoom retains the full image.
+- **Image delivery:** after changing a service-card photograph, credential or house image, run `npm run images:optimize` and commit both `src/data/image-variants.json` and the generated files in `public/assets/optimized/`. Content-hashed filenames allow long caching without stale replacements. Original source files stay intact. The culvert installation image comes from the business's existing culvert page; its provenance is recorded with the other photographs.
 - **A service, area or guide:** edit its entry in `src/data/` or its `.md` file; pages, menus, footer, sitemap and structured data update automatically.
 - **Share image:** after changing the logo, hero photo or phone number, run `npm run build && npm run og`.
 
@@ -52,7 +53,7 @@ npm run dev
 
 ## Spanish content
 
-Spanish pages are generated from the same built HTML, so page structure, assets and controls stay in sync. All translations are saved in `src/i18n/es.json`; the site and normal builds do not call a translation service. Initial copy was machine-translated, with editorial overrides for navigation, forms, main copy and drainage terminology in `es-overrides.json`. A fluent editorial review is recommended before a production launch.
+Spanish pages are generated from the same built HTML, so page structure, assets and controls stay in sync. Translations are saved in `src/i18n/es.json`; the site and normal builds do not call a translation service. Initial copy was machine-translated, with editorial overrides for navigation, forms, main copy and drainage terminology in `es-overrides.json`. Concise Spanish search descriptions are in `es-meta-descriptions.json`. A fluent editorial review is recommended before a production launch.
 
 After adding English content, refresh the built source and sync missing public copy:
 
@@ -75,6 +76,10 @@ npx wrangler deploy --name floodmitigators-preview --assets ./dist --compatibili
 
 The preview build adds `noindex` to every page while retaining the approved floodmitigators.com canonicals. Use the normal `npm run build` for production. Publishing the preview is currently manual; pushing this branch does not deploy it automatically.
 
+Both builds run the SEO contract automatically. `npm run seo:production` or `npm run seo:staging` rechecks the matching existing build. The audit covers metadata, canonicals, language alternatives, sitemap entries, links, image files and legacy redirects; it treats error and utility pages according to their intentional indexing policy. See [the mobile/SEO audit](docs/seo-mobile-audit.md) for results and limits.
+
+The [Houston expansion plan](docs/houston-250-page-plan.md) inventories **125 English page families and 125 Spanish counterparts**. The [sortable CSV](seo/page-plan.csv) contains 54 existing pairs and 71 proposed pairs. Proposed pages require editorial and local evidence review before publication; production builds reject an unapproved new route.
+
 **Cloudflare Pages:** Workers & Pages → Create → Pages → Connect to Git → `acg-data/floodm`. Framework preset Astro (build command `npm run build`, output directory `dist`). `_redirects` and `_headers` are picked up automatically, and every branch gets its own preview link.
 
 ## Check before you ship
@@ -93,4 +98,4 @@ The approved shorter home page replaces the old house band with the interactive 
 npm test
 ```
 
-Type-checks and builds both languages, then loads all 106 content pages in Chromium to check links, files, console errors, titles, structured data, sideways scrolling from 320px phones to 1440px desktops, and accessibility (axe). It also drives the English and Spanish menus, Snapshot, booking, contact, calculator, quiz and checklist flows. `npm run qa:home` checks bilingual estimate validation, consent, email-app fallback, server failure/retry and successful confirmation using a mocked endpoint, plus review attribution and responsive screenshots. Needs Playwright with Chromium on the machine.
+Type-checks and builds both languages, then loads all 108 content pages in Chromium to check links, files, console errors, titles, structured data, sideways scrolling from 320px phones to 1440px desktops, and accessibility (axe). It also drives the English and Spanish menus, Snapshot, booking, contact, calculator, quiz and checklist flows. `npm run qa:home` checks bilingual estimate validation, all service choices, consent, email-app fallback, server failure/retry and successful confirmation using a mocked endpoint, plus review attribution, house controls and responsive screenshots. Needs Playwright with Chromium on the machine.

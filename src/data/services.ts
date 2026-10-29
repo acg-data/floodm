@@ -340,6 +340,7 @@ export const services: Service[] = [
     navName: 'Culvert installation',
     group: 'install',
     icon: 'i-culvert',
+    photo: 'culvert-installation',
     diagram: 'culvert',
     metaTitle: 'Driveway Culvert Installation in Houston',
     metaDescription:

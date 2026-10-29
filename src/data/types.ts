@@ -12,6 +12,7 @@ export const photos = {
   'downspout-catch-basin': { src: '/assets/img/service-downspout-catch-basin.jpg', w: 567, h: 338, alt: 'Downspout connected to a catch basin in a stone bed' },
   'surface-drain': { src: '/assets/img/service-surface-drain.jpg', w: 461, h: 217, alt: 'Square drain grate set into a lawn' },
   'dry-creek': { src: '/assets/img/service-dry-creek.jpg', w: 461, h: 217, alt: 'River-rock drainage channel beside a stone patio' },
+  'culvert-installation': { src: '/assets/source/culvert-installation.webp', w: 800, h: 600, alt: 'Corrugated culvert pipe placed in an excavated roadside trench' },
   technician: { src: '/assets/img/technician.jpg', w: 444, h: 194, alt: 'Flood Mitigators technician inspecting a garden bed beside a stone house' },
   truck: { src: '/assets/source/van-in-action.webp', w: 1440, h: 1080, alt: 'Flood Mitigators service van at a residential property' },
   'root-rerouter': { src: '/assets/source/restored-lawn.webp', w: 680, h: 510, alt: 'Crew members working with turf and soil in a residential yard' },

@@ -4,6 +4,7 @@ import { load } from 'cheerio';
 import { englishPages, visitTranslatable, normalize, origin } from './locale-shared.mjs';
 
 const translations = JSON.parse(await readFile(new URL('../src/i18n/es.json', import.meta.url), 'utf8'));
+const descriptionOverrides = JSON.parse(await readFile(new URL('../src/i18n/es-meta-descriptions.json', import.meta.url), 'utf8'));
 const pages = await englishPages();
 const paths = new Set(pages.map((p) => p.path));
 const missing = new Set();
@@ -28,6 +29,11 @@ const localJson = (value, key = '') => {
 };
 function alternates($, path, spanish) {
   $('link[rel=alternate][hreflang]').remove();
+  if (path.endsWith('404.html')) {
+    $('[data-language=en]').attr('href', '/').attr('aria-current', spanish ? null : 'page');
+    $('[data-language=es]').attr('href', '/es/').attr('aria-current', spanish ? 'page' : null);
+    return;
+  }
   for (const [lang, href] of [['en-US', path], ['es-US', '/es' + path], ['x-default', path]]) $('head').append(`<link rel="alternate" hreflang="${lang}" href="${origin}${href}">`);
   $('[data-language=en]').attr('href', path).attr('aria-current', spanish ? null : 'page');
   $('[data-language=es]').attr('href', '/es' + path).attr('aria-current', spanish ? 'page' : null);
@@ -70,6 +76,9 @@ for (const page of pages) {
   const title = titleOverrides[page.path] || es('head > title').text();
   const displayTitle = title.length > 70 ? title.replace(/\s*\|\s*Flood Mitigators$/, '') : title;
   es('head > title').text(displayTitle); es('meta[property="og:title"]').attr('content', displayTitle);
+  if (descriptionOverrides[page.path]) {
+    es('meta[name=description],meta[property="og:description"]').attr('content', descriptionOverrides[page.path]);
+  }
   es('.language-switch').attr('aria-label', 'Idioma del sitio');
   alternates(es, page.path, true);
   const target = page.path.endsWith('.html') ? join('dist/es', page.path) : join('dist/es', page.path, 'index.html');

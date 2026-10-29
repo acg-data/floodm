@@ -1,0 +1,104 @@
+{
+  "cards": {
+    "/assets/source/drainage-system.webp": {
+      "src": "/assets/optimized/cards/french-drain-640-00ffde8231.webp",
+      "width": 640,
+      "height": 291,
+      "srcset": "/assets/optimized/cards/french-drain-320-00ffde8231.webp 320w, /assets/optimized/cards/french-drain-640-00ffde8231.webp 640w, /assets/optimized/cards/french-drain-960-00ffde8231.webp 960w"
+    },
+    "/assets/source/pump-excavation.webp": {
+      "src": "/assets/optimized/cards/sump-pump-640-95c212296c.webp",
+      "width": 640,
+      "height": 291,
+      "srcset": "/assets/optimized/cards/sump-pump-320-95c212296c.webp 320w, /assets/optimized/cards/sump-pump-640-95c212296c.webp 640w, /assets/optimized/cards/sump-pump-680-95c212296c.webp 680w"
+    },
+    "/assets/img/service-grading.jpg": {
+      "src": "/assets/optimized/cards/grading-293-da45c34ef4.webp",
+      "width": 293,
+      "height": 133,
+      "srcset": "/assets/optimized/cards/grading-293-da45c34ef4.webp 293w"
+    },
+    "/assets/img/service-downspout-catch-basin.jpg": {
+      "src": "/assets/optimized/cards/downspout-567-c92199179a.webp",
+      "width": 567,
+      "height": 258,
+      "srcset": "/assets/optimized/cards/downspout-320-c92199179a.webp 320w, /assets/optimized/cards/downspout-567-c92199179a.webp 567w"
+    },
+    "/assets/img/service-surface-drain.jpg": {
+      "src": "/assets/optimized/cards/surface-drain-461-ae2eb3c20d.webp",
+      "width": 461,
+      "height": 210,
+      "srcset": "/assets/optimized/cards/surface-drain-320-ae2eb3c20d.webp 320w, /assets/optimized/cards/surface-drain-461-ae2eb3c20d.webp 461w"
+    },
+    "/assets/img/service-dry-creek.jpg": {
+      "src": "/assets/optimized/cards/dry-creek-461-426b372386.webp",
+      "width": 461,
+      "height": 210,
+      "srcset": "/assets/optimized/cards/dry-creek-320-426b372386.webp 320w, /assets/optimized/cards/dry-creek-461-426b372386.webp 461w"
+    },
+    "/assets/source/culvert-installation.webp": {
+      "src": "/assets/optimized/cards/culvert-installation-640-bc0510635e.webp",
+      "width": 640,
+      "height": 291,
+      "srcset": "/assets/optimized/cards/culvert-installation-320-bc0510635e.webp 320w, /assets/optimized/cards/culvert-installation-640-bc0510635e.webp 640w, /assets/optimized/cards/culvert-installation-800-bc0510635e.webp 800w"
+    },
+    "/assets/source/restored-lawn.webp": {
+      "src": "/assets/optimized/cards/root-rerouter-640-4e34179c7a.webp",
+      "width": 640,
+      "height": 291,
+      "srcset": "/assets/optimized/cards/root-rerouter-320-4e34179c7a.webp 320w, /assets/optimized/cards/root-rerouter-640-4e34179c7a.webp 640w, /assets/optimized/cards/root-rerouter-680-4e34179c7a.webp 680w"
+    }
+  },
+  "badges": {
+    "/assets/source/nds-certified.webp": {
+      "src": "/assets/optimized/badges/nds-certified-240-178ece0f73.webp",
+      "width": 240,
+      "height": 244,
+      "srcset": "/assets/optimized/badges/nds-certified-120-178ece0f73.webp 120w, /assets/optimized/badges/nds-certified-240-178ece0f73.webp 240w"
+    },
+    "/assets/source/bbb.webp": {
+      "src": "/assets/optimized/badges/bbb-240-9f1acf7af8.webp",
+      "width": 240,
+      "height": 123,
+      "srcset": "/assets/optimized/badges/bbb-120-9f1acf7af8.webp 120w, /assets/optimized/badges/bbb-240-9f1acf7af8.webp 240w"
+    },
+    "/assets/source/ghba.webp": {
+      "src": "/assets/optimized/badges/ghba-138-9ffbf28e79.webp",
+      "width": 138,
+      "height": 96,
+      "srcset": "/assets/optimized/badges/ghba-120-9ffbf28e79.webp 120w, /assets/optimized/badges/ghba-138-9ffbf28e79.webp 138w"
+    },
+    "/assets/source/nahb.webp": {
+      "src": "/assets/optimized/badges/nahb-138-f744e8b3fe.webp",
+      "width": 138,
+      "height": 96,
+      "srcset": "/assets/optimized/badges/nahb-120-f744e8b3fe.webp 120w, /assets/optimized/badges/nahb-138-f744e8b3fe.webp 138w"
+    },
+    "/assets/source/texas-builders.webp": {
+      "src": "/assets/optimized/badges/texas-builders-240-5feefa4974.webp",
+      "width": 240,
+      "height": 98,
+      "srcset": "/assets/optimized/badges/texas-builders-120-5feefa4974.webp 120w, /assets/optimized/badges/texas-builders-240-5feefa4974.webp 240w"
+    },
+    "/assets/source/tfma.webp": {
+      "src": "/assets/optimized/badges/tfma-240-86fc3d834c.webp",
+      "width": 240,
+      "height": 237,
+      "srcset": "/assets/optimized/badges/tfma-120-86fc3d834c.webp 120w, /assets/optimized/badges/tfma-240-86fc3d834c.webp 240w"
+    }
+  },
+  "houses": {
+    "/assets/photos/houston-drainage-problems-v2-1600.webp": {
+      "src": "/assets/optimized/houses/problems-800-11d7e10a48.webp",
+      "width": 800,
+      "height": 400,
+      "srcset": "/assets/optimized/houses/problems-400-11d7e10a48.webp 400w, /assets/optimized/houses/problems-800-11d7e10a48.webp 800w"
+    },
+    "/assets/photos/houston-drainage-system-v2-1600.webp": {
+      "src": "/assets/optimized/houses/system-800-8c074cd7b3.webp",
+      "width": 800,
+      "height": 400,
+      "srcset": "/assets/optimized/houses/system-400-8c074cd7b3.webp 400w, /assets/optimized/houses/system-800-8c074cd7b3.webp 800w"
+    }
+  }
+}

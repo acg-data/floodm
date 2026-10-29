@@ -93,5 +93,19 @@
     "modifications": "Retained the full basement cutaway; removed baked-in labels; reduced glossy treatment. System view adds exposed illustrative drainage connections, pump and outlet. Resized and encoded as WebP.",
     "created": "2026-10-29",
     "promptRecord": "docs/interactive-house-repair.md"
+  },
+  {
+    "id": "culvert-installation",
+    "source": "https://floodmitigators.com/wp-content/uploads/2025/04/houston-top-rated-culvert-installation-services.jpeg",
+    "sourcePage": "https://floodmitigators.com/culvert-installation-houston/",
+    "creator": "Imported from the business's existing website",
+    "files": [
+      "../source/culvert-installation.webp"
+    ],
+    "width": 800,
+    "height": 600,
+    "use": "Culvert installation service photo; describes the visible pipe and trench without asserting a named completed customer project.",
+    "modifications": "Encoded as WebP. Content-hashed responsive card crops are recorded in src/data/image-variants.json.",
+    "retrieved": "2026-10-29"
   }
 ]

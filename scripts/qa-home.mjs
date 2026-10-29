@@ -29,6 +29,8 @@ try {
     assert(!await page.locator('#reports,#snapForm,#areas,.houston-coverage,#houston-facts,#runoff,#crew,#about,#credentials,.aftercare,.project-gallery,.res-grid,.trust').count(),'Removed home content remains');
     assert(!await page.locator('a[href*="/reports/"]').count(),'Home promotes remote reports');
     assert(await page.locator('.home-services .svc').count()===7,'Home must show all seven drainage installation options');
+    assert((await page.locator('.home-services a[href$="/culvert-installation-houston/"] img').getAttribute('src')).includes('culvert-installation'),'Culvert card photo missing');
+    assert(await page.locator('#eService option').count()===14,'Estimate form must include all twelve services plus prompt and help option');
     assert(await page.locator('.maintenance-options a').count()===4,'Home must show all four cleaning and maintenance options');
     assert(await page.locator('.home-root-care a').count()===1,'Root Re-Router soil-care option missing');
     for(const href of await page.locator('.home-services .svc,.maintenance-options a,.home-root-care a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))) assert((await readFile('dist'+href+'index.html','utf8')).length>0,'Service link has no destination: '+href);
@@ -196,7 +198,7 @@ try {
   // A failed second picture leaves the first usable, with an explicit retry.
   const failure=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const failingPage=await failure.newPage();let failImage=true;
-  await failingPage.route('**/houston-drainage-system-v2-*.webp*',route=>failImage?route.abort():route.continue());
+  await failingPage.route(/\/assets\/(?:photos\/houston-drainage-system-v2-\d+|optimized\/houses\/system-\d+-[a-z0-9]+)\.webp(?:\?.*)?$/,route=>failImage?route.abort():route.continue());
   await failingPage.goto('http://127.0.0.1:4394/',{waitUntil:'networkidle'});
   await failingPage.locator('[data-house-view="system"]').click();
   await failingPage.locator('[data-house-error]').waitFor({state:'visible'});
@@ -209,7 +211,7 @@ try {
   // Verify loading feedback while a picture is genuinely pending, then cancel it.
   const delayed=await browser.newContext({viewport:{width:390,height:844}});
   const delayPage=await delayed.newPage();let release;const gate=new Promise(resolve=>release=resolve);
-  await delayPage.route('**/houston-drainage-system-v2-*.webp*',async route=>{await gate;await route.continue();});
+  await delayPage.route(/\/assets\/(?:photos\/houston-drainage-system-v2-\d+|optimized\/houses\/system-\d+-[a-z0-9]+)\.webp(?:\?.*)?$/,async route=>{await gate;await route.continue();});
   await delayPage.goto('http://127.0.0.1:4394/',{waitUntil:'domcontentloaded'});
   await delayPage.locator('[data-house-view="system"]').click();
   await delayPage.locator('[data-house-loading]').waitFor({state:'visible'});

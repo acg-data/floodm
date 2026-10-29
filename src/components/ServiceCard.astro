@@ -2,13 +2,15 @@
 // The original design's photo service card, as a link to the service page.
 import { photos, type Service } from '../data/types';
 import { servicePath } from '../data/services';
+import { optimizedImage } from '../lib/media';
 interface Props { service: Service }
 const { service: s } = Astro.props;
 const p = s.photo ? photos[s.photo] : null;
+const delivery = p ? optimizedImage(p.src, 'cards') : null;
 ---
 <a class="svc" href={servicePath(s)}>
   {p ? (
-    <div class="svc-img"><img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" /></div>
+    <div class="svc-img"><img src={delivery?.src ?? p.src} srcset={delivery?.srcset} sizes={delivery ? '(max-width:600px) calc(100vw - 32px), (max-width:960px) 50vw, 33vw' : undefined} width={delivery?.width ?? p.w} height={delivery?.height ?? p.h} alt={p.alt} loading="lazy" decoding="async" /></div>
   ) : (
     <div class="svc-img svc-art" aria-hidden="true"><svg><use href={`#${s.icon}`} /></svg></div>
   )}

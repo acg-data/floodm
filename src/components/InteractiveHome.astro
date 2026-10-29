@@ -1,5 +1,10 @@
 ---
 import { homeDrainageSpots, homeDrainageSystem } from '../data/home-drainage-spots';
+import { optimizedImage } from '../lib/media';
+const overviewSources = (name:string) => {
+ const source = '/assets/photos/'+name+'-1600.webp';
+ return optimizedImage(source,'houses').srcset+', '+source+' 1600w';
+};
 const views = [
  {id:'problems', title:'Water problems', spots:homeDrainageSpots, image:'houston-drainage-problems-v2', alt:'Brick home with roof runoff, pooled water and a full basement cutaway showing cracks, seepage and a flooded floor', heading:'11 places water can get in', intro:'Explore the yard, roof and basement. Choose an area or tap a marker to see the issue up close.', label:'Choose a water problem'},
  {id:'system', title:'Complete drainage system', spots:homeDrainageSystem, image:'houston-drainage-system-v2', alt:'Same home and basement cutaway with gutters, surface inlets, buried collection pipes, a sump pump, discharge line and outlet exposed', heading:'See how the system connects', intro:'Follow water from the roof and surface inlets to collection pipes, the pump and the outlet away from the house.', label:'Choose a system part'}
@@ -20,7 +25,7 @@ const views = [
     <figure class="home-tour-figure">
      <div class="home-tour-photo" data-house-viewport>
       <div class="house-scene" data-house-scene>
-       <img src={'/assets/photos/'+view.image+'-1600.webp'} srcset={'/assets/photos/'+view.image+'-800.webp 800w, /assets/photos/'+view.image+'-1600.webp 1600w'} sizes="(max-width:900px) calc(100vw - 32px), 800px" width="1600" height="800" alt={view.alt} loading="eager" decoding="async" data-house-image>
+       <img src={'/assets/photos/'+view.image+'-1600.webp'} srcset={overviewSources(view.image)} sizes="(max-width:900px) calc(100vw - 32px), 800px" width="1600" height="800" alt={view.alt} loading="eager" decoding="async" data-house-image>
        <div class="home-hotspots house-enhanced" role="group" aria-label={view.label}>
         {view.spots.map((spot,i)=><button type="button" class="home-hotspot" aria-pressed="false" aria-label={(i+1)+'. '+spot.title} aria-controls={'house-'+view.id+'-detail'} data-house-spot={i} data-x={spot.x} data-y={spot.y} data-zone={spot.zone} style={'left:'+spot.x+'%;top:'+spot.y+'%'}><span aria-hidden="true">{i+1}</span></button>)}
        </div>

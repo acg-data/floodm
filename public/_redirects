@@ -6,6 +6,10 @@
 /contact-us            /contact/                            301
 /flood-tips-faq-2/     /faq/                                301
 /flood-tips-faq-2      /faq/                                301
+/flood-tips-faq/       /resources/                          301
+/flood-tips-faq        /resources/                          301
+/sitemap_index.xml    /sitemap-index.xml                   301
+/page-sitemap.xml     /sitemap-0.xml                       301
 /rootrerouter          /rootrerouter/                      301
 /flood-snapshot/       /reports/flood-snapshot/             301
 /flood-snapshot        /reports/flood-snapshot/             301

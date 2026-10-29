@@ -6,8 +6,11 @@
   "description": "Flood Mitigators — Houston flood assessments & drainage. floodmitigators.com",
   "scripts": {
     "dev": "astro dev --host",
-    "build": "astro build && node scripts/build-locales.mjs",
-    "build:preview": "astro build --mode preview && node scripts/build-locales.mjs",
+    "build": "astro build && node scripts/build-locales.mjs && node scripts/seo-audit.mjs --environment=production",
+    "build:preview": "astro build --mode preview && node scripts/build-locales.mjs && node scripts/seo-audit.mjs --environment=staging",
+    "images:optimize": "node scripts/optimize-media.mjs",
+    "seo:production": "node scripts/seo-audit.mjs --environment=production",
+    "seo:staging": "node scripts/seo-audit.mjs --environment=staging",
     "translations:sync": "node scripts/sync-translations.mjs",
     "start": "node scripts/serve.mjs",
     "check": "astro check",
