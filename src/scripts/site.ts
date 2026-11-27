@@ -104,7 +104,7 @@ $('#bookDoneClose')?.addEventListener('click', closeBook);
 dlg?.addEventListener('click', (e) => {
   if (e.target === dlg) closeBook();
 });
-// Open the dialog straight away from links like /contact/#book or ?book=install&svc=…
+// Open the dialog straight away from links like /contact-us/#book or ?book=install&svc=…
 const params = new URLSearchParams(location.search);
 if (params.has('book')) openBook(params.get('book'), params.get('svc'));
 
@@ -125,7 +125,7 @@ bf?.addEventListener('submit', async (e) => {
     return;
   }
   let need = bf.querySelector<HTMLInputElement>('input[name=need]:checked')?.value || 'Assessment';
-  if (need === 'Drainage install quote' && bf.dataset.svc) need += ` (${bf.dataset.svc})`;
+  if (need === 'Property project quote' && bf.dataset.svc) need += ` (${bf.dataset.svc})`;
   const result = await sendLead(tr('Assessment request', 'Solicitud de evaluación'), {
     name,
     email,

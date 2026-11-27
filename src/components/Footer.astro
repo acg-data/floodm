@@ -10,8 +10,7 @@ import { guides, tools, guidePath } from '../data/resources';
   <div class="wrap">
     <div class="fbrand">
       <a class="brand" href="/" aria-label="Flood Mitigators home">
-        <img class="mark" src="/assets/img/logo-mark-white.png" width="293" height="100" alt="" loading="lazy" decoding="async">
-        <img class="word" src="/assets/img/logo-wordmark-white.png" width="345" height="100" alt="Flood Mitigators" loading="lazy" decoding="async">
+        <img class="brand-logo" src="/assets/brand/flood-mitigators-logo.png" width="1920" height="640" alt="Flood Mitigators">
       </a>
       <p class="tag">Houston yard drainage, from the first conversation to the final water test. Family-owned and Houston-operated.</p>
       <ul class="contact">
@@ -28,14 +27,14 @@ import { guides, tools, guidePath } from '../data/resources';
     <div><h3>Services</h3><ul>{services.map((s) => <li><a href={servicePath(s)}>{s.navName}</a></li>)}</ul></div>
     <div>
       <h3>Company</h3>
-      <ul><li><a href="/about/">About &amp; Manny</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/warranty-and-care/">Warranty &amp; care</a></li><li><a href="/contact/">Contact</a></li><li><a href="/emergency/">24/7 emergency</a></li><li><a href="/faq/">FAQ</a></li></ul>
+      <ul><li><a href="/about-us/">About &amp; Manny</a></li><li><a href="/our-work/">Our work</a></li><li><a href="/warranty-and-care/">Warranty &amp; care</a></li><li><a href="/contact-us/">Contact</a></li><li><a href="/emergency/">24/7 emergency</a></li><li><a href="/flood-tips-faq-2/">FAQ</a></li></ul>
     </div>
     <div>
       <h3>Resources</h3>
       <ul>
         {guides.slice(0, 3).map((g) => <li><a href={guidePath(g.slug)}>{g.title}</a></li>)}
         {tools.map((t) => <li><a href={t.href}>{t.title}</a></li>)}
-        <li><a href="/resources/">All resources</a></li>
+        <li><a href="/flood-tips-faq/">Homeowner flood tips</a></li><li><a href="/resources/">All resources</a></li>
       </ul>
     </div>
     <div class="legal"><span>© {new Date().getFullYear()} Flood Mitigators · Family-owned in Houston, TX</span><span><a href="/privacy/">Privacy</a> · <a href="/sitemap-index.xml">Sitemap</a></span></div>

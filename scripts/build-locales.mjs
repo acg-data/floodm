@@ -41,7 +41,7 @@ function alternates($, path, spanish) {
 const output = [];
 const titleOverrides = {
   '/emergency/': 'Emergencias de drenaje 24/7 en Houston | Flood Mitigators',
-  '/faq/': 'Preguntas sobre drenaje en Houston | Flood Mitigators',
+  '/flood-tips-faq-2/': 'Preguntas sobre drenaje en Houston | Flood Mitigators',
   '/services/': 'Servicios de drenaje en Houston | Flood Mitigators',
   '/french-drain-installation-houston/': 'Drenajes franceses en Houston | Flood Mitigators',
   '/sump-pump-installation-houston/': 'Bombas de sumidero en Houston | Flood Mitigators',

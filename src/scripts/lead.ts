@@ -2,6 +2,15 @@
 // opens the visitor's email app with the request filled in, so nothing is lost.
 export type LeadResult = 'sent' | 'mailto' | 'failed';
 import { isSpanish } from './locale';
+import { initializeAdTracking, trackLeadReceipt } from './ad-tracking';
+
+const attributionKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','gbraid','wbraid','fbclid'];
+export function captureAttribution(){
+  const params=new URLSearchParams(location.search);
+  const current=Object.fromEntries(attributionKeys.filter(k=>params.has(k)).map(k=>[k,params.get(k)!.slice(0,250)]));
+  try{if(!sessionStorage.getItem('fm-landing'))sessionStorage.setItem('fm-landing',location.origin+location.pathname);if(Object.keys(current).length)sessionStorage.setItem('fm-attribution',JSON.stringify(current));}catch{}
+  initializeAdTracking();
+}
 
 export function leadConfig() {
   const d = document.body.dataset;
@@ -12,12 +21,18 @@ export async function sendLead(kind: string, data: Record<string, string>): Prom
   const { endpoint, email } = leadConfig();
   if (endpoint) {
     try {
+      captureAttribution();
+      let attribution={},landingPage=location.origin+location.pathname;
+      try{attribution=JSON.parse(sessionStorage.getItem('fm-attribution')||'{}');landingPage=sessionStorage.getItem('fm-landing')||landingPage;}catch{}
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ kind, page: location.href, ...data }),
+        body: JSON.stringify({ kind, page: location.origin+location.pathname, ...data, contactConsent:true, submissionId:data.submissionId||crypto.randomUUID(), attribution,landingPage }),
       });
-      return res.ok ? 'sent' : 'failed';
+      const receipt=await res.json();
+      if(!res.ok||receipt.ok!==true||receipt.accepted!==true||!receipt.leadId)return 'failed';
+      trackLeadReceipt(receipt,data.service||data.request||kind);
+      return 'sent';
     } catch {
       return 'failed';
     }

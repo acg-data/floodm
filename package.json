@@ -18,6 +18,8 @@
     "qa:home": "node scripts/qa-home.mjs",
     "qa:spanish": "node scripts/qa-spanish.mjs",
     "qa:reviews": "node scripts/qa-reviews.mjs",
+    "test:forms": "node --test scripts/forms.test.mjs scripts/worker-production.test.mjs",
+    "qa:ads": "node scripts/qa-ad-forms.mjs",
     "og": "node scripts/make-og.mjs"
   },
   "engines": {

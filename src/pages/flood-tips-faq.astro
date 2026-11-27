@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { breadcrumbLd } from '../lib/schema';
+const crumbs=[{name:'Homeowner flood tips',href:'/flood-tips-faq/'}];
+---
+<Base title="Homeowner Flood Tips" description="Houston homeowner flood tips: prepare property records, check drainage maintenance, use official flood maps and alerts, and plan improvements with Flood Mitigators." jsonLd={[breadcrumbLd(crumbs)]}>
+ <PageHero crumbs={crumbs} eyebrow="Houston homeowner resources" headline={['Homeowner flood tips.','Prepare before the next storm.']} lede="Know the water path on your lot, keep useful records and use official information for conditions beyond your property."/>
+ <section class="section band-white"><div class="wrap prose" style="max-width:850px">
+  <h2>Know your property and the surrounding flood context</h2><p>Save your survey, existing drainage drawing and locations of collection points and outlets. Use the <a href="https://msc.fema.gov/portal/home">FEMA Flood Map Service Center</a> and <a href="https://www.hcfcd.org/Resources/Interactive-Mapping-Tools">Harris County mapping tools</a> for address-level information. A map is part of the picture; the actual lot grades and receiving outlet still need inspection for a drainage project.</p>
+  <h2>Review the drainage route while conditions are dry</h2><p>Look at accessible grates and outlets for leaves, sediment and visible damage. Keep a record of recurring restrictions and any pump alarms. Follow the installed system’s maintenance instructions and use appropriate service help for heavy covers, wet basins and electrical equipment.</p><p>Use our <a href="/resources/catch-basin-maintenance/">catch basin checklist</a>, <a href="/resources/drainage-maintenance-record/">maintenance record guide</a> and <a href="/resources/hurricane-season-checklist/">hurricane-season checklist</a> to organize the review.</p>
+  <h2>Use official alerts and preparedness guidance</h2><p>Keep the <a href="https://www.harriscountyfws.org/">Harris County Flood Warning System</a> and <a href="https://www.ready.gov/floods">Ready.gov flood guidance</a> available. Follow local emergency instructions and use official sources for active conditions. Observations for a drainage estimate should be made only from a safe, dry location.</p>
+  <h2>Separate ordinary yard runoff from outside floodwater</h2><p>A private drainage system is designed for a collection area and a receiving outlet. Water from a flooded street, creek or bayou can exceed that system’s function. An honest plan explains what the proposed work addresses, how it is tested and which conditions remain outside its scope.</p>
+  <h2>Document the problem before choosing a fix</h2><p>Save dated photos of where water first appears, where it travels and how long it remains after rain. Note recent patio, landscape or irrigation changes. Share those records during an <a href="/contact-us/">onsite drainage assessment</a> so the proposed work addresses the actual source and route.</p><p>Find service and warranty answers in our <a href="/flood-tips-faq-2/">frequently asked questions</a>, or browse the <a href="/resources/">complete guide library</a>.</p>
+ </div></section><FinalCta/>
+</Base>

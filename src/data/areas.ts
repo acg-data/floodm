@@ -1,3 +1,4 @@
+import { newAreas } from './new-areas';
 import type { Area } from './types';
 
 // Houston-area communities with their own service-area page. Local notes stick
@@ -5,6 +6,7 @@ import type { Area } from './types';
 // runs across a lot — it does not stop bayou, street or reservoir flooding.
 
 export const areas: Area[] = [
+  ...newAreas,
   {
     slug: 'memorial',
     name: 'Memorial',

@@ -68,4 +68,4 @@ Those can be signs of foundation movement that needs a professional evaluation. 
 
 ## How Flood Mitigators can help
 
-Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address to see your lot’s grade relative to the street and how much water your roof sheds in a heavy storm. If water is collecting at your foundation, [book an assessment](/contact/) and a mitigation specialist will walk the property with you on video and design a plan to move that water away from the slab.
+Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address to see your lot’s grade relative to the street and how much water your roof sheds in a heavy storm. If water is collecting at your foundation, [book an assessment](/contact-us/) and a mitigation specialist will walk the property with you on video and design a plan to move that water away from the slab.

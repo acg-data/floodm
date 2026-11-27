@@ -7,8 +7,8 @@ import Steps from '../components/Steps.astro';
 import { site } from '../data/site';
 import { services } from '../data/services';
 import { breadcrumbLd } from '../lib/schema';
-const crumbs = [{ name: 'Contact', href: '/contact/' }];
-const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Flood Mitigators', url: `${site.url}/contact/`, about: { '@id': `${site.url}/#business` } };
+const crumbs = [{ name: 'Contact', href: '/contact-us/' }];
+const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Flood Mitigators', url: `${site.url}/contact-us/`, about: { '@id': `${site.url}/#business` } };
 ---
 <Base title="Contact Our Houston Drainage Team" description={`Talk to Manny’s Houston drainage team. Call or text ${site.phone.display}, email ${site.email}, or request an assessment for your Houston-area home.`} jsonLd={[contactLd, breadcrumbLd(crumbs)]}>
   <PageHero crumbs={crumbs} eyebrow="Contact our Houston team" headline={['Let’s get your Houston yard', 'draining again.']} lede="Tell Manny’s team where the water collects. Send a request, call or text photos of your yard. If water is threatening your home right now, call for emergency help." />

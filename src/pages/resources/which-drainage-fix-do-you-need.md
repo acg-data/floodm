@@ -64,4 +64,4 @@ It’s rare for a Houston yard to have a single problem. A typical plan might pi
 
 ## How Flood Mitigators can help
 
-Not sure which of these you need? Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address, which includes your lot’s elevation relative to the street and how much water your roof sheds. Then [book an assessment](/contact/) and a mitigation specialist will review the property with you and recommend the fixes in the order that matters.
+Not sure which of these you need? Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address, which includes your lot’s elevation relative to the street and how much water your roof sheds. Then [book an assessment](/contact-us/) and a mitigation specialist will review the property with you and recommend the fixes in the order that matters.

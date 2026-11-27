@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "source-audit", "qa-houston", "qa-bilingual"]
+  "exclude": ["dist", "launch", "worker-configuration.d.ts", "source-audit", "qa-houston", "qa-bilingual"]
 }

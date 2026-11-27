@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { planningGuides } from '../../data/planning-guides';
 import PageHero from '../../components/PageHero.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import { guides, tools, guidePath } from '../../data/resources';
@@ -15,7 +16,7 @@ const crumbs = [{ name: 'Resources', href: '/resources/' }];
       <div class="res-grid">
         <a class="res" href="/resources/houston-rainfall-flood-facts/"><svg aria-hidden="true"><use href="#i-drop"/></svg><h3>Houston rain &amp; flood facts</h3><p>Local rainfall records, monthly totals and sourced storm damage context.</p><span class="link-arrow">Explore the facts <svg><use href="#i-arrow"/></svg></span></a>
         {guides.map((g) => <a class="res" href={guidePath(g.slug)}><svg aria-hidden="true"><use href={`#${g.icon}`}/></svg><h3>{g.title}</h3><p>{g.summary}</p><span class="link-arrow">Read the guide <svg><use href="#i-arrow"/></svg></span></a>)}
-        <a class="res" href="/faq/"><svg aria-hidden="true"><use href="#i-question"/></svg><h3>Frequently asked questions</h3><p>Assessments, drainage basics, warranty and emergencies, answered straight.</p><span class="link-arrow">Read the FAQ <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="res" href="/flood-tips-faq-2/"><svg aria-hidden="true"><use href="#i-question"/></svg><h3>Frequently asked questions</h3><p>Assessments, drainage basics, warranty and emergencies, answered straight.</p><span class="link-arrow">Read the FAQ <svg><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </section>
@@ -36,5 +37,6 @@ const crumbs = [{ name: 'Resources', href: '/resources/' }];
     </div>
   </section>
   <section class="section band-ice"><div class="wrap"><div class="section-head"><h2>Keep Houston&rsquo;s flood resources handy.</h2><p class="lede">Official maps, local alerts and emergency preparation information to use alongside your property plan.</p></div><ul class="official-resources"><li><a href="https://www.harriscountyfws.org/" target="_blank" rel="noopener">Harris County Flood Warning System</a><p>Local rainfall and water-level observations.</p></li><li><a href="https://www.harriscountyfrm.org/" target="_blank" rel="noopener">Harris County Floodplain Reference Marks</a><p>Reference information for local floodplain elevations.</p></li><li><a href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener">FEMA Flood Map Service Center</a><p>Look up the published flood map for an address.</p></li><li><a href="https://www.ready.gov/floods" target="_blank" rel="noopener">Ready.gov flood preparation</a><p>Preparation and safety guidance before, during and after flooding.</p></li></ul></div></section>
+  <section class="section band-ice"><div class="wrap"><div class="section-head"><h2>Planning and maintenance library</h2><p class="lede">Compare options, prepare a project brief and understand the work before requesting an estimate.</p></div><div class="res-grid">{planningGuides.map(g=><a class="res" href={`/resources/${g[0]}/`}><h3>{g[1]}</h3><p>{g[2]}</p><span class="link-arrow">Read the planning guide</span></a>)}</div></div></section>
   <FinalCta />
 </Base>

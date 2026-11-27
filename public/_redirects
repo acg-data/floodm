@@ -1,15 +1,14 @@
-# Pages on the current floodmitigators.com that moved (Cloudflare Pages / Netlify).
-# Service pages keep their existing URLs, so they need no redirect.
-/about-us/             /about/                              301
-/about-us              /about/                              301
-/contact-us/           /contact/                            301
-/contact-us            /contact/                            301
-/flood-tips-faq-2/     /faq/                                301
-/flood-tips-faq-2      /faq/                                301
-/flood-tips-faq/       /resources/                          301
-/flood-tips-faq        /resources/                          301
-/sitemap_index.xml    /sitemap-index.xml                   301
-/page-sitemap.xml     /sitemap-0.xml                       301
-/rootrerouter          /rootrerouter/                      301
-/flood-snapshot/       /reports/flood-snapshot/             301
-/flood-snapshot        /reports/flood-snapshot/             301
+# Canonical legacy routes retained as 200 pages; newer aliases redirect back.
+/about/ /about-us/ 301
+/about /about-us/ 301
+/contact/ /contact-us/ 301
+/contact /contact-us/ 301
+/faq/ /flood-tips-faq-2/ 301
+/faq /flood-tips-faq-2/ 301
+/sitemap_index.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-0.xml 301
+/flood-snapshot/ /reports/flood-snapshot/ 301
+/flood-snapshot /reports/flood-snapshot/ 301
+/es/about/ /es/about-us/ 301
+/es/contact/ /es/contact-us/ 301
+/es/faq/ /es/flood-tips-faq-2/ 301

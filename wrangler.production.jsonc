@@ -1,0 +1,19 @@
+{
+  "name": "floodmitigators-site",
+  "main": "worker.production.mjs",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "floodmitigators.com/*", "zone_name": "floodmitigators.com" },
+    { "pattern": "www.floodmitigators.com/*", "zone_name": "floodmitigators.com" }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

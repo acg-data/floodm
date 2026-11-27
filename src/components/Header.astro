@@ -22,8 +22,7 @@ const here = (href: string) => (path === href ? 'page' : undefined);
 <header class="header" id="hdr">
   <div class="wrap" style="position:relative">
     <a class="brand" href="/" aria-label="Flood Mitigators home">
-      <img class="mark" src="/assets/img/logo-mark.png" width="293" height="100" alt="">
-      <img class="word" src="/assets/img/logo-wordmark.png" width="364" height="100" alt="Flood Mitigators">
+      <img class="brand-logo" src="/assets/brand/flood-mitigators-logo.png" width="1920" height="640" alt="Flood Mitigators">
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
     <nav class="nav" id="nav" aria-label="Primary">
@@ -95,7 +94,7 @@ const here = (href: string) => (path === href ? 'page' : undefined);
                 <span><b>{t.title}</b><small>{t.summary}</small></span>
               </a>
             ))}
-            <a href="/faq/" aria-current={here('/faq/')}>
+            <a href="/flood-tips-faq-2/" aria-current={here('/flood-tips-faq-2/')}>
               <svg aria-hidden="true"><use href="#i-question"/></svg>
               <span><b>FAQ</b><small>Straight answers to common questions.</small></span>
             </a>
@@ -104,8 +103,8 @@ const here = (href: string) => (path === href ? 'page' : undefined);
         </div>
       </div>
 
-      <a class="navlink" href="/about/" aria-current={here('/about/')}>About</a>
-      <a class="navlink nav-sm" href="/contact/" aria-current={here('/contact/')}>Contact</a>
+      <a class="navlink" href="/about-us/" aria-current={here('/about-us/')}>About</a>
+      <a class="navlink nav-sm" href="/contact-us/" aria-current={here('/contact-us/')}>Contact</a>
       <a class="navlink nav-sm nav-em" href="/emergency/" aria-current={here('/emergency/')}>24/7 emergency</a>
       <a class="btn btn-primary nav-phone" href={site.phone.href}>{site.phone.display}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </nav>

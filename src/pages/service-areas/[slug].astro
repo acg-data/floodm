@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { newAreaEvidence } from '../../data/new-areas';
 import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Steps from '../../components/Steps.astro';
 import Faq from '../../components/Faq.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import LandingLeadForm from '../../components/LandingLeadForm.astro';
 import { areas, areaBySlug, areaPath } from '../../data/areas';
 import { serviceBySlug } from '../../data/services';
 import type { Area, Faq as FaqItem } from '../../data/types';
@@ -27,6 +29,7 @@ const faqs: FaqItem[] = [
   { q: `Will a drainage system keep ${a.name} floodwater out?`, a: `Yard drainage handles the water that falls on and runs across your lot. It won’t hold back a bayou, creek or street that’s overtopped${a.waterways.length ? ` — and in ${a.name}, ${a.waterways[0]} matters` : ''}. During your onsite assessment, we explain what a proposed system can handle and where its limits are.` },
   { q: 'How do I start?', a: 'Call or text (281) 849-1082, or request a free estimate. We arrange an onsite drainage assessment, inspect the problem areas and propose a solution before scheduling installation.' },
 ];
+if(newAreaEvidence[a.slug])faqs.unshift({q:newAreaEvidence[a.slug].question,a:newAreaEvidence[a.slug].answer});
 const placeLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -34,17 +37,18 @@ const placeLd = {
   description: a.metaDescription,
   url: `${site.url}${areaPath(a)}`,
   provider: { '@id': `${site.url}/#business` },
-  areaServed: { '@type': 'Place', name: `${a.name}, TX`, containedInPlace: { '@type': 'AdministrativeArea', name: `${a.county} County, TX` } },
+  areaServed: { '@type': 'Place', name: `${a.name}, TX`, ...(!newAreaEvidence[a.slug] ? {containedInPlace: { '@type': 'AdministrativeArea', name: `${a.county} County, TX` }} : {}) },
 };
 ---
 
 <Base title={`${a.name} Drainage & Flood Mitigation`} description={a.metaDescription} jsonLd={[placeLd, breadcrumbLd(crumbs), faqLd(faqs)]}>
-  <PageHero crumbs={crumbs} eyebrow={`${a.region} · ${a.county} County`} headline={[`${a.name} yards,`, 'drained right.']} lede={a.lede}>
+  <PageHero crumbs={crumbs} eyebrow={newAreaEvidence[a.slug] ? a.region : `${a.region} · ${a.county} County`} headline={[`${a.name} yards,`, 'drained right.']} lede={a.lede}>
     <div class="hero-actions">
       <button class="btn btn-primary" data-book="assessment">Arrange an onsite assessment <svg><use href="#i-arrow"/></svg></button>
       <a class="link-arrow" href={site.phone.href}>Call {site.phone.display} <svg><use href="#i-arrow"/></svg></a>
     </div>
     {a.waterways.length > 0 && <div class="water-tags" aria-label="Nearby waterways">{a.waterways.map((w) => <span><svg aria-hidden="true"><use href="#i-drop"/></svg>{w}</span>)}</div>}
+    <Fragment slot="visual"><LandingLeadForm service="Drainage assessment" area={a.name}/></Fragment>
   </PageHero>
 
   <section class="section band-white">
@@ -87,5 +91,6 @@ const placeLd = {
     </div>
   </section>
 
+  {newAreaEvidence[a.slug]&&<section class="section band-white"><div class="wrap prose"><h2>Local planning resources for {a.name}</h2><p>Coverage confirmed by Flood Mitigators; local planning notes reviewed November 27, 2026. This page describes service from our Houston business and does not represent an office in {a.name}.</p><ul><li><a href={newAreaEvidence[a.slug].source}>Local jurisdiction and drainage information</a></li><li><a href="https://www.hcfcd.org/Resources/Interactive-Mapping-Tools">Harris County address and watershed mapping</a></li><li><a href="https://msc.fema.gov/portal/home">FEMA address-level flood maps</a></li></ul><p>Confirm the jurisdiction, applicable requirements and map information for your exact address before construction. County boundaries and mailing-city names alone do not establish the authority for an outlet connection.</p></div></section>}
   <FinalCta title={`Get ahead of the next storm in ${a.name}.`} />
 </Base>

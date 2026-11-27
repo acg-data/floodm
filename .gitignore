@@ -6,3 +6,9 @@ dist/
 source-audit/
 translation-missing.json
 qa-bilingual/
+launch/production-dist/
+launch/worker-dry-run/
+launch/screenshots/
+launch/screaming-frog-local/crawl.seospider
+launch/
+worker-configuration.d.ts

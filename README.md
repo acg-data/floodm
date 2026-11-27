@@ -4,7 +4,11 @@ Website for **Flood Mitigators**, the family-owned Houston flood assessment and 
 
 The look follows the original Flood Mitigators brand — Plus Jakarta Sans and the navy/blue/sky/ice palette — across a full [Astro](https://astro.build) site. The home page focuses on onsite Houston drainage assessments, installation, credentials and Google reviews. Facts, calculators and detailed resources have their own pages. It builds to plain static files.
 
-## What’s on the site (54 pages in each language)
+## November 2026 release
+
+The current release builds **250 indexable English/Spanish URLs**, with **27 service landing pages** and working inline lead forms. See [the launch record](docs/launch-2026-11-27.md) for the added services, locations, request handling, advertising events, validation and remaining domain-access requirement. The page inventory lives in `seo/page-plan.csv` and `seo/page-plan.json`.
+
+## Original site sections
 
 English pages have matching Spanish pages at `/es/`, with a language switch that keeps the current page. The build also generates English/Spanish canonical and language-alternate metadata and a combined sitemap. Each language has its own 404 page.
 
@@ -32,7 +36,7 @@ Every page has its own title, description, share image and structured data (busi
 
 - **Phone, email, hours, warranty wording:** `src/data/site.ts`.
 - **Top contact strip:** the former marketing/emergency text was removed. It shows the phone and language switch. Set `site.license` only when the owner provides the actual license label/type and number; no license number is currently recorded or displayed.
-- **Form submissions:** set `PUBLIC_LEAD_ENDPOINT` (in Cloudflare Pages environment variables, or a `.env` file) to any URL that accepts a JSON POST — Formspree, a Supabase Edge Function, a Cloudflare Pages Function. Until then, forms open the visitor’s email app addressed to info@floodmitigators.com; the visitor must press send to deliver the request.
+- **Form submissions:** `src/data/site.ts` defaults to the deployed `/api/leads` endpoint on the preview Worker. Requests are saved before confirmation; production-origin leads notify the existing team inboxes. Preview submissions are stored as tests. An override must return `{ok:true, accepted:true, leadId, testMode}`. See the launch record and `worker.forms.mjs`.
 - **Google Business location and reviews:** `src/data/google-business.ts` stores the verified listing and official Google Maps embed. The card includes Google's business pin and rating/review entry point. `src/data/reviews.ts` holds the dated rating/count and selected original review excerpts; these static excerpts are not an automatically refreshed review feed.
 - **Moving review cards:** `src/components/Reviews.astro` displays three centered cards on desktop and a swipeable row on phones. It loops while visible, pauses for hover/focus and stops after manual navigation until Play is selected. Reduced-motion and no-JavaScript visitors get a static scroller. `npm run qa:reviews` checks the loop, controls, source records and bilingual accessibility.
 - **Manny’s photo:** the About section currently uses an actual project photograph. When an approved portrait is available, update `src/components/Manny.astro` with its path, dimensions and accurate alt text.

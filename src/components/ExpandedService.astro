@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Faq from './Faq.astro';
+import FinalCta from './FinalCta.astro';
+import LandingLeadForm from './LandingLeadForm.astro';
+import { expandedServices } from '../data/expansion';
+import { projectPhotos } from '../data/media';
+import { photos } from '../data/types';
+import { site } from '../data/site';
+import { breadcrumbLd } from '../lib/schema';
+interface Props { service: (typeof expandedServices)[number] }
+const {service:s}=Astro.props;
+const project=projectPhotos.find(p=>p.id===s.photo);
+const other=photos[s.photo as keyof typeof photos];
+const photo=project?{src:project.file,w:project.width,h:project.height,alt:project.alt,caption:project.caption}:other?{...other,caption:'Landscape grading and a stone drainage feature; illustrative service image.'}:null;
+const crumbs=[{name:'Services',href:'/services/'},{name:s.name,href:`/${s.slug}/`}];
+const faqs=[{q:s.question,a:s.answer},{q:'What information helps with an estimate?',a:'Send your address, photos of the work area, a description of the problem and any survey or prior plans. We confirm access, the proposed scope and any specialist or permit requirements before work is scheduled.'}];
+const description=`${s.name} in Houston. ${s.summary}`;
+const ld={'@context':'https://schema.org','@type':'Service',name:s.name,description:s.summary,url:`${site.url}/${s.slug}/`,provider:{'@id':`${site.url}/#business`},areaServed:{'@type':'City',name:'Houston'}};
+---
+<Base title={`${s.name.replace(' installation & repair','')} in Houston`} description={description} jsonLd={[breadcrumbLd(crumbs),ld]}>
+ <PageHero crumbs={crumbs} eyebrow="Houston property services" headline={[`${s.name} in Houston.`,'Request your estimate.']} lede={s.summary}>
+  <div class="hero-actions"><button class="btn btn-primary" data-book="install" data-svc={s.name}>Request a property estimate</button><a class="link-arrow" href={site.phone.href}>Call {site.phone.display}</a></div>
+  <Fragment slot="visual"><LandingLeadForm service={s.name}/></Fragment>
+ </PageHero>
+ <section class="section band-white"><div class="wrap two-col wide-left"><div class="prose"><h2>Start with the conditions on your lot.</h2><p class="lead-in">{s.intro}</p><h2>What changes the right approach?</h2><p>{s.decision}</p></div><aside class="panel">{photo&&<figure class="visual-photo"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy"/></figure>}<h2>What we review</h2><ul class="ticks">{s.scope.map(item=><li>{item}</li>)}</ul>{photo&&<p class="small">Photo: {photo.caption}</p>}</aside></div></section>
+ <section class="section band-ice"><div class="wrap prose"><h2>A clear scope before work starts.</h2><p>Your proposal identifies the work area, materials, access, finish restoration and responsibilities for any specialist work. Pricing depends on site conditions and the agreed scope. If the assessment reveals work outside that scope, we discuss the change before proceeding.</p><p>Our Houston team serves the <a href="/service-areas/">Greater Houston service area</a>. These are service visits from one business, with one central contact; a neighborhood page does not represent an additional office.</p><p>Planning more than one improvement? Coordinate this work with <a href="/grading-drainage-houston/">yard grading</a>, <a href="/downspout-catch-basin-houston/">roof runoff drainage</a> and the <a href="/services/">full service list</a> so the finished surfaces and underground routes work together.</p></div></section>
+ <section class="section faq"><div class="wrap faq-grid"><div><h2>{s.name}: planning questions</h2><p>Reviewed by Flood Mitigators on November 27, 2026.</p></div><Faq items={faqs}/></div></section>
+ <section class="section band-white"><div class="wrap"><h2>Related property services</h2><ul class="area-list">{expandedServices.filter(x=>x.slug!==s.slug).slice(0,6).map(x=><li><a href={`/${x.slug}/`}>{x.name}</a></li>)}</ul></div></section>
+ <FinalCta title="Talk through your next property project." book="install" svc={s.name}/>
+</Base>

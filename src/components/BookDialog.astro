@@ -18,7 +18,7 @@ const reportPage = Astro.url.pathname.startsWith('/reports/');
           <div class="opt"><input type="radio" name="need" id="need-assessment" value="Onsite drainage assessment" checked><label for="need-assessment"><b>Onsite assessment</b><span>Visit my property</span></label></div>
           <div class="opt"><input type="radio" name="need" id="need-maintenance" value="Drainage maintenance or repair"><label for="need-maintenance"><b>Maintenance &amp; repair</b><span>Existing drainage</span></label></div>
         </>}
-        <div class="opt"><input type="radio" name="need" id="need-install" value="Drainage install quote"><label for="need-install"><b>Install quote</b><span id="svcHint">Drainage work</span></label></div>
+        <div class="opt"><input type="radio" name="need" id="need-install" value="Property project quote"><label for="need-install"><b>Project quote</b><span id="svcHint">Property services</span></label></div>
       </div>
       <div class="f2">
         <div class="fld"><label for="bName">Name</label><input id="bName" name="name" autocomplete="name" required></div>
@@ -39,7 +39,7 @@ const reportPage = Astro.url.pathname.startsWith('/reports/');
       <div class="fld"><label for="bAddr">Property address</label><input id="bAddr" name="address" autocomplete="street-address" placeholder="Street, city, ZIP" required></div>
       <div class="fld"><label for="bNotes">Anything else? <small>optional</small></label><textarea id="bNotes" name="notes" placeholder="Where the water sits, how long it stays, what you've tried"></textarea></div>
       <p class="form-error" id="bookErr" hidden></p>
-      <div class="dlg-foot"><small>We only use this to reply about your property.</small><button class="btn btn-primary" type="submit">Send request <svg><use href="#i-arrow"/></svg></button></div>
+          <div class="dlg-foot"><small>By sending, you allow us to reply about your property. <a href="/privacy/">Privacy policy</a>.</small><button class="btn btn-primary" type="submit">Send request <svg><use href="#i-arrow"/></svg></button></div>
     </div>
     <div class="dlg-done" id="bookDone" hidden>
       <span class="ok"><svg><use href="#i-check"/></svg></span>

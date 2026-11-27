@@ -85,7 +85,8 @@ for(const old of legacy){if(byPath.has(old))continue;const redirect=redirects.ge
 const reachable=new Set(['/','/es/']);let changed=true;
 while(changed){changed=false;for(const p of pages)if(reachable.has(p.path))for(const href of p.links){if(!href.startsWith('/')&&!href.startsWith(origin))continue;const path=new URL(href,origin).pathname;if(byPath.has(path)&&!reachable.has(path)){reachable.add(path);changed=true;}}}
 for(const p of pages)if(!p.isError&&!isUtility(p.path)&&!reachable.has(p.path))error(p.path,'Content page is orphaned from home navigation');
-if(plan.rows.length!==125||new Set(plan.rows.flatMap(p=>[p.path,p.spanishPath])).size!==250)error('page-plan','Plan must contain 125 unique language pairs / 250 URLs');
+if(new Set(plan.rows.flatMap(p=>[p.path,p.spanishPath])).size!==plan.rows.length*2)error('page-plan','Editorial inventory contains duplicate language paths');
+if(environment==='production'&&urls.length<250)error('page-plan','Production target requires at least 250 indexable canonical content URLs');
 const report={environment,pages:pages.length,contentUrls:urls.length,legacyUrls:legacy.length,errors,warnings,plannedPagePairs:plan.rows.length};
 const out=arg('output')||'qa-bilingual/seo-mobile/seo-'+environment+'.json';
 await mkdir(out.slice(0,out.lastIndexOf('/'))||'.',{recursive:true});await writeFile(out,JSON.stringify(report,null,2)+'\n');

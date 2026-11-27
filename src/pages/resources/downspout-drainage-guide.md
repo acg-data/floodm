@@ -66,4 +66,4 @@ For most Houston homes, buried solid pipe is the long-term answer. It takes roof
 
 ## How Flood Mitigators can help
 
-Your [free Flood Snapshot](/reports/flood-snapshot/) estimates your roof runoff in a typical heavy storm and shows your lot’s grade relative to the street. If roof water is ending up at your foundation, [book an assessment](/contact/) and we’ll design [downspout lines and catch basins](/downspout-catch-basin-houston/) that carry it off your property for good.
+Your [free Flood Snapshot](/reports/flood-snapshot/) estimates your roof runoff in a typical heavy storm and shows your lot’s grade relative to the street. If roof water is ending up at your foundation, [book an assessment](/contact-us/) and we’ll design [downspout lines and catch basins](/downspout-catch-basin-houston/) that carry it off your property for good.

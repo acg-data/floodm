@@ -1,112 +1,163 @@
 {
-  "targetPublicUrls": 250,
-  "englishFamilies": 125,
-  "spanishFamilies": 125,
+  "targetIndexableUrls": 250,
+  "targetPublicUrls": 254,
+  "englishFamilies": 127,
+  "spanishFamilies": 127,
   "currentFamilies": 54,
-  "proposedFamilies": 71,
+  "approvedNewFamilies": 73,
   "errorFilesOutsideTarget": 2,
-  "counts": {
-    "existing": 23,
-    "project-hub": 1,
-    "report": 4,
-    "resource": 8,
-    "area": 36,
-    "service-area": 18,
-    "guide": 20,
-    "case-study": 12,
-    "tool": 3
-  },
   "rows": [
     {
-      "path": "/about/",
-      "spanishPath": "/es/about/",
+      "path": "/about-us/",
+      "spanishPath": "/es/about-us/",
       "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "About Flood Mitigators & Owner Manny",
-      "intent": "Preserve existing page and search intent",
+      "title": "About Us | Flood Mitigators",
+      "intent": "Flood Mitigators is a family-owned Houston flood assessment and drainage company started by owner Manny after Hurricane Harvey. Meet the team and how we work.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/buried-downspout-repair-houston/",
+      "spanishPath": "/es/buried-downspout-repair-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Buried downspout line repair in Houston | Flood Mitigators",
+      "intent": "Buried downspout line repair in Houston from Flood Mitigators. Restore roof-runoff lines that back up, separate underground or discharge in the wrong place. Call (281) 84",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/channel-drain-houston/",
       "spanishPath": "/es/channel-drain-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Channel & Surface Drains in Houston, TX",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Channel & Surface Drains in Houston, TX | Flood Mitigators",
+      "intent": "Channel drains and surface drains for Houston patios, driveways and low spots. Standing water collected and piped to a safe outlet by our own crew.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
-      "path": "/contact/",
-      "spanishPath": "/es/contact/",
+      "path": "/contact-us/",
+      "spanishPath": "/es/contact-us/",
       "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Contact Our Houston Drainage Team",
-      "intent": "Preserve existing page and search intent",
+      "title": "Contact Us | Flood Mitigators",
+      "intent": "Talk to Manny’s Houston drainage team. Call or text (281) 849-1082, email info@floodmitigators.com, or request an assessment for your Houston-area home.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/culvert-cleaning-houston/",
       "spanishPath": "/es/culvert-cleaning-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Driveway Culvert Cleaning in Houston, TX",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Culvert Cleaning Services in Houston, TXA driveway culvert, done right",
+      "intent": "Silted-up driveway culverts cleared end to end so ditch water flows again. Houston culvert cleaning from a family-owned drainage team.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/culvert-installation-houston/",
       "spanishPath": "/es/culvert-installation-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Driveway Culvert Installation in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Culvert Installation Services in Houston, TXA driveway culvert, done right",
+      "intent": "Driveway culverts sized and set to the ditch flow line for Houston open-ditch streets. Planned for your property, installed by our own Houston crew.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/downspout-catch-basin-houston/",
       "spanishPath": "/es/downspout-catch-basin-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Downspout Drainage & Catch Basins in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Downspout Drainage & Catch Basins in Houston | Flood MitigatorsRoof water, piped away from the slab",
+      "intent": "Buried downspout lines and catch basins that carry roof water away from your Houston home’s slab. Planned for your property, installed by our own crew.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/drain-cleaning-services-houston/",
       "spanishPath": "/es/drain-cleaning-services-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Yard Drain Cleaning in Houston, TX",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Drain Cleaning Services in Houston, TXHow hydro jetting clears a line",
+      "intent": "Yard drain, catch basin and downspout line cleaning in Houston. Silt, leaves and roots cleared and lines flushed to the outlet, whoever installed them.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/drainage-checkup/",
@@ -115,24 +166,93 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Drainage Checkup: What Does Your Yard Need?",
-      "intent": "Preserve existing page and search intent",
+      "title": "Drainage Checkup: What Does Your Yard Need? | Flood Mitigators",
+      "intent": "Tap what you're seeing in your Houston yard and answer one question. We'll point you to the likely fix — French drain, sump pump, grading, downspouts and more.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/drainage-maintenance-houston/",
+      "spanishPath": "/es/drainage-maintenance-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage maintenance in Houston | Flood Mitigators",
+      "intent": "Drainage maintenance in Houston from Flood Mitigators. Keep inlets, outlets and accessible components ready for the next rainfall. Call (281) 849-1082 to discuss your pro",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/drainage-repair-houston/",
+      "spanishPath": "/es/drainage-repair-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage system repair in Houston | Flood Mitigators",
+      "intent": "Drainage system repair in Houston from Flood Mitigators. Find failed pipe sections, damaged inlets and disconnected drainage components. Call (281) 849-1082 to discuss yo",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/driveway-drainage-houston/",
+      "spanishPath": "/es/driveway-drainage-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Driveway drainage in Houston | Flood Mitigators",
+      "intent": "Driveway drainage in Houston from Flood Mitigators. Address water crossing the drive, backing up near the garage or missing an inlet. Call (281) 849-1082 to discuss your ",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/dry-creek-bed-houston/",
       "spanishPath": "/es/dry-creek-bed-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Dry Creek Beds & Rock Swales in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Dry Creek Beds & Rock Swales in Houston | Flood Mitigators",
+      "intent": "Dry creek beds and rock swales that carry runoff across Houston yards in a channel that looks designed. Planned for your property, built by our own crew.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/emergency/",
@@ -141,63 +261,169 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "24/7 Drainage Emergency Response in Houston",
-      "intent": "Preserve existing page and search intent",
+      "title": "24/7 Drainage Emergency Response in Houston | Flood Mitigators",
+      "intent": "Water threatening your Houston home? Call or text (281) 849-1082 for 24/7 emergency response. What to do right now, and what to do after the storm.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
-      "path": "/faq/",
-      "spanishPath": "/es/faq/",
+      "path": "/erosion-control-houston/",
+      "spanishPath": "/es/erosion-control-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Landscape erosion control in Houston | Flood Mitigators",
+      "intent": "Landscape erosion control in Houston from Flood Mitigators. Slow concentrated runoff and stabilize soil that washes away during rain. Call (281) 849-1082 to discuss your ",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/excavation-houston/",
+      "spanishPath": "/es/excavation-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Excavation in Houston | Flood Mitigators",
+      "intent": "Excavation in Houston from Flood Mitigators. Controlled excavation for drainage systems, basins and property improvements. Call (281) 849-1082 to discuss your property.",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/flood-tips-faq/",
+      "spanishPath": "/es/flood-tips-faq/",
+      "category": "existing",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Homeowner Flood Tips | Flood Mitigators",
+      "intent": "Houston homeowner flood tips: prepare property records, check drainage maintenance, use official flood maps and alerts, and plan improvements with Flood Mitigators.",
+      "parent": "/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/flood-tips-faq-2/",
+      "spanishPath": "/es/flood-tips-faq-2/",
       "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Flood & Drainage FAQ for Houston Homeowners",
-      "intent": "Preserve existing page and search intent",
+      "title": "Frequently Asked Questions (FAQ) | Flood Mitigators",
+      "intent": "Answers about onsite Houston drainage assessments, French drains, sump pumps, grading, culverts, drain cleaning, warranties and emergency drainage help.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/foundation-drainage-houston/",
+      "spanishPath": "/es/foundation-drainage-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Foundation drainage in Houston | Flood Mitigators",
+      "intent": "Foundation drainage in Houston from Flood Mitigators. Keep roof and yard runoff from collecting beside the slab. Call (281) 849-1082 to discuss your property.",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/french-drain-installation-houston/",
       "spanishPath": "/es/french-drain-installation-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "French Drain Installation in Houston, TX",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated French Drain Installation Services in Houston, TXInside a French drain",
+      "intent": "French drains designed for Houston clay. Virtual or onsite assessment, a clear install scope, our own crew, and a 3-year parts & labor limited warranty.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/grading-drainage-houston/",
       "spanishPath": "/es/grading-drainage-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Yard Grading & Runoff Control in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Yard Grading & Runoff Control in Houston | Flood MitigatorsGrading that sends water away",
+      "intent": "Regrading, swales and runoff control for Houston yards so water flows away from the foundation. Planned for your property, built by our own Houston crew.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/hydro-jetting-services-houston/",
       "spanishPath": "/es/hydro-jetting-services-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Hydro Jetting for Drain Lines in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Hydro Jetting Services in Houston, TXHow hydro jetting clears a line",
+      "intent": "Hydro jetting at 3,000–8,000 PSI clears roots, silt and buildup from Houston drain and stormwater lines without digging up your yard.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/",
@@ -206,24 +432,112 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Yard Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
-      "parent": "",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Landscape Drainage Contractor in Houston, TX | Flood Mitigators",
+      "intent": "Yard drainage and flood mitigation for Houston homes. French drains, grading, downspout lines and drain cleaning from Manny’s local team. Call (281) 849-1082.",
+      "parent": "/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/irrigation-houston/",
+      "spanishPath": "/es/irrigation-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Irrigation in Houston | Flood Mitigators",
+      "intent": "Irrigation installation & repair in Houston from Flood Mitigators. Water the landscape deliberately while keeping irrigation out of drainage problem areas. Call (281) 849",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/our-work/",
       "spanishPath": "/es/our-work/",
-      "category": "project-hub",
+      "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Drainage Project Gallery",
-      "intent": "Preserve existing page and search intent",
+      "title": "Houston Drainage Project Gallery | Flood Mitigators",
+      "intent": "See Flood Mitigators at work: drainage trenching, pump basins, discharge lines, catch basins, channel drains and lawn restoration across the Houston area.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/patio-drainage-houston/",
+      "spanishPath": "/es/patio-drainage-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Patio drainage in Houston | Flood Mitigators",
+      "intent": "Patio drainage in Houston from Flood Mitigators. Keep patio runoff moving away from doors and outdoor living areas. Call (281) 849-1082 to discuss your property.",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/paving-houston/",
+      "spanishPath": "/es/paving-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Paving & surface restoration in Houston | Flood Mitigators",
+      "intent": "Paving & surface restoration in Houston from Flood Mitigators. Plan paved surfaces around door elevations, runoff and the finished drainage route. Call (281) 849-1082 to ",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/pool-deck-drainage-houston/",
+      "spanishPath": "/es/pool-deck-drainage-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Pool deck drainage in Houston | Flood Mitigators",
+      "intent": "Pool deck drainage in Houston from Flood Mitigators. Collect rainwater around pool decks without routing dirty runoff into the pool. Call (281) 849-1082 to discuss your p",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/privacy/",
@@ -232,167 +546,1005 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Privacy",
-      "intent": "Preserve existing page and search intent",
+      "title": "Privacy | Flood Mitigators",
+      "intent": "How Flood Mitigators handles the information you send through this website: what we collect, how we use it and how to reach us.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "noindex"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": false
     },
     {
       "path": "/reports/expert-mitigation-plan/",
       "spanishPath": "/es/reports/expert-mitigation-plan/",
-      "category": "report",
+      "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Expert Mitigation Plan · Video Consultation",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/reports/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Expert Mitigation Plan · Video Consultation | Flood Mitigators",
+      "intent": "A 45-minute video consultation with a Flood Mitigators specialist. Walk your property on your phone and get a prioritized, written drainage and mitigation plan.",
+      "parent": "/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/reports/flood-intelligence-report/",
       "spanishPath": "/es/reports/flood-intelligence-report/",
-      "category": "report",
+      "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Flood Intelligence Report for Houston Homes",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/reports/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Flood Intelligence Report for Houston Homes | Flood Mitigators",
+      "intent": "Flood Intelligence: flood and rainfall history around your block, how water moves across your lot, insurance and flood-zone context, and fixes ranked by impact.",
+      "parent": "/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/reports/flood-snapshot/",
       "spanishPath": "/es/reports/flood-snapshot/",
-      "category": "report",
+      "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Free Flood Snapshot for Any Houston Address",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/reports/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Free Flood Snapshot for Any Houston Address | Flood Mitigators",
+      "intent": "Get a free Flood Snapshot of any Houston-area address: FEMA flood zone, nearest waterways, elevation vs. your street, roof runoff and a drainage risk rating.",
+      "parent": "/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/reports/",
       "spanishPath": "/es/reports/",
-      "category": "report",
+      "category": "existing",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Flood Reports & Assessments for Houston Homes",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/reports/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Flood Reports & Assessments for Houston Homes | Flood Mitigators",
+      "intent": "Three remote ways to understand your property's flood and drainage risk: a free Flood Snapshot, the Flood Intelligence report and an Expert Mitigation Plan.",
+      "parent": "/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/catch-basin-maintenance/",
+      "spanishPath": "/es/resources/catch-basin-maintenance/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Catch basin maintenance checklist | Flood Mitigators",
+      "intent": "Keep the grate and sediment space available for incoming water. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/channel-drain-maintenance/",
+      "spanishPath": "/es/resources/channel-drain-maintenance/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Maintain a patio channel drain | Flood Mitigators",
+      "intent": "Inspect the full channel and the pipe beyond the visible grate. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/channel-drain-vs-french-drain/",
+      "spanishPath": "/es/resources/channel-drain-vs-french-drain/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Channel drain or French drain? | Flood Mitigators",
+      "intent": "Match paved-surface collection to the way water arrives. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/culvert-cleaning-vs-replacement/",
+      "spanishPath": "/es/resources/culvert-cleaning-vs-replacement/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Clean a culvert or replace it? | Flood Mitigators",
+      "intent": "Distinguish sediment restriction from damage to the crossing. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/ditch-flow-vs-yard-drainage/",
+      "spanishPath": "/es/resources/ditch-flow-vs-yard-drainage/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Ditch maintenance and private yard drainage | Flood Mitigators",
+      "intent": "Identify which drainage component is creating the backup. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/downspout-drainage-guide/",
       "spanishPath": "/es/resources/downspout-drainage-guide/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Downspout Drainage Guide for Houston Homes",
-      "intent": "Preserve existing page and search intent",
+      "title": "Downspout Drainage Guide for Houston Homes | Flood Mitigators",
+      "intent": "How much water your roof sheds in a Houston storm, and the right way to move it: splash blocks, extensions, or buried pipe to a curb outlet or pop-up.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drain-outlet-planning/",
+      "spanishPath": "/es/resources/drain-outlet-planning/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Plan the drainage outlet first | Flood Mitigators",
+      "intent": "Check where collected water can leave before digging a trench. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-before-landscaping/",
+      "spanishPath": "/es/resources/drainage-before-landscaping/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Plan drainage before new landscaping | Flood Mitigators",
+      "intent": "Coordinate beds, turf, trees and underground routes. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-cleanout-access/",
+      "spanishPath": "/es/resources/drainage-cleanout-access/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Keep drainage cleanouts accessible | Flood Mitigators",
+      "intent": "Plan future inspection before covering the pipe. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-handoff-checklist/",
+      "spanishPath": "/es/resources/drainage-handoff-checklist/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage project handoff checklist | Flood Mitigators",
+      "intent": "Leave with a route plan, test record and maintenance instructions. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-maintenance-record/",
+      "spanishPath": "/es/resources/drainage-maintenance-record/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Keep a useful drainage maintenance record | Flood Mitigators",
+      "intent": "Save the details that make the next inspection faster. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-project-cost-factors/",
+      "spanishPath": "/es/resources/drainage-project-cost-factors/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "What changes a drainage project price? | Flood Mitigators",
+      "intent": "Compare access, elevations, restoration and system complexity. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/drainage-water-test/",
+      "spanishPath": "/es/resources/drainage-water-test/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "What a drainage water test shows | Flood Mitigators",
+      "intent": "Verify the installed route while understanding the test limits. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/driveway-culvert-site-check/",
+      "spanishPath": "/es/resources/driveway-culvert-site-check/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Before replacing a driveway culvert | Flood Mitigators",
+      "intent": "Review crossing elevation, driveway loading and ditch continuity. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/dry-creek-bed-vs-swale/",
+      "spanishPath": "/es/resources/dry-creek-bed-vs-swale/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Dry creek bed or grass swale? | Flood Mitigators",
+      "intent": "Choose a visible surface route that fits maintenance and flow. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/erosion-after-downspout/",
+      "spanishPath": "/es/resources/erosion-after-downspout/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Stop repeated washout below a downspout | Flood Mitigators",
+      "intent": "Handle concentrated roof runoff before replacing the soil. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/excavation-access-checklist/",
+      "spanishPath": "/es/resources/excavation-access-checklist/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Excavation access checklist | Flood Mitigators",
+      "intent": "Check the route from the street to the actual work area. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/flowerbed-drainage-planning/",
+      "spanishPath": "/es/resources/flowerbed-drainage-planning/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage for raised flowerbeds | Flood Mitigators",
+      "intent": "Keep landscape soil and concentrated runoff away from building edges. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/french-drain-vs-catch-basin/",
+      "spanishPath": "/es/resources/french-drain-vs-catch-basin/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "French drain or catch basin? | Flood Mitigators",
+      "intent": "Choose collection for saturated soil or fast surface runoff. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/garage-threshold-water/",
+      "spanishPath": "/es/resources/garage-threshold-water/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Water reaching the garage threshold | Flood Mitigators",
+      "intent": "Separate driveway runoff from street backup. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/gravity-drain-vs-sump-pump/",
+      "spanishPath": "/es/resources/gravity-drain-vs-sump-pump/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Gravity drainage or a sump pump? | Flood Mitigators",
+      "intent": "Understand the outlet elevation before choosing a pump. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/houston-clay-soil-and-your-foundation/",
       "spanishPath": "/es/resources/houston-clay-soil-and-your-foundation/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Clay Soil and Your Foundation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Houston Clay Soil and Your Foundation | Flood Mitigators",
+      "intent": "Why Houston’s expansive clay swells and shrinks, how water pooling at the slab adds stress, and the drainage habits that help protect your foundation.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/houston-flood-zones-explained/",
       "spanishPath": "/es/resources/houston-flood-zones-explained/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Flood Zones Explained",
-      "intent": "Preserve existing page and search intent",
+      "title": "Houston Flood Zones Explained | Flood Mitigators",
+      "intent": "What FEMA flood zones AE, A, VE and X mean for a Houston home, when flood insurance is required, and where yard drainage fits in your flood risk.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/houston-rainfall-flood-facts/",
       "spanishPath": "/es/resources/houston-rainfall-flood-facts/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Rainfall & Flood Facts",
-      "intent": "Preserve existing page and search intent",
+      "title": "Houston Rainfall & Flood Facts | Flood Mitigators",
+      "intent": "Houston rainfall normals, monthly totals, Hurricane Harvey rainfall and storm damage context, with direct sources from the National Weather Service, TDI and USGS.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/how-to-read-drainage-proposal/",
+      "spanishPath": "/es/resources/how-to-read-drainage-proposal/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "How to read a drainage proposal | Flood Mitigators",
+      "intent": "Compare the collection route, materials, restoration and testing. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/hurricane-season-checklist/",
       "spanishPath": "/es/resources/hurricane-season-checklist/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Hurricane-Season Drainage Checklist",
-      "intent": "Preserve existing page and search intent",
+      "title": "Hurricane-Season Drainage Checklist | Flood Mitigators",
+      "intent": "Get your Houston yard drainage ready for hurricane season (June 1–November 30): what to check before the season, before a storm, during it and after.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/hydro-jetting-preparation/",
+      "spanishPath": "/es/resources/hydro-jetting-preparation/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Prepare a yard drain for hydro jetting | Flood Mitigators",
+      "intent": "Identify pipe access, discharge and known damage before cleaning. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/",
       "spanishPath": "/es/resources/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Houston Drainage & Flood Guides and Tools",
-      "intent": "Preserve existing page and search intent",
+      "title": "Houston Drainage & Flood Guides and Tools | Flood Mitigators",
+      "intent": "Plain-English guides to Houston flood zones, clay soil, downspouts and yard drainage, plus a free runoff calculator, drainage checkup and hurricane-season checklist.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/irrigation-after-drainage-work/",
+      "spanishPath": "/es/resources/irrigation-after-drainage-work/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Coordinate irrigation with new drainage | Flood Mitigators",
+      "intent": "Plan crossings and restoration before the trench is open. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/irrigation-leak-vs-rainwater/",
+      "spanishPath": "/es/resources/irrigation-leak-vs-rainwater/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Irrigation leak or rainwater ponding? | Flood Mitigators",
+      "intent": "Compare wet areas with the irrigation schedule and recent rain. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/low-side-yard-options/",
+      "spanishPath": "/es/resources/low-side-yard-options/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Options for a narrow, wet side yard | Flood Mitigators",
+      "intent": "Plan collection and access between fences and foundations. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/neighbor-runoff-observations/",
+      "spanishPath": "/es/resources/neighbor-runoff-observations/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Document runoff from neighboring land | Flood Mitigators",
+      "intent": "Trace the flow before choosing a barrier or drain. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/onsite-drainage-assessment-preparation/",
+      "spanishPath": "/es/resources/onsite-drainage-assessment-preparation/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Prepare for a drainage assessment | Flood Mitigators",
+      "intent": "Bring observations that help the crew understand the water path. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/patio-water-at-door/",
+      "spanishPath": "/es/resources/patio-water-at-door/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Patio water collecting at a back door | Flood Mitigators",
+      "intent": "Review the threshold, roof edge and adjacent grades together. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/paver-patio-drainage/",
+      "spanishPath": "/es/resources/paver-patio-drainage/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage beneath and around paver patios | Flood Mitigators",
+      "intent": "Review surface flow as well as the base assembly. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/paving-drainage-levels/",
+      "spanishPath": "/es/resources/paving-drainage-levels/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Set drainage levels before paving | Flood Mitigators",
+      "intent": "Compare finished surfaces with doors, inlets and the outlet. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/pool-deck-drain-troubleshooting/",
+      "spanishPath": "/es/resources/pool-deck-drain-troubleshooting/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Troubleshoot a pool deck drain | Flood Mitigators",
+      "intent": "Check surface openings, downstream pipe and runoff sources. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/retaining-wall-drainage-planning/",
+      "spanishPath": "/es/resources/retaining-wall-drainage-planning/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Drainage behind a retaining wall | Flood Mitigators",
+      "intent": "Plan water relief as part of the wall assembly. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/retaining-wall-project-brief/",
+      "spanishPath": "/es/resources/retaining-wall-project-brief/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Prepare a retaining wall project brief | Flood Mitigators",
+      "intent": "Define the retained height, nearby loads and desired finish. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/sod-restoration-after-trenching/",
+      "spanishPath": "/es/resources/sod-restoration-after-trenching/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Restore sod after drainage trenching | Flood Mitigators",
+      "intent": "Finish the grade before replacing the lawn surface. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/sump-pump-backup-planning/",
+      "spanishPath": "/es/resources/sump-pump-backup-planning/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Plan for a yard pump power outage | Flood Mitigators",
+      "intent": "Discuss backup operation, alarms and the limits of stored power. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/sump-pump-check-valve/",
+      "spanishPath": "/es/resources/sump-pump-check-valve/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Understand a sump pump check valve | Flood Mitigators",
+      "intent": "Check whether discharged water returns to the basin. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/sump-pump-float-switch/",
+      "spanishPath": "/es/resources/sump-pump-float-switch/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Why a yard pump float switch matters | Flood Mitigators",
+      "intent": "Give the control room to move through its operating cycle. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/utility-locating-private-lines/",
+      "spanishPath": "/es/resources/utility-locating-private-lines/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Utility locating and private yard lines | Flood Mitigators",
+      "intent": "Account for irrigation, lighting and other customer-owned services. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/what-to-do-when-your-yard-floods/",
       "spanishPath": "/es/resources/what-to-do-when-your-yard-floods/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "What to Do When Your Yard Floods",
-      "intent": "Preserve existing page and search intent",
+      "title": "What to Do When Your Yard Floods | Flood Mitigators",
+      "intent": "What to do during and after a Houston storm when water floods your yard: staying safe, documenting damage, checking your foundation and drains, and next steps.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/resources/which-drainage-fix-do-you-need/",
       "spanishPath": "/es/resources/which-drainage-fix-do-you-need/",
-      "category": "resource",
+      "category": "guide",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Which Drainage Fix Does Your Yard Need?",
-      "intent": "Preserve existing page and search intent",
+      "title": "Which Drainage Fix Does Your Yard Need? | Flood Mitigators",
+      "intent": "French drain, sump pump, grading, downspout lines, channel drains or a dry creek bed? Match your Houston yard’s symptoms to the drainage fix that works.",
       "parent": "/resources/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/resources/yard-drain-cleaning-vs-replacement/",
+      "spanishPath": "/es/resources/yard-drain-cleaning-vs-replacement/",
+      "category": "guide",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Clean a yard drain or replace it? | Flood Mitigators",
+      "intent": "Separate removable blockages from a failed pipe or grade. Practical planning guidance from Flood Mitigators for Houston homeowners, with a checklist and related service options.",
+      "parent": "/resources/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/retaining-walls-houston/",
+      "spanishPath": "/es/retaining-walls-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Retaining walls in Houston | Flood Mitigators",
+      "intent": "Retaining walls in Houston from Flood Mitigators. Retain soil, manage changes in level and give water a planned exit. Call (281) 849-1082 to discuss your property.",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/rootrerouter/",
@@ -401,11 +1553,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Root Re-Router Soil Treatment in Houston",
-      "intent": "Preserve existing page and search intent",
+      "title": "Root Re-Router Soil Treatment in Houston | Flood Mitigators",
+      "intent": "Root Re-Router from Flood Mitigators: soil and root-zone treatment for Houston landscapes. Learn where it fits alongside drainage and landscape care.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/runoff-calculator/",
@@ -414,11 +1572,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Roof Runoff Calculator for Houston Homes",
-      "intent": "Preserve existing page and search intent",
+      "title": "Roof Runoff Calculator for Houston Homes | Flood Mitigators",
+      "intent": "How many gallons does your roof shed in a Houston storm? Enter your roof size, rainfall and downspouts to see the runoff, per-downspout gallons and weight.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/bellaire/",
@@ -427,11 +1591,93 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Bellaire Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Bellaire Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Flood assessments and yard drainage for Bellaire homes near Houston, in the Brays Bayou watershed. French drains, pumps and downspout systems.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/braeswood-place/",
+      "spanishPath": "/es/service-areas/braeswood-place/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Braeswood Place Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Braeswood Place, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/briargrove/",
+      "spanishPath": "/es/service-areas/briargrove/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Briargrove Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Briargrove, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/bunker-hill-village/",
+      "spanishPath": "/es/service-areas/bunker-hill-village/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Bunker Hill Village Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Bunker Hill Village, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/cinco-ranch/",
+      "spanishPath": "/es/service-areas/cinco-ranch/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Cinco Ranch Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Cinco Ranch, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/clear-lake/",
@@ -440,11 +1686,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Clear Lake Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Clear Lake Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for Clear Lake homes in southeast Houston near Clear Creek, Armand Bayou and Galveston Bay. Grading, French drains and more.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/cypress/",
@@ -453,11 +1705,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Cypress Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Cypress Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage and culvert work for Cypress homes northwest of Houston, near Cypress Creek. French drains, grading, culverts and catch basins.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/energy-corridor/",
@@ -466,11 +1724,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Energy Corridor Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Energy Corridor Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Flood assessments and yard drainage for Energy Corridor homes in west Houston, next to Addicks and Barker reservoirs and Buffalo Bayou.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/friendswood/",
@@ -479,11 +1743,55 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Friendswood Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Friendswood Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage and flood assessments for Friendswood homes south of Houston, along Clear Creek. French drains, pumps, grading and culvert work.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/garden-oaks/",
+      "spanishPath": "/es/service-areas/garden-oaks/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Garden Oaks Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Garden Oaks, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/hunters-creek-village/",
+      "spanishPath": "/es/service-areas/hunters-creek-village/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Hunters Creek Village Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Hunters Creek Village, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/",
@@ -492,11 +1800,36 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Service Areas Across Greater Houston",
-      "intent": "Preserve existing page and search intent",
+      "title": "Service Areas Across Greater Houston | Flood Mitigators",
+      "intent": "Flood Mitigators serves Greater Houston: Memorial, the Heights, Bellaire, Meyerland, Katy, Sugar Land, Cypress, The Woodlands, Kingwood, Pearland and more.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/jersey-village/",
+      "spanishPath": "/es/service-areas/jersey-village/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Jersey Village Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Jersey Village, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/katy/",
@@ -505,11 +1838,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Katy Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Katy Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for Katy and Cinco Ranch homes west of Houston: builder-graded lots, tight side yards and Barker Reservoir flood context.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/kingwood/",
@@ -518,11 +1857,36 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Kingwood Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Kingwood Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Flood assessments and yard drainage for Kingwood homes in northeast Houston, near Lake Houston and the San Jacinto River. French drains and more.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/lazybrook/",
+      "spanishPath": "/es/service-areas/lazybrook/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Lazybrook Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Lazybrook, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/memorial/",
@@ -531,11 +1895,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Memorial Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Memorial Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage and flood assessments for Memorial homes in west Houston. French drains, grading and downspout lines built for Buffalo Bayou-area lots.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/meyerland/",
@@ -544,11 +1914,74 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Meyerland Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Meyerland Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Flood assessments and yard drainage for Meyerland homes in Houston, along Brays Bayou. Know your flood context, then fix the water on your lot.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/montrose/",
+      "spanishPath": "/es/service-areas/montrose/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Montrose Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Montrose, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/nottingham-country/",
+      "spanishPath": "/es/service-areas/nottingham-country/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Nottingham Country Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Nottingham Country, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/oak-forest/",
+      "spanishPath": "/es/service-areas/oak-forest/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Oak Forest Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Oak Forest, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/pearland/",
@@ -557,11 +1990,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Pearland Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Pearland Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for Pearland homes south of Houston, near Clear Creek. French drains, grading, culverts and downspout systems for flat, clay lots.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/river-oaks/",
@@ -570,11 +2009,55 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "River Oaks Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "River Oaks Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Discreet, well-designed yard drainage for River Oaks homes in Houston: French drains, downspout lines and dry creek beds for mature, landscaped lots.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/southampton/",
+      "spanishPath": "/es/service-areas/southampton/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Southampton Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Southampton, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/southside-place/",
+      "spanishPath": "/es/service-areas/southside-place/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Southside Place Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Southside Place, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/spring/",
@@ -583,11 +2066,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Spring Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Spring Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage, culvert cleaning and French drains for Spring homes north of Houston, between Cypress Creek and Spring Creek.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/spring-branch/",
@@ -596,11 +2085,36 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Spring Branch Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Spring Branch Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage, culvert work and French drains for Spring Branch homes in Houston, from older ranch lots to new builds on open-ditch streets.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/spring-valley-village/",
+      "spanishPath": "/es/service-areas/spring-valley-village/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Spring Valley Village Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Spring Valley Village, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/sugar-land/",
@@ -609,11 +2123,36 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Sugar Land Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "Sugar Land Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for Sugar Land homes southwest of Houston. Levees protect much of the city; your lot still needs water to drain away from the house.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/tanglewood/",
+      "spanishPath": "/es/service-areas/tanglewood/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Tanglewood Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Tanglewood, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/the-heights/",
@@ -622,11 +2161,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "The Heights Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "The Heights Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard and foundation drainage for Houston Heights homes: pier-and-beam and slab houses, narrow lots and White Oak Bayou-area flood context.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/the-woodlands/",
@@ -635,11 +2180,55 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "The Woodlands Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "The Woodlands Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for The Woodlands homes north of Houston: wooded lots, root-clogged lines and runoff. French drains, dry creek beds and line cleaning.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/timbergrove/",
+      "spanishPath": "/es/service-areas/timbergrove/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Timbergrove Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Timbergrove, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/upper-kirby/",
+      "spanishPath": "/es/service-areas/upper-kirby/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Upper Kirby Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Upper Kirby, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/service-areas/west-university-place/",
@@ -648,11 +2237,36 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "West University Place Drainage & Flood Mitigation",
-      "intent": "Preserve existing page and search intent",
+      "title": "West University Place Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Yard drainage for West University Place homes in Houston: tight lots, large new builds and Brays Bayou watershed context. French drains and more.",
       "parent": "/service-areas/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/service-areas/westchase/",
+      "spanishPath": "/es/service-areas/westchase/",
+      "category": "area",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Westchase Drainage & Flood Mitigation | Flood Mitigators",
+      "intent": "Drainage services in Westchase, TX. Plan yard runoff, collection and a working outlet with Flood Mitigators. Call (281) 849-1082 for an assessment.",
+      "parent": "/service-areas/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed existing coverage",
+        "Individual jurisdiction/outlet planning note",
+        "Address-level map and property constraints; visible official resource links"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/services/",
@@ -661,37 +2275,112 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Drainage & Flood Mitigation Services in Houston",
-      "intent": "Preserve existing page and search intent",
+      "title": "Services | Flood MitigatorsHow we move water off a Houston lot",
+      "intent": "French drains, sump pumps, grading, downspouts, channel drains, dry creek beds, culverts, drain and stormwater cleaning, and hydro jetting across Greater Houston.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/site-preparation-houston/",
+      "spanishPath": "/es/site-preparation-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Site preparation & grading in Houston | Flood Mitigators",
+      "intent": "Site preparation & grading in Houston from Flood Mitigators. Prepare levels, access and drainage before the next landscape or hardscape project. Call (281) 849-1082 to di",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/sod-lawn-restoration-houston/",
+      "spanishPath": "/es/sod-lawn-restoration-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Sod & lawn restoration in Houston | Flood Mitigators",
+      "intent": "Sod & lawn restoration in Houston from Flood Mitigators. Restore disturbed turf after drainage, excavation or grading work. Call (281) 849-1082 to discuss your property.",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/stormwater-cleaning-houston/",
       "spanishPath": "/es/stormwater-cleaning-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Stormwater Line & Inlet Cleaning in Houston",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Stormwater Cleaning Services in Houston, TXHow we move water off a Houston lot",
+      "intent": "Storm drain, inlet and stormwater line cleaning for Houston homes and small properties. Restore full capacity before hurricane season arrives.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/sump-pump-installation-houston/",
       "spanishPath": "/es/sump-pump-installation-houston/",
-      "category": "existing",
+      "category": "service",
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Sump Pump Systems for Houston Yards",
-      "intent": "Preserve existing page and search intent",
-      "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
+      "title": "Top-Rated Sump Pump Installation Services in Houston, TXHow a yard sump system works",
+      "intent": "Yard sump pump systems for Houston lots that sit lower than the street. Sized to the lift, installed by our own crew, with a 3-year limited warranty.",
+      "parent": "/services/",
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
+    },
+    {
+      "path": "/sump-pump-repair-houston/",
+      "spanishPath": "/es/sump-pump-repair-houston/",
+      "category": "service",
+      "status": "approved",
+      "phase": "1",
+      "priority": "publish",
+      "title": "Sump pump repair in Houston | Flood Mitigators",
+      "intent": "Sump pump repair in Houston from Flood Mitigators. Investigate pumps that fail to start, cycle repeatedly or leave water in the basin. Call (281) 849-1082 to discuss your",
+      "parent": "/services/",
+      "evidenceNeeded": "Owner confirmed services and coverage on 2026-11-27; unique service scope, assessment task or local planning context; no invented projects or reviews",
+      "evidence": [
+        "Owner-confirmed availability",
+        "Distinct scope and limitations",
+        "Photo from existing business library with descriptive caption"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     },
     {
       "path": "/thank-you/",
@@ -700,11 +2389,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Thank you",
-      "intent": "Preserve existing page and search intent",
+      "title": "Thank you | Flood Mitigators",
+      "intent": "We received your request. A Flood Mitigators specialist will reply about your property with next steps.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "noindex"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": false
     },
     {
       "path": "/warranty-and-care/",
@@ -713,934 +2408,17 @@
       "status": "existing",
       "phase": "0",
       "priority": "retain",
-      "title": "Drainage Warranty & Ongoing Care in Houston",
-      "intent": "Preserve existing page and search intent",
+      "title": "Drainage Warranty & Ongoing Care in Houston | Flood Mitigators",
+      "intent": "Learn about Flood Mitigators’ 3-year parts and labor limited warranty, system testing, twice-yearly maintenance visits and care between service appointments.",
       "parent": "/",
-      "evidenceNeeded": "Existing content: retain reviewed copy; verify business facts and proof before main-domain launch",
-      "indexPolicy": "eligible-after-launch-review"
-    },
-    {
-      "path": "/service-areas/jersey-village/",
-      "spanishPath": "/es/service-areas/jersey-village/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Jersey Village Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Jersey Village",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/hunters-creek-village/",
-      "spanishPath": "/es/service-areas/hunters-creek-village/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Hunters Creek Village Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Hunters Creek Village",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/montrose/",
-      "spanishPath": "/es/service-areas/montrose/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Montrose Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Montrose",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/bunker-hill-village/",
-      "spanishPath": "/es/service-areas/bunker-hill-village/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Bunker Hill Village Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Bunker Hill Village",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/southside-place/",
-      "spanishPath": "/es/service-areas/southside-place/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Southside Place Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Southside Place",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/tanglewood/",
-      "spanishPath": "/es/service-areas/tanglewood/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Tanglewood Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Tanglewood",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/southampton/",
-      "spanishPath": "/es/service-areas/southampton/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Southampton Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Southampton",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/spring-valley-village/",
-      "spanishPath": "/es/service-areas/spring-valley-village/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Spring Valley Village Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Spring Valley Village",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/braeswood-place/",
-      "spanishPath": "/es/service-areas/braeswood-place/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Braeswood Place Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Braeswood Place",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/upper-kirby/",
-      "spanishPath": "/es/service-areas/upper-kirby/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Upper Kirby Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Upper Kirby",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/briargrove/",
-      "spanishPath": "/es/service-areas/briargrove/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Briargrove Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Briargrove",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/timbergrove/",
-      "spanishPath": "/es/service-areas/timbergrove/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Timbergrove Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Timbergrove",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/westchase/",
-      "spanishPath": "/es/service-areas/westchase/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Westchase Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Westchase",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/oak-forest/",
-      "spanishPath": "/es/service-areas/oak-forest/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Oak Forest Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Oak Forest",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/garden-oaks/",
-      "spanishPath": "/es/service-areas/garden-oaks/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Garden Oaks Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Garden Oaks",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/cinco-ranch/",
-      "spanishPath": "/es/service-areas/cinco-ranch/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Cinco Ranch Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Cinco Ranch",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/nottingham-country/",
-      "spanishPath": "/es/service-areas/nottingham-country/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Nottingham Country Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Nottingham Country",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/lazybrook/",
-      "spanishPath": "/es/service-areas/lazybrook/",
-      "category": "area",
-      "status": "proposed",
-      "phase": 1,
-      "priority": "high",
-      "title": "Lazybrook Drainage & Flood Mitigation",
-      "intent": "Find onsite drainage help serving Lazybrook",
-      "parent": "/service-areas/",
-      "evidenceNeeded": "Confirm coverage; at least two distinct local proof items (project/photo, verified constraint, jurisdiction guidance); original area FAQs; no invented office",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/memorial/french-drains/",
-      "spanishPath": "/es/service-areas/memorial/french-drains/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "French drains in Memorial",
-      "intent": "Evaluate french drains for a property in Memorial",
-      "parent": "/service-areas/memorial/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/memorial/grading-runoff/",
-      "spanishPath": "/es/service-areas/memorial/grading-runoff/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Grading and runoff in Memorial",
-      "intent": "Evaluate grading and runoff for a property in Memorial",
-      "parent": "/service-areas/memorial/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/energy-corridor/sump-pumps/",
-      "spanishPath": "/es/service-areas/energy-corridor/sump-pumps/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Yard sump pumps in Energy Corridor",
-      "intent": "Evaluate yard sump pumps for a property in Energy Corridor",
-      "parent": "/service-areas/energy-corridor/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/energy-corridor/downspout-drainage/",
-      "spanishPath": "/es/service-areas/energy-corridor/downspout-drainage/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Downspout drainage in Energy Corridor",
-      "intent": "Evaluate downspout drainage for a property in Energy Corridor",
-      "parent": "/service-areas/energy-corridor/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/meyerland/yard-drainage/",
-      "spanishPath": "/es/service-areas/meyerland/yard-drainage/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Yard drainage in Meyerland",
-      "intent": "Evaluate yard drainage for a property in Meyerland",
-      "parent": "/service-areas/meyerland/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/bellaire/surface-drains/",
-      "spanishPath": "/es/service-areas/bellaire/surface-drains/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Surface and channel drains in Bellaire",
-      "intent": "Evaluate surface and channel drains for a property in Bellaire",
-      "parent": "/service-areas/bellaire/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/the-heights/downspout-drainage/",
-      "spanishPath": "/es/service-areas/the-heights/downspout-drainage/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Downspout drainage in The Heights",
-      "intent": "Evaluate downspout drainage for a property in The Heights",
-      "parent": "/service-areas/the-heights/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/katy/french-drains/",
-      "spanishPath": "/es/service-areas/katy/french-drains/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "French drains in Katy",
-      "intent": "Evaluate french drains for a property in Katy",
-      "parent": "/service-areas/katy/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/cypress/culvert-installation/",
-      "spanishPath": "/es/service-areas/cypress/culvert-installation/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Culvert installation in Cypress",
-      "intent": "Evaluate culvert installation for a property in Cypress",
-      "parent": "/service-areas/cypress/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/spring/culvert-cleaning/",
-      "spanishPath": "/es/service-areas/spring/culvert-cleaning/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Culvert cleaning in Spring",
-      "intent": "Evaluate culvert cleaning for a property in Spring",
-      "parent": "/service-areas/spring/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/kingwood/sump-pumps/",
-      "spanishPath": "/es/service-areas/kingwood/sump-pumps/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Yard sump pumps in Kingwood",
-      "intent": "Evaluate yard sump pumps for a property in Kingwood",
-      "parent": "/service-areas/kingwood/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/sugar-land/grading-runoff/",
-      "spanishPath": "/es/service-areas/sugar-land/grading-runoff/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Grading and runoff in Sugar Land",
-      "intent": "Evaluate grading and runoff for a property in Sugar Land",
-      "parent": "/service-areas/sugar-land/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/pearland/yard-drainage/",
-      "spanishPath": "/es/service-areas/pearland/yard-drainage/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Yard drainage in Pearland",
-      "intent": "Evaluate yard drainage for a property in Pearland",
-      "parent": "/service-areas/pearland/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/friendswood/surface-drains/",
-      "spanishPath": "/es/service-areas/friendswood/surface-drains/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Surface and channel drains in Friendswood",
-      "intent": "Evaluate surface and channel drains for a property in Friendswood",
-      "parent": "/service-areas/friendswood/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/clear-lake/drain-cleaning/",
-      "spanishPath": "/es/service-areas/clear-lake/drain-cleaning/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Drain cleaning in Clear Lake",
-      "intent": "Evaluate drain cleaning for a property in Clear Lake",
-      "parent": "/service-areas/clear-lake/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/west-university-place/sump-pumps/",
-      "spanishPath": "/es/service-areas/west-university-place/sump-pumps/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Yard sump pumps in West University Place",
-      "intent": "Evaluate yard sump pumps for a property in West University Place",
-      "parent": "/service-areas/west-university-place/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/river-oaks/drainage-maintenance/",
-      "spanishPath": "/es/service-areas/river-oaks/drainage-maintenance/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Drainage maintenance in River Oaks",
-      "intent": "Evaluate drainage maintenance for a property in River Oaks",
-      "parent": "/service-areas/river-oaks/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/service-areas/spring-branch/downspout-drainage/",
-      "spanishPath": "/es/service-areas/spring-branch/downspout-drainage/",
-      "category": "service-area",
-      "status": "proposed",
-      "phase": 3,
-      "priority": "selective",
-      "title": "Downspout drainage in Spring Branch",
-      "intent": "Evaluate downspout drainage for a property in Spring Branch",
-      "parent": "/service-areas/spring-branch/",
-      "evidenceNeeded": "A real local service project with original photos/results; distinct local site/outlet context; source-linked local constraints; owner approval. Merge into parent if proof is weak.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/french-drain-vs-catch-basin/",
-      "spanishPath": "/es/resources/french-drain-vs-catch-basin/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "French drain vs catch basin",
-      "intent": "Compare groundwater collection and surface collection",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/french-drain-vs-sump-pump/",
-      "spanishPath": "/es/resources/french-drain-vs-sump-pump/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "French drain vs sump pump",
-      "intent": "Understand gravity collection versus pumping",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/channel-drain-vs-french-drain/",
-      "spanishPath": "/es/resources/channel-drain-vs-french-drain/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Channel drain vs French drain",
-      "intent": "Choose collection for paving versus soil",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/gravity-drainage-vs-pumped-drainage/",
-      "spanishPath": "/es/resources/gravity-drainage-vs-pumped-drainage/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Gravity drainage vs pumped drainage",
-      "intent": "Understand why elevation changes system choice",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/pop-up-emitter-vs-curb-outlet/",
-      "spanishPath": "/es/resources/pop-up-emitter-vs-curb-outlet/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Pop-up emitter vs curb outlet",
-      "intent": "Compare outlets before an onsite assessment",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/onsite-drainage-assessment/",
-      "spanishPath": "/es/resources/onsite-drainage-assessment/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "What happens during an onsite drainage assessment",
-      "intent": "Prepare for the visit and know what to ask",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/reading-a-drainage-proposal/",
-      "spanishPath": "/es/resources/reading-a-drainage-proposal/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "How to read a drainage proposal",
-      "intent": "Evaluate route, outlet, restoration, testing and scope",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/questions-for-a-drainage-contractor/",
-      "spanishPath": "/es/resources/questions-for-a-drainage-contractor/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Questions to ask a drainage contractor",
-      "intent": "Compare proposed work and support",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/photographing-yard-drainage-after-rain/",
-      "spanishPath": "/es/resources/photographing-yard-drainage-after-rain/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "How to photograph yard drainage after rain",
-      "intent": "Document the problem safely for an assessment",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/french-drain-maintenance-checklist/",
-      "spanishPath": "/es/resources/french-drain-maintenance-checklist/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "French drain maintenance checklist",
-      "intent": "Plan upkeep of collection points and outlets",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/sump-pump-maintenance-checklist/",
-      "spanishPath": "/es/resources/sump-pump-maintenance-checklist/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Yard sump pump maintenance checklist",
-      "intent": "Review inspection and care with the installer",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/sump-pump-power-outage-planning/",
-      "spanishPath": "/es/resources/sump-pump-power-outage-planning/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Planning for a yard pump power outage",
-      "intent": "Discuss site-specific backup needs",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/why-yard-drains-back-up/",
-      "spanishPath": "/es/resources/why-yard-drains-back-up/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Why yard drains back up",
-      "intent": "Distinguish blocked inlets, lines and outlet conditions",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/roots-in-drainage-pipes/",
-      "spanishPath": "/es/resources/roots-in-drainage-pipes/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Roots in drainage pipes",
-      "intent": "Understand cleaning versus damaged pipe repair",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/drainage-after-landscape-changes/",
-      "spanishPath": "/es/resources/drainage-after-landscape-changes/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Drainage after patio or landscape changes",
-      "intent": "Review changed runoff after site work",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/culvert-replacement-signs/",
-      "spanishPath": "/es/resources/culvert-replacement-signs/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "When to assess a driveway culvert for replacement",
-      "intent": "Distinguish blockage, erosion and structural concerns",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/roadside-ditch-maintenance-houston/",
-      "spanishPath": "/es/resources/roadside-ditch-maintenance-houston/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Who maintains roadside ditches around Houston?",
-      "intent": "Find the responsible jurisdiction before work",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/drainage-vs-foundation-repair/",
-      "spanishPath": "/es/resources/drainage-vs-foundation-repair/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Drainage work vs foundation repair",
-      "intent": "Understand scope boundaries and specialist referral",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/drainage-outlet-planning-houston/",
-      "spanishPath": "/es/resources/drainage-outlet-planning-houston/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Planning a drainage outlet in Houston",
-      "intent": "Identify jurisdiction and site requirements",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/wet-planting-bed-drainage/",
-      "spanishPath": "/es/resources/wet-planting-bed-drainage/",
-      "category": "guide",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "medium",
-      "title": "Drainage for wet planting beds",
-      "intent": "Assess plant beds separately from whole-yard runoff",
-      "parent": "/resources/",
-      "evidenceNeeded": "Original useful guidance; manufacturer/official sources; practical photos/diagrams. Local permit/safety content requires current jurisdiction or specialist review.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/yard-drainage-restoration/",
-      "spanishPath": "/es/our-work/yard-drainage-restoration/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Yard drainage and lawn restoration — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/sump-pump-basin-installation/",
-      "spanishPath": "/es/our-work/sump-pump-basin-installation/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Backyard sump basin installation — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/downspout-catch-basin-system/",
-      "spanishPath": "/es/our-work/downspout-catch-basin-system/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Connected downspouts and catch basins — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/driveway-culvert-installation/",
-      "spanishPath": "/es/our-work/driveway-culvert-installation/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Driveway culvert installation — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/culvert-flow-restoration/",
-      "spanishPath": "/es/our-work/culvert-flow-restoration/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Restoring culvert flow — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/patio-channel-drain/",
-      "spanishPath": "/es/our-work/patio-channel-drain/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Patio channel drain — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/side-yard-grading/",
-      "spanishPath": "/es/our-work/side-yard-grading/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Side-yard grading — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/planted-bed-surface-drainage/",
-      "spanishPath": "/es/our-work/planted-bed-surface-drainage/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Planting-bed drainage — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/drain-hydro-jetting/",
-      "spanishPath": "/es/our-work/drain-hydro-jetting/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Drain cleaning with hydro jetting — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/creek-bed-runoff-route/",
-      "spanishPath": "/es/our-work/creek-bed-runoff-route/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Dry creek bed runoff route — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/stormwater-inlet-cleaning/",
-      "spanishPath": "/es/our-work/stormwater-inlet-cleaning/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "Stormwater inlet cleaning — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/our-work/connected-yard-drainage/",
-      "spanishPath": "/es/our-work/connected-yard-drainage/",
-      "category": "case-study",
-      "status": "proposed",
-      "phase": 2,
-      "priority": "high-when-proof-ready",
-      "title": "A connected yard drainage system — project case study",
-      "intent": "Assess documented work, scope, constraints and results",
-      "parent": "/our-work/",
-      "evidenceNeeded": "Proposed case-study slot only: verified job, owner-approved location granularity, original before/after photos, scope, date and test/result record. Do not invent a completed project.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/drainage-maintenance-planner/",
-      "spanishPath": "/es/resources/drainage-maintenance-planner/",
-      "category": "tool",
-      "status": "proposed",
-      "phase": 4,
-      "priority": "later",
-      "title": "Drainage maintenance planner",
-      "intent": "Create a property-specific upkeep checklist",
-      "parent": "/resources/",
-      "evidenceNeeded": "Working accessible tool with input validation, phone layout and saved/printable output; explain limitations; no fabricated engineering predictions.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/onsite-assessment-prep/",
-      "spanishPath": "/es/resources/onsite-assessment-prep/",
-      "category": "tool",
-      "status": "proposed",
-      "phase": 4,
-      "priority": "later",
-      "title": "Onsite assessment preparation checklist",
-      "intent": "Collect visit notes, photos and access details",
-      "parent": "/resources/",
-      "evidenceNeeded": "Working accessible tool with input validation, phone layout and saved/printable output; explain limitations; no fabricated engineering predictions.",
-      "indexPolicy": "draft-until-evidence-approved"
-    },
-    {
-      "path": "/resources/yard-water-log/",
-      "spanishPath": "/es/resources/yard-water-log/",
-      "category": "tool",
-      "status": "proposed",
-      "phase": 4,
-      "priority": "later",
-      "title": "Yard water observation log",
-      "intent": "Record recurring pooling and storm observations",
-      "parent": "/resources/",
-      "evidenceNeeded": "Working accessible tool with input validation, phone layout and saved/printable output; explain limitations; no fabricated engineering predictions.",
-      "indexPolicy": "draft-until-evidence-approved"
+      "evidenceNeeded": "Retained content and verified source assets",
+      "evidence": [
+        "Distinct homeowner decision and checklist",
+        "Business authorship and review date",
+        "Official planning references"
+      ],
+      "reviewed": "2026-11-27",
+      "indexable": true
     }
   ]
 }

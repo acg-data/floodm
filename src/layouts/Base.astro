@@ -6,6 +6,7 @@ import '../styles/home-refresh.css';
 import '../styles/houston-facts.css';
 import '../styles/light-tools.css';
 import '../styles/interactive-home.css';
+import '../styles/landing-form.css';
 import Sprite from '../components/Sprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -15,6 +16,7 @@ import { site } from '../data/site';
 import { googleBusiness } from '../data/google-business';
 import { services } from '../data/services';
 import { areas } from '../data/areas';
+import { expandedServices } from '../data/expansion';
 
 interface Props {
   /** Page title; " | Flood Mitigators" is appended unless rawTitle. */
@@ -28,7 +30,20 @@ interface Props {
 }
 const { title, description, rawTitle = false, image = '/assets/og.jpg', noindex = false, canonicalPath, jsonLd = [] } = Astro.props;
 const excludeFromIndex = noindex || import.meta.env.PUBLIC_SITE_ENV === 'preview';
-const fullTitle = rawTitle ? title : `${title} | Flood Mitigators`;
+const legacyTitles: Record<string,string> = {
+ '/':'Landscape Drainage Contractor in Houston, TX | Flood Mitigators',
+ '/about-us/':'About Us | Flood Mitigators', '/contact-us/':'Contact Us | Flood Mitigators',
+ '/services/':'Services | Flood Mitigators', '/flood-tips-faq/':'Homeowner Flood Tips | Flood Mitigators',
+ '/flood-tips-faq-2/':'Frequently Asked Questions (FAQ) | Flood Mitigators',
+ '/hydro-jetting-services-houston/':'Top-Rated Hydro Jetting Services in Houston, TX',
+ '/sump-pump-installation-houston/':'Top-Rated Sump Pump Installation Services in Houston, TX',
+ '/drain-cleaning-services-houston/':'Top-Rated Drain Cleaning Services in Houston, TX',
+ '/french-drain-installation-houston/':'Top-Rated French Drain Installation Services in Houston, TX',
+ '/culvert-cleaning-houston/':'Top-Rated Culvert Cleaning Services in Houston, TX',
+ '/culvert-installation-houston/':'Top-Rated Culvert Installation Services in Houston, TX',
+ '/stormwater-cleaning-houston/':'Top-Rated Stormwater Cleaning Services in Houston, TX',
+};
+const fullTitle = legacyTitles[Astro.url.pathname] ?? (rawTitle ? title : `${title} | Flood Mitigators`);
 const canonical = canonicalPath === false ? null : new URL(canonicalPath ?? Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 
@@ -42,7 +57,7 @@ const business = {
   telephone: site.phone.e164,
   email: site.email,
   image: `${site.url}/assets/og.jpg`,
-  logo: `${site.url}/assets/icons/icon-512.png`,
+  logo: `${site.url}/assets/brand/flood-mitigators-logo.png`,
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.city, addressRegion: site.region, postalCode: site.address.postalCode, addressCountry: 'US' },
   areaServed: [{ '@type': 'City', name: 'Houston' }, ...areas.map((a) => ({ '@type': 'Place', name: `${a.name}, TX` }))],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes }],
@@ -52,7 +67,7 @@ const business = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Flood assessments & drainage services',
-    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/${s.slug}/` } })),
+    itemListElement: [...services, ...expandedServices].map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/${s.slug}/` } })),
   },
 };
 const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
@@ -67,6 +82,7 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
 <meta name="description" content={description}>
 {canonical && <link rel="canonical" href={canonical}>}
 {excludeFromIndex && <meta name="robots" content="noindex, follow">}
+{!excludeFromIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">}
 <meta name="theme-color" content="#102F46">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -85,7 +101,18 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
 <meta name="geo.region" content="US-TX">
 <meta name="geo.placename" content="Houston">
 <script type="application/ld+json" set:html={ld(business)} />
+{Astro.url.pathname === '/' && <script type="application/ld+json" set:html={ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#business` }, inLanguage: ['en-US', 'es-US'] })} />}
 {jsonLd.map((d) => <script type="application/ld+json" set:html={ld(d)} />)}
+{!excludeFromIndex && <script is:inline>
+  // Preserve the analytics property present on the existing production site.
+  if (location.hostname === 'floodmitigators.com' || location.hostname === 'www.floodmitigators.com') {
+    const analytics = document.createElement('script');
+    analytics.src = 'https://analytics.ahrefs.com/analytics.js';
+    analytics.dataset.key = 'tHZSq5vmblRUknpY5p4tcg';
+    analytics.async = true;
+    document.head.append(analytics);
+  }
+</script>}
 </head>
 <body data-lead-endpoint={site.leadEndpoint} data-lead-email={site.email} data-phone={site.phone.display} data-tel={site.phone.href}>
 <Sprite />
@@ -98,6 +125,8 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
 <BookDialog />
 <script>
   import '../scripts/site';
+  import { captureAttribution } from '../scripts/lead';
+  captureAttribution();
 </script>
 </body>
 </html>

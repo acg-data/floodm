@@ -3,12 +3,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Trust from '../components/Trust.astro';
-import Diagram from '../components/Diagram.astro';
 import Points from '../components/Points.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FinalCta from '../components/FinalCta.astro';
+import LandingLeadForm from '../components/LandingLeadForm.astro';
 import { services, serviceBySlug, servicePath } from '../data/services';
 import { areas, areaPath } from '../data/areas';
 import { photos, type Service } from '../data/types';
@@ -45,7 +45,7 @@ const serviceLd = {
 ---
 
 <Base title={s.metaTitle} description={s.metaDescription} jsonLd={[serviceLd, breadcrumbLd(crumbs), faqLd(s.faqs)]}>
-  <PageHero crumbs={crumbs} eyebrow={s.eyebrow} headline={s.headline} lede={s.lede}>
+  <PageHero crumbs={crumbs} eyebrow={s.eyebrow} headline={[`${s.navName} in Houston.`, s.headline[0]]} lede={s.lede}>
     <div class="hero-actions">
       <button class="btn btn-primary" data-book="install" data-svc={s.name}>{isInstall ? 'Get an install quote' : 'Book this service'} <svg><use href="#i-arrow"/></svg></button>
       <a class="link-arrow" href={site.phone.href}>Talk with our Houston team <svg><use href="#i-arrow"/></svg></a>
@@ -56,7 +56,7 @@ const serviceLd = {
       <span><svg><use href="#i-check"/></svg>Our own Houston crew</span>
     </div>
     <Fragment slot="visual">
-      {s.diagram ? <Diagram name={s.diagram} /> : photo && <div class="visual-photo"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} fetchpriority="high" /></div>}
+      <LandingLeadForm service={s.name}/>
     </Fragment>
   </PageHero>
 
@@ -70,7 +70,7 @@ const serviceLd = {
         {s.intro.map((p, i) => <p class:list={{ 'lead-in': i === 0 }}>{p}</p>)}
       </div>
       <div class="stack-lg" style="gap:20px">
-        {s.diagram && photo && <div class="visual-photo" style="aspect-ratio:5/3"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" decoding="async" /></div>}
+        {photo && <div class="visual-photo" style="aspect-ratio:5/3"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" decoding="async" /></div>}
         <div class="panel">
           <h3>Signs you need this</h3>
           <ul class="ticks warn">{s.signs.map((x) => <li><svg><use href="#i-info"/></svg>{x}</li>)}</ul>
@@ -115,7 +115,7 @@ const serviceLd = {
         <ul class="checks">
           <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Built around your property</b><span>Your lot, your grade, your outlet — not a generic checklist.</span></div></li>
           <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Clear scope before work starts</b><span>You know what gets built and why.</span></div></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Family-owned since Harvey</b><span>Started by <a href="/about/">Manny</a> after the 2017 floods, still Houston-operated.</span></div></li>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Family-owned since Harvey</b><span>Started by <a href="/about-us/">Manny</a> after the 2017 floods, still Houston-operated.</span></div></li>
           {isInstall && <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>3-year parts &amp; labor limited warranty</b><span>On the drainage systems we install.</span></div></li>}
         </ul>
         <div class="hero-actions"><button class="btn btn-primary" data-book="install" data-svc={s.name}>{isInstall ? 'Get an install quote' : 'Book this service'} <svg><use href="#i-arrow"/></svg></button><a class="link-arrow" href={site.phone.href}>Call {site.phone.display} <svg><use href="#i-arrow"/></svg></a></div>
@@ -129,7 +129,7 @@ const serviceLd = {
         <span class="eyebrow">FAQ</span>
         <h2>{s.navName}: your questions, answered.</h2>
         <p>Something else on your mind? Call or text <a href={site.phone.href}>{site.phone.display}</a>, or ask in the booking form.</p>
-        <div><a class="link-arrow" href="/faq/">More drainage FAQs <svg><use href="#i-arrow"/></svg></a></div>
+        <div><a class="link-arrow" href="/flood-tips-faq-2/">More drainage FAQs <svg><use href="#i-arrow"/></svg></a></div>
       </div>
       <Faq items={s.faqs} />
     </div>

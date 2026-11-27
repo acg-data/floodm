@@ -1,9 +1,19 @@
 {
   // Explicitly scoped to the existing Workers test site.
   "name": "floodmitigators-preview",
-  "compatibility_date": "2026-10-28",
+  "account_id": "b750824d7f77ea68f5630ba69e740894",
+  "main": "worker.preview.mjs",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{"binding":"LEADS","id":"b490c944b405462096efeebb540a7814"}],
+  "send_email": [{"name":"EMAIL","allowed_destination_addresses":["info@floodmitigators.com","john@floodmitigators.com","justin@aryocg.com"]}],
+  "ratelimits": [{"name":"LIMITER","namespace_id":"2026112751","simple":{"limit":8,"period":60}}],
+  "triggers": {"crons":["*/5 * * * *"]},
+  "observability": {"enabled":true,"head_sampling_rate":0.1},
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/health"],
     "not_found_handling": "404-page"
   }
 }

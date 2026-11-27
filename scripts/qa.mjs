@@ -43,6 +43,7 @@ const newPage = async (viewport, label, opts = {}) => {
   page.on('pageerror', (e) => fail(label(), `page error: ${e.message}`));
   page.on('response', (r) => r.status() >= 400 && r.url().startsWith(SITE) && fail(label(), `HTTP ${r.status()} ${r.url()}`));
   await page.route('mailto:*', (route) => route.abort());
+  await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.body.dataset.leadEndpoint='';}));
   return { ctx, page };
 };
 
@@ -164,7 +165,7 @@ await flow('booking', { width: 390, height: 844 }, async (p) => {
 });
 
 await flow('contact form', { width: 1280, height: 900 }, async (p) => {
-  await p.goto(SITE + '/contact/');
+  await p.goto(SITE + '/contact-us/');
   await p.click('#contactForm button[type=submit]');
   if (await p.locator('#cErr').isHidden()) fail('contact form', 'no validation');
   await p.fill('#cName', 'Test Person'); await p.fill('#cEmail', 'test@example.com'); await p.fill('#cAddr', '2218 Bayou Crest Dr');

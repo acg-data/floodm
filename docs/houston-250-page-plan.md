@@ -1,5 +1,7 @@
 # Houston site plan: approximately 250 pages
 
+**Historical planning document.** The November 27 release implements 250 indexable content URLs plus utility/error pages, using fifteen additional services, eighteen additional local areas and thirty-nine practical guides. The current inventory is `seo/page-plan.csv`; see [the actual launch record](launch-2026-11-27.md). Proposed case-study slots below were not published as invented projects.
+
 The agreed target is **125 English page families plus 125 Spanish counterparts**. The inventory contains 54 existing English URLs and 71 proposed additions. The two technical 404 files sit outside that content-page count.
 
 The complete, sortable inventory is [page-plan.csv](../seo/page-plan.csv); [page-plan.json](../seo/page-plan.json) is the machine-readable version. Every row includes both language URLs, search intent, parent page, priority, release phase, evidence required and publication status.

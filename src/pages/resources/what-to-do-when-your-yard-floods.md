@@ -58,4 +58,4 @@ Hurricane season runs from June 1 through November 30. Our [hurricane-season che
 
 ## How Flood Mitigators can help
 
-Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address to see your flood zone, nearby waterways and how your lot sits relative to the street. Then [book an assessment](/contact/): show a mitigation specialist the problem areas and your storm videos on a video call, and get a written plan to fix the cause before the next heavy rain.
+Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address to see your flood zone, nearby waterways and how your lot sits relative to the street. Then [book an assessment](/contact-us/): show a mitigation specialist the problem areas and your storm videos on a video call, and get a written plan to fix the cause before the next heavy rain.

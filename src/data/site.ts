@@ -24,9 +24,8 @@ export const site = {
   booking: 'https://schedule.floodmitigators.com',
   maintenance: 'Two maintenance visits per year with new-system support',
   /**
-   * Where form submissions go: any URL that accepts a JSON POST (Formspree,
-   * a Supabase Edge Function, a Cloudflare Pages Function…). Leave empty and
-   * forms open the visitor's email app addressed to `email` instead.
+   * The deployed endpoint saves requests, queues team notification and returns
+   * an accepted receipt. Preview-origin requests are stored as tests.
    */
-  leadEndpoint: (import.meta.env.PUBLIC_LEAD_ENDPOINT as string | undefined) ?? '',
+  leadEndpoint: (import.meta.env.PUBLIC_LEAD_ENDPOINT as string | undefined) ?? 'https://floodmitigators-preview.justin-b75.workers.dev/api/leads',
 } as const;

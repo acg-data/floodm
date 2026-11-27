@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { expandedServices } from '../../data/expansion';
 import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import Diagram from '../../components/Diagram.astro';
@@ -59,5 +60,6 @@ const listLd = {
     </div>
   </section>
 
+  <section class="section band-ice"><div class="wrap"><div class="section-head"><h2>Landscape, excavation and property improvements.</h2><p class="lede">Coordinate the surface work and the water route in one clear project scope.</p></div><div class="res-grid">{expandedServices.map(s=><a class="res" href={`/${s.slug}/`}><h3>{s.name}</h3><p>{s.summary}</p><span class="link-arrow">Explore this service</span></a>)}</div></div></section>
   <FinalCta />
 </Base>

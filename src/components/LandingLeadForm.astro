@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+interface Props { service:string; area?:string }
+const {service,area='Greater Houston'}=Astro.props;
+---
+<aside class="lp-form-panel" id="request-estimate" aria-labelledby="lp-form-title">
+ <p class="eyebrow">{area} property services</p>
+ <h2 id="lp-form-title">Request your {service.toLowerCase()} estimate.</h2>
+ <p>Tell us about your property. Our Houston team will contact you to discuss the work.</p>
+ <form data-landing-lead action={site.leadEndpoint} method="post">
+  <input type="hidden" name="service" value={service}>
+  <input type="hidden" name="kind" value="Property service estimate">
+  <div class="lp-honeypot" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+  <label for="lp-name">Your name <span aria-hidden="true">*</span></label><input id="lp-name" name="name" autocomplete="name" required maxlength="160">
+  <div class="lp-field-pair"><div><label for="lp-phone">Phone <span aria-hidden="true">*</span></label><input id="lp-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div><div><label for="lp-zip">Property ZIP <span aria-hidden="true">*</span></label><input id="lp-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" required></div></div>
+  <label for="lp-email">Email <small>optional</small></label><input id="lp-email" name="email" type="email" autocomplete="email" maxlength="254">
+  <label for="lp-notes">Project details <small>optional</small></label><textarea id="lp-notes" name="notes" rows="2" maxlength="4000" placeholder="What would you like us to help with?"></textarea>
+  <label class="lp-consent"><input name="contactConsent" type="checkbox" value="yes" required><span>You may contact me by phone or email about this request. <a href="/privacy/">Privacy policy</a>.</span></label>
+  <p class="lp-form-error" role="alert" hidden></p>
+  <button class="btn btn-primary" type="submit">Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <p class="lp-form-note">No obligation. Scope and pricing are confirmed before work starts.</p>
+ </form>
+ <div class="lp-form-success" role="status" tabindex="-1" hidden><h3>Request received.</h3><p>We have saved your request. Our team will contact you to discuss your property and the next step.</p></div>
+ <a class="lp-call" href={site.phone.href}>Prefer to talk? Call {site.phone.display}</a>
+</aside>
+<script>
+ import { sendLead } from '../scripts/lead';
+ import { tr } from '../scripts/locale';
+ document.querySelectorAll<HTMLFormElement>('[data-landing-lead]').forEach(form=>{
+  let submissionId=crypto.randomUUID();
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();if(!form.reportValidity())return;
+   const error=form.querySelector<HTMLElement>('.lp-form-error')!;error.hidden=true;
+   const values=Object.fromEntries(new FormData(form)) as Record<string,string>;
+   if(!/^1?\d{10}$/.test(values.phone.replace(/\D/g,''))){error.textContent=tr('Enter a US phone number with area code.','Ingresa un teléfono de EE. UU. con código de área.');error.hidden=false;form.querySelector<HTMLInputElement>('[name=phone]')!.focus();return;}
+   const button=form.querySelector<HTMLButtonElement>('button[type=submit]')!;if(button.disabled)return;button.disabled=true;button.setAttribute('aria-busy','true');
+   const result=await sendLead(values.kind,{...values,submissionId});
+   button.disabled=false;button.removeAttribute('aria-busy');
+   if(result!=='sent'){error.textContent=tr('We could not confirm your request. Your details are still here. Please try again or call (281) 849-1082.','No pudimos confirmar tu solicitud. Conservamos tus datos aquí. Inténtalo de nuevo o llama al (281) 849-1082.');error.hidden=false;return;}
+   form.hidden=true;const done=form.parentElement!.querySelector<HTMLElement>('.lp-form-success')!;done.hidden=false;done.focus();
+  });
+ });
+</script>

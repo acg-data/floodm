@@ -21,6 +21,9 @@ try {
   const page=await browser.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
   page.on('pageerror',error=>results.errors.push(error.message));
   await page.route('mailto:*',route=>route.abort());
+  // This suite retains explicit coverage of the optional unconfigured fallback.
+  // The configured submission/receipt contract is covered in qa-ad-forms.mjs.
+  await page.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.body.dataset.leadEndpoint='';}));
   for(const language of ['en','es']){
     const prefix=language==='es'?'/es':'';
     const url='http://127.0.0.1:4394'+prefix+'/';
@@ -30,7 +33,7 @@ try {
     assert(!await page.locator('a[href*="/reports/"]').count(),'Home promotes remote reports');
     assert(await page.locator('.home-services .svc').count()===7,'Home must show all seven drainage installation options');
     assert((await page.locator('.home-services a[href$="/culvert-installation-houston/"] img').getAttribute('src')).includes('culvert-installation'),'Culvert card photo missing');
-    assert(await page.locator('#eService option').count()===14,'Estimate form must include all twelve services plus prompt and help option');
+    assert(await page.locator('#eService option').count()===29,'Estimate form must include all 27 services plus prompt and help option');
     assert(await page.locator('.maintenance-options a').count()===4,'Home must show all four cleaning and maintenance options');
     assert(await page.locator('.home-root-care a').count()===1,'Root Re-Router soil-care option missing');
     for(const href of await page.locator('.home-services .svc,.maintenance-options a,.home-root-care a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))) assert((await readFile('dist'+href+'index.html','utf8')).length>0,'Service link has no destination: '+href);
@@ -163,7 +166,7 @@ try {
     await page.goto(url, { waitUntil:'networkidle' });
     await page.evaluate(() => { document.body.dataset.leadEndpoint='/qa-estimate'; });
     let fail = true; let payload;
-    await page.route('**/qa-estimate', async route => { payload=route.request().postDataJSON(); await route.fulfill({status:fail?503:200,contentType:'application/json',body:'{}'}); });
+    await page.route('**/qa-estimate', async route => { payload=route.request().postDataJSON(); await route.fulfill({status:fail?503:202,contentType:'application/json',body:JSON.stringify(fail?{ok:false}:{ok:true,accepted:true,leadId:'isolated-home-form-test',testMode:true})}); });
     await page.locator('#eService').selectOption('Sump pumps');
     await page.locator('#eAddress').fill('123 Main St, Houston, TX');
     await page.locator('#eName').fill('Preview Test');

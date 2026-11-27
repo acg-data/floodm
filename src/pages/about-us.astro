@@ -11,7 +11,7 @@ import Aftercare from '../components/Aftercare.astro';
 import { site } from '../data/site';
 import { breadcrumbLd } from '../lib/schema';
 
-const crumbs = [{ name: 'About', href: '/about/' }];
+const crumbs = [{ name: 'About', href: '/about-us/' }];
 const story = [
   { mark: '2017', title: 'Harvey hits home', body: 'Hurricane Harvey floods Houston. Manny’s family and friends are among the households dealing with water where it never should have been.' },
   { mark: 'Then', title: 'Nothing on the market fits', body: 'The flood-prevention options available are ineffective, half-measures or priced out of reach. None start from how water actually moves on a Houston lot.' },
@@ -24,7 +24,7 @@ const values = [
   { icon: 'i-shield', title: 'Stand behind the work', body: `Installations carry our ${site.warranty}.` },
   { icon: 'i-siren', title: 'Be there when it storms', body: 'We offer 24/7 emergency response when water is threatening your home.' },
 ];
-const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Flood Mitigators', url: `${site.url}/about/`, about: { '@id': `${site.url}/#business` } };
+const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Flood Mitigators', url: `${site.url}/about-us/`, about: { '@id': `${site.url}/#business` } };
 ---
 
 <Base title="About Flood Mitigators & Owner Manny" description="Flood Mitigators is a family-owned Houston flood assessment and drainage company started by owner Manny after Hurricane Harvey. Meet the team and how we work." jsonLd={[aboutLd, breadcrumbLd(crumbs)]}>

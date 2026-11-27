@@ -73,4 +73,4 @@ Most Houston homes deal with lot water every heavy rain, whatever their zone. A 
 
 Start with a [free Flood Snapshot](/reports/flood-snapshot/) of your address. It shows your FEMA zone, nearby waterways, how your lot sits relative to the street and how much water your roof sheds in a heavy storm — enough to tell whether you have a lot-drainage problem, a flood-risk question, or both.
 
-If the Snapshot raises questions, [book an assessment](/contact/) and a mitigation specialist will walk through your property with you and lay out a plan.
+If the Snapshot raises questions, [book an assessment](/contact-us/) and a mitigation specialist will walk through your property with you and lay out a plan.
