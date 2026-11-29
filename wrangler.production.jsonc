@@ -7,7 +7,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "routes": [
-    { "pattern": "floodmitigators.com/*", "zone_name": "floodmitigators.com" },
+    { "pattern": "floodmitigators.com", "custom_domain": true },
     { "pattern": "www.floodmitigators.com/*", "zone_name": "floodmitigators.com" }
   ],
   "assets": {

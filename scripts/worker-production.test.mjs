@@ -13,8 +13,8 @@ test('public production assets preserve the built indexing policy',async()=>{
  const response=await worker.fetch(new Request('https://floodmitigators.com/services/'),{ASSETS:{fetch:async()=>new Response('Page')}});
  assert.equal(response.status,200);assert.equal(response.headers.get('x-robots-tag'),null);
 });
-test('legacy WordPress media reaches the unchanged origin',async()=>{
- const original=globalThis.fetch;let received;
- try{globalThis.fetch=async request=>{received=request.url;return new Response('Media')};const request=new Request('https://floodmitigators.com/wp-content/uploads/photo.jpg');const response=await worker.fetch(request,{});assert.equal(received,request.url);assert.equal(await response.text(),'Media');}
+test('retired WordPress paths never contact the former host',async()=>{
+ const original=globalThis.fetch;
+ try{globalThis.fetch=async()=>{throw Error('Former host must not be contacted')};const request=new Request('https://floodmitigators.com/wp-login.php');const response=await worker.fetch(request,{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}});assert.equal(response.status,404);}
  finally{globalThis.fetch=original;}
 });
