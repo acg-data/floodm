@@ -20,8 +20,8 @@ const optionValues: Record<string,string> = {
       <label class="sr-only" for="eService">Choose a service (required)</label>
       <select id="eService" name="service" required>
         <option value="">Choose a service*</option>
-        {[...services, ...expandedServices].map(service => <option value={optionValues[service.slug] ?? service.name}>{service.name}</option>)}
         <option value="Help me choose">Not sure — help me choose</option>
+        {[...services, ...expandedServices].map(service => <option value={optionValues[service.slug] ?? service.name}>{service.name}</option>)}
       </select>
       <svg aria-hidden="true"><use href="#i-chev"/></svg>
     </div>
