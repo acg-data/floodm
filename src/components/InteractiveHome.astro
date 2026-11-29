@@ -21,11 +21,11 @@ const views = [
    <span data-house-error hidden>The picture could not load. <button type="button" data-house-retry>Try again</button> or <a data-house-image-link href="/assets/photos/houston-drainage-system-v2-1600.webp">open the image</a>.</span>
   </div>
   <div class="house-stage" data-house-stage>
-   {views.map(view=><div class="house-view" id={'house-view-'+view.id} data-house-group={view.id}>
+   {views.map((view,viewIndex)=><div class="house-view" id={'house-view-'+view.id} data-house-group={view.id}>
     <figure class="home-tour-figure">
      <div class="home-tour-photo" data-house-viewport>
       <div class="house-scene" data-house-scene>
-       <img src={'/assets/photos/'+view.image+'-1600.webp'} srcset={overviewSources(view.image)} sizes="(max-width:900px) calc(100vw - 32px), 800px" width="1600" height="800" alt={view.alt} loading="eager" decoding="async" data-house-image>
+       <img src={'/assets/photos/'+view.image+'-1600.webp'} srcset={overviewSources(view.image)} sizes="(max-width:900px) calc(100vw - 32px), 800px" width="1600" height="800" alt={view.alt} loading={viewIndex===0?'eager':'lazy'} decoding="async" data-house-image>
        <div class="home-hotspots house-enhanced" role="group" aria-label={view.label}>
         {view.spots.map((spot,i)=><button type="button" class="home-hotspot" aria-pressed="false" aria-label={(i+1)+'. '+spot.title} aria-controls={'house-'+view.id+'-detail'} data-house-spot={i} data-x={spot.x} data-y={spot.y} data-zone={spot.zone} style={'left:'+spot.x+'%;top:'+spot.y+'%'}><span aria-hidden="true">{i+1}</span></button>)}
        </div>
@@ -128,13 +128,17 @@ const views = [
    group.querySelector('[data-house-basement]')!.addEventListener('click',()=>choose(group.dataset.houseGroup==='problems'?10:3));
    group.addEventListener('house-reset',()=>choose(null,false));
    new ResizeObserver(positionPins).observe(viewport);
-   image.decode().catch(()=>{});choose(null,false);
+   // Only the view on screen is fetched up front. The other one loads when it is requested (see switchView).
+   if(group.dataset.houseGroup===active)image.decode().catch(()=>{});
+   choose(null,false);
   });
   async function switchView(view:string,retry=false){
    requested=view;const token=++sequence;
    const group=groups.find(g=>g.dataset.houseGroup===view)!;
    const img=group.querySelector<HTMLImageElement>('[data-house-image]')!;
    root.setAttribute('aria-busy','true');loading.hidden=false;error.hidden=true;
+   // The second picture is lazy and sits in a hidden view, so the browser will not fetch it by itself.
+   img.loading='eager';
    try{
     if(retry){
      img.srcset=img.srcset.replace(/\?retry=\d+/g,'').replace(/\.webp/g,'.webp?retry='+Date.now());

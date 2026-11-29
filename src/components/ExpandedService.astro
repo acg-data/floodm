@@ -9,6 +9,7 @@ import { projectPhotos } from '../data/media';
 import { photos } from '../data/types';
 import { site } from '../data/site';
 import { breadcrumbLd } from '../lib/schema';
+import { photoImage } from '../lib/media';
 interface Props { service: (typeof expandedServices)[number] }
 const {service:s}=Astro.props;
 const project=projectPhotos.find(p=>p.id===s.photo);
@@ -26,7 +27,7 @@ const ld={'@context':'https://schema.org','@type':'Service',name:s.name,descript
   <div class="hero-actions"><button class="btn btn-primary" data-book="install" data-svc={s.name}>Request a property estimate</button><a class="link-arrow" href={site.phone.href}>Call {site.phone.display}</a></div>
   <Fragment slot="visual"><LandingLeadForm service={s.name}/></Fragment>
  </PageHero>
- <section class="section band-white"><div class="wrap two-col wide-left"><div class="prose"><h2>Start with the conditions on your lot.</h2><p class="lead-in">{s.intro}</p><h2>What changes the plan.</h2><p>{s.decision}</p></div><div class="panel">{photo&&<figure class="visual-photo"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy"/></figure>}<h2>What we review</h2><ul class="ticks">{s.scope.map(item=><li>{item}</li>)}</ul>{photo&&<p class="small">{photo.note}</p>}</div></div></section>
+ <section class="section band-white"><div class="wrap two-col wide-left"><div class="prose"><h2>Start with the conditions on your lot.</h2><p class="lead-in">{s.intro}</p><h2>What changes the plan.</h2><p>{s.decision}</p></div><div class="panel">{photo&&<figure class="visual-photo"><img {...photoImage(photo.src, '(max-width:900px) calc(100vw - 72px), 420px')} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" decoding="async"/></figure>}<h2>What we review</h2><ul class="ticks">{s.scope.map(item=><li>{item}</li>)}</ul>{photo&&<p class="small">{photo.note}</p>}</div></div></section>
  <section class="section band-ice"><div class="wrap prose"><h2>A clear scope before work starts.</h2><p>Your estimate lists the work area, the materials, how we get equipment in and what we put back when we finish. The price depends on your site and on that list. If we find something outside it, we talk to you before doing more.</p><p>We serve <a href="/service-areas/">Greater Houston</a> from one Houston location, with one team and one number to call.</p><p>Doing more than one project? Tell us. <a href="/grading-drainage-houston/">Yard grading</a>, <a href="/downspout-catch-basin-houston/">downspout lines</a> and the rest of <a href="/services/">our services</a> are easier to get right when they are planned together.</p></div></section>
  <section class="section faq"><div class="wrap faq-grid"><div><h2>{s.name}: planning questions</h2><p>Reviewed by Flood Mitigators on November 27, 2026.</p></div><Faq items={faqs}/></div></section>
  <section class="section band-white"><div class="wrap"><h2>Related property services</h2><ul class="area-list">{expandedServices.filter(x=>x.slug!==s.slug).slice(0,6).map(x=><li><a href={`/${x.slug}/`}>{x.name}</a></li>)}</ul></div></section>

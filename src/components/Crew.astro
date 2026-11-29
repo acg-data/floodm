@@ -1,3 +1,6 @@
+---
+import { photoImage } from '../lib/media';
+---
   <section class="section crew" id="crew">
     <div class="wrap crew-grid">
       <div class="crew-copy">
@@ -12,8 +15,8 @@
         </div>
       </div>
       <div class="crew-photos">
-        <figure><img src="/assets/source/van-at-work.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="The blue Flood Mitigators service van on a job site"></figure>
-        <figure><img src="/assets/source/restored-lawn.webp" width="680" height="510" loading="lazy" decoding="async" alt="Crew members replacing turf after drainage work"></figure>
+        <figure><img {...photoImage('/assets/source/van-at-work.webp', '(max-width:900px) calc(100vw - 32px), 480px')} width="1440" height="1080" loading="lazy" decoding="async" alt="The blue Flood Mitigators service van on a job site"></figure>
+        <figure><img {...photoImage('/assets/source/restored-lawn.webp', '(max-width:900px) calc(100vw - 32px), 480px')} width="680" height="510" loading="lazy" decoding="async" alt="Crew members replacing turf after drainage work"></figure>
       </div>
     </div>
   </section>

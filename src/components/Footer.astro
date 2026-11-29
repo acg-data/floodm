@@ -3,6 +3,7 @@ import { site } from '../data/site';
 import { services, servicePath } from '../data/services';
 import { googleBusiness } from '../data/google-business';
 import { guides, tools, guidePath } from '../data/resources';
+import { logoImage } from '../lib/media';
 
 ---
 
@@ -10,7 +11,7 @@ import { guides, tools, guidePath } from '../data/resources';
   <div class="wrap">
     <div class="fbrand">
       <a class="brand" href="/" aria-label="Flood Mitigators home">
-        <img class="brand-logo" src="/assets/brand/flood-mitigators-logo.png" width="1920" height="640" alt="Flood Mitigators">
+        <img class="brand-logo" {...logoImage()} alt="Flood Mitigators" loading="lazy" decoding="async">
       </a>
       <p class="tag">Houston yard drainage, from the first conversation to the final water test. Family-owned and Houston-operated.</p>
       <ul class="contact">

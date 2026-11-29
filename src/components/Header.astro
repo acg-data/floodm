@@ -4,6 +4,7 @@ import { installServices, maintainServices, servicePath } from '../data/services
 import { areas, areaPath } from '../data/areas';
 import { houstonCoverage } from '../data/houston';
 import { guides, tools, guidePath } from '../data/resources';
+import { logoImage } from '../lib/media';
 
 const path = Astro.url.pathname;
 const here = (href: string) => (path === href ? 'page' : undefined);
@@ -22,7 +23,7 @@ const here = (href: string) => (path === href ? 'page' : undefined);
 <header class="header" id="hdr">
   <div class="wrap" style="position:relative">
     <a class="brand" href="/" aria-label="Flood Mitigators home">
-      <img class="brand-logo" src="/assets/brand/flood-mitigators-logo.png" width="1920" height="640" alt="Flood Mitigators">
+      <img class="brand-logo" {...logoImage()} alt="Flood Mitigators">
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
     <nav class="nav" id="nav" aria-label="Primary">

@@ -15,6 +15,7 @@ import { photos, type Service } from '../data/types';
 import { site } from '../data/site';
 import { breadcrumbLd, faqLd } from '../lib/schema';
 import { midSentence } from '../lib/text';
+import { photoImage } from '../lib/media';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -70,7 +71,7 @@ const serviceLd = {
         {s.intro.map((p, i) => <p class:list={{ 'lead-in': i === 0 }}>{p}</p>)}
       </div>
       <div class="stack-lg" style="gap:20px">
-        {photo && <div class="visual-photo" style="aspect-ratio:5/3"><img src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" decoding="async" /></div>}
+        {photo && <div class="visual-photo" style="aspect-ratio:5/3"><img {...photoImage(photo.src, '(max-width:900px) calc(100vw - 32px), 480px')} width={photo.w} height={photo.h} alt={photo.alt} loading="lazy" decoding="async" /></div>}
         <div class="panel">
           <h3>Signs you need this</h3>
           <ul class="ticks warn">{s.signs.map((x) => <li><svg><use href="#i-info"/></svg>{x}</li>)}</ul>

@@ -89,16 +89,128 @@
   },
   "houses": {
     "/assets/photos/houston-drainage-problems-v2-1600.webp": {
-      "src": "/assets/optimized/houses/problems-800-11d7e10a48.webp",
+      "src": "/assets/optimized/houses/problems-800-4c195fc755.webp",
       "width": 800,
       "height": 400,
-      "srcset": "/assets/optimized/houses/problems-400-11d7e10a48.webp 400w, /assets/optimized/houses/problems-800-11d7e10a48.webp 800w"
+      "srcset": "/assets/optimized/houses/problems-400-4c195fc755.webp 400w, /assets/optimized/houses/problems-800-4c195fc755.webp 800w, /assets/optimized/houses/problems-1200-4c195fc755.webp 1200w"
     },
     "/assets/photos/houston-drainage-system-v2-1600.webp": {
-      "src": "/assets/optimized/houses/system-800-8c074cd7b3.webp",
+      "src": "/assets/optimized/houses/system-800-67d0befc93.webp",
       "width": 800,
       "height": 400,
-      "srcset": "/assets/optimized/houses/system-400-8c074cd7b3.webp 400w, /assets/optimized/houses/system-800-8c074cd7b3.webp 800w"
+      "srcset": "/assets/optimized/houses/system-400-67d0befc93.webp 400w, /assets/optimized/houses/system-800-67d0befc93.webp 800w, /assets/optimized/houses/system-1200-67d0befc93.webp 1200w"
+    }
+  },
+  "brand": {
+    "/assets/brand/flood-mitigators-logo.png": {
+      "src": "/assets/optimized/brand/logo-780-bf27e4adbc.webp",
+      "width": 780,
+      "height": 261,
+      "srcset": "/assets/optimized/brand/logo-260-bf27e4adbc.webp 260w, /assets/optimized/brand/logo-520-bf27e4adbc.webp 520w, /assets/optimized/brand/logo-780-bf27e4adbc.webp 780w"
+    }
+  },
+  "photos": {
+    "/assets/source/asphalt-excavation.webp": {
+      "src": "/assets/optimized/photos/asphalt-excavation-960-95c7e9b930.webp",
+      "width": 960,
+      "height": 1280,
+      "srcset": "/assets/optimized/photos/asphalt-excavation-480-95c7e9b930.webp 480w, /assets/optimized/photos/asphalt-excavation-960-95c7e9b930.webp 960w"
+    },
+    "/assets/source/channel-drain.webp": {
+      "src": "/assets/optimized/photos/channel-drain-960-8549b247da.webp",
+      "width": 960,
+      "height": 1667,
+      "srcset": "/assets/optimized/photos/channel-drain-480-8549b247da.webp 480w, /assets/optimized/photos/channel-drain-960-8549b247da.webp 960w"
+    },
+    "/assets/source/culvert-cleaning.webp": {
+      "src": "/assets/optimized/photos/culvert-cleaning-960-bb033e6ce7.webp",
+      "width": 960,
+      "height": 640,
+      "srcset": "/assets/optimized/photos/culvert-cleaning-480-bb033e6ce7.webp 480w, /assets/optimized/photos/culvert-cleaning-960-bb033e6ce7.webp 960w"
+    },
+    "/assets/source/culvert-installation.webp": {
+      "src": "/assets/optimized/photos/culvert-installation-800-d75b9c2b68.webp",
+      "width": 800,
+      "height": 600,
+      "srcset": "/assets/optimized/photos/culvert-installation-480-d75b9c2b68.webp 480w, /assets/optimized/photos/culvert-installation-800-d75b9c2b68.webp 800w"
+    },
+    "/assets/source/deep-trenching.webp": {
+      "src": "/assets/optimized/photos/deep-trenching-960-056252f8e6.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/deep-trenching-480-056252f8e6.webp 480w, /assets/optimized/photos/deep-trenching-960-056252f8e6.webp 960w"
+    },
+    "/assets/source/discharge-outlet.webp": {
+      "src": "/assets/optimized/photos/discharge-outlet-960-c43687a69c.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/discharge-outlet-480-c43687a69c.webp 480w, /assets/optimized/photos/discharge-outlet-960-c43687a69c.webp 960w"
+    },
+    "/assets/source/drainage-system.webp": {
+      "src": "/assets/optimized/photos/drainage-system-960-4456e15bfa.webp",
+      "width": 960,
+      "height": 960,
+      "srcset": "/assets/optimized/photos/drainage-system-480-4456e15bfa.webp 480w, /assets/optimized/photos/drainage-system-960-4456e15bfa.webp 960w"
+    },
+    "/assets/source/french-drain-installation.webp": {
+      "src": "/assets/optimized/photos/french-drain-installation-960-d7e5068e89.webp",
+      "width": 960,
+      "height": 1280,
+      "srcset": "/assets/optimized/photos/french-drain-installation-480-d7e5068e89.webp 480w, /assets/optimized/photos/french-drain-installation-960-d7e5068e89.webp 960w"
+    },
+    "/assets/source/hand-digging.webp": {
+      "src": "/assets/optimized/photos/hand-digging-960-02175b1639.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/hand-digging-480-02175b1639.webp 480w, /assets/optimized/photos/hand-digging-960-02175b1639.webp 960w"
+    },
+    "/assets/source/hybrid-drainage.webp": {
+      "src": "/assets/optimized/photos/hybrid-drainage-497-8e4a31fb02.webp",
+      "width": 497,
+      "height": 756,
+      "srcset": "/assets/optimized/photos/hybrid-drainage-480-8e4a31fb02.webp 480w, /assets/optimized/photos/hybrid-drainage-497-8e4a31fb02.webp 497w"
+    },
+    "/assets/source/pump-excavation.webp": {
+      "src": "/assets/optimized/photos/pump-excavation-680-d370166e03.webp",
+      "width": 680,
+      "height": 510,
+      "srcset": "/assets/optimized/photos/pump-excavation-480-d370166e03.webp 480w, /assets/optimized/photos/pump-excavation-680-d370166e03.webp 680w"
+    },
+    "/assets/source/pvc-installation.webp": {
+      "src": "/assets/optimized/photos/pvc-installation-960-c60f5db151.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/pvc-installation-480-c60f5db151.webp 480w, /assets/optimized/photos/pvc-installation-960-c60f5db151.webp 960w"
+    },
+    "/assets/source/restored-lawn.webp": {
+      "src": "/assets/optimized/photos/restored-lawn-680-417c7a0bd1.webp",
+      "width": 680,
+      "height": 510,
+      "srcset": "/assets/optimized/photos/restored-lawn-480-417c7a0bd1.webp 480w, /assets/optimized/photos/restored-lawn-680-417c7a0bd1.webp 680w"
+    },
+    "/assets/source/stormwater-cleaning.webp": {
+      "src": "/assets/optimized/photos/stormwater-cleaning-960-3851fd88a1.webp",
+      "width": 960,
+      "height": 540,
+      "srcset": "/assets/optimized/photos/stormwater-cleaning-480-3851fd88a1.webp 480w, /assets/optimized/photos/stormwater-cleaning-960-3851fd88a1.webp 960w"
+    },
+    "/assets/source/sump-pump-repair.webp": {
+      "src": "/assets/optimized/photos/sump-pump-repair-960-34e857e781.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/sump-pump-repair-480-34e857e781.webp 480w, /assets/optimized/photos/sump-pump-repair-960-34e857e781.webp 960w"
+    },
+    "/assets/source/van-at-work.webp": {
+      "src": "/assets/optimized/photos/van-at-work-960-7e45702e92.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/van-at-work-480-7e45702e92.webp 480w, /assets/optimized/photos/van-at-work-960-7e45702e92.webp 960w"
+    },
+    "/assets/source/van-in-action.webp": {
+      "src": "/assets/optimized/photos/van-in-action-960-d8f438e4c4.webp",
+      "width": 960,
+      "height": 720,
+      "srcset": "/assets/optimized/photos/van-in-action-480-d8f438e4c4.webp 480w, /assets/optimized/photos/van-in-action-960-d8f438e4c4.webp 960w"
     }
   }
 }

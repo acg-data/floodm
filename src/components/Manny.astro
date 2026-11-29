@@ -1,4 +1,5 @@
 ---
+import { photoImage } from '../lib/media';
 // Meet Manny — owner section, in the original design's style.
 import { site } from '../data/site';
 interface Props { headingLevel?: 'h1' | 'h2' }
@@ -8,7 +9,7 @@ const { headingLevel: H = 'h2' } = Astro.props;
     <div class="wrap manny-grid">
       <div class="manny-visual">
         <div class="manny-card">
-          <img class="manny-photo" src="/assets/source/restored-lawn.webp" width="680" height="510" alt="Flood Mitigators crew restoring a lawn after drainage installation" loading="lazy" decoding="async">
+          <img class="manny-photo" {...photoImage('/assets/source/restored-lawn.webp', '(max-width:900px) calc(100vw - 32px), 480px')} width="680" height="510" alt="Flood Mitigators crew restoring a lawn after drainage installation" loading="lazy" decoding="async">
           <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c70-26 130-26 200 0s130 26 200 0v60H0z" fill="#167DC4" opacity=".55"/><path d="M0 84c70-22 130-22 200 0s130 22 200 0v36H0z" fill="#0B2335"/></svg>
           <div class="manny-name"><b>Built with care.</b><span>From the ground up.</span></div>
         </div>
