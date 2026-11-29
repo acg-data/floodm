@@ -19,14 +19,14 @@ This skill has two parts. The guidance below is for judgment while writing. `npm
    ```
    The full `npm run build` runs the same check after the Spanish and SEO steps, and fails on it.
 4. **Fix every error at its source.** Reword first. See "When the checker is wrong" before reaching for an exception.
-5. **Translate by hand.** Every changed English string needs a Spanish one, written to `references/spanish.md`. Then run `npm run build`.
+5. **Translate by hand.** Every changed English string needs a Spanish one. `references/spanish.md` has the glossary, the register and the three commands that add strings. Then run `npm run build`.
 6. **Read the result on the page**, not in the data file. Templates join strings, and the join is where sentences break.
 
 ## What good copy does here
 
 **It says what happens to the water.** Name the thing and the motion: the downspout, the slab, the clay, the curb outlet, where water collects and where it leaves. "A French drain gives that water a path" is the voice. "A comprehensive drainage solution tailored to your property" could be about any company in any trade. If a sentence would still be true on a roofer's website, it has not said anything yet.
 
-**It talks to the homeowner about their yard.** Not about the page, the website, how the content was reviewed, or what the business is careful not to claim. A line like "this page does not represent an office in Tanglewood" is addressed to an auditor. The homeowner's version is "We serve Tanglewood from our Houston base."
+**It talks to the homeowner about their yard.** Not about the page, the website, how the content was reviewed, or what the business is careful not to claim. A line like "this page does not represent an office in Tanglewood" is addressed to an auditor. The homeowner's version is "We serve Tanglewood from our Houston location."
 
 **It states a limit once, plainly, where it matters.** Homeowners need to know that yard drainage does not stop bayou flooding, and the site says so: "It won’t hold back a bayou, creek or street that’s overtopped." That is useful. "We do not promise that every wall is a permit-free landscape feature" denies something nobody asked. If you find yourself writing "does not imply", "is not a substitute for" or "cannot assume", find the one fact the reader needs and say that instead.
 
@@ -40,10 +40,10 @@ This skill has two parts. The guidance below is for judgment while writing. `npm
 | 3-year parts and labor limited warranty; two maintenance visits a year; 24/7 emergency response; hours | `src/data/site.ts` |
 | Free estimates, onsite assessments across Greater Houston from one Houston address | `src/data/site.ts`, home page form |
 | Family-owned, started by Manny after Hurricane Harvey in 2017 | `src/pages/about-us.astro` |
-| Certifications and memberships | `docs/home-services-credentials.md` |
+| Certifications and memberships | the list in `src/components/Credentials.astro`; each badge's source in `src/data/media.ts` |
 | Rainfall and storm figures | `docs/houston-facts-sources.md` |
 
-There is no license number on record (`site.license` is `null`), so never write "licensed". If a task needs a claim that is not in this table, ask the owner for the source and record it before publishing.
+There is no license number on record (`site.license` is `null`), so never describe the company as licensed, bonded or insured. If a task needs a claim that is not in this table, ask the owner for the source and record it before publishing.
 
 **It leaves customer words alone.** Review excerpts are verbatim, attributed and stay in English on Spanish pages. Do not tidy, extend or translate them. The checker skips anything inside `<blockquote>`.
 
@@ -78,6 +78,7 @@ The site launched with thin pages already live. They are recorded in `scripts/sl
 | `ai-syntax` | error | "not just X but Y", "X — not Y", "no A, no B — just C", "whether you’re", "Moreover," | A plain statement of what happens |
 | `template-seam` | error | "french drains", "root Re-Router", "assessment estimate", doubled words, " ." | Fix the template so every page it builds reads right |
 | Spanish glossary | error | bayou → pantano, crew → tripulación, grading → clasificación | See `references/spanish.md` |
+| Spanish place names | error | Tanglewood → "madera de enredo", Rice Village → "Pueblo de arroz" | A place name is saved as itself |
 | `scope-speak` | debt | "viable outlet", "receiving infrastructure", "restoration limits" | The plain noun |
 | `em-dash` | debt | Text blocks containing an em dash | A period or a comma |
 | `es-register` | debt | Spanish strings in "usted" on a site written in "tú" | Rewrite in "tú" |
@@ -111,9 +112,9 @@ Do not wrap text in `<blockquote>` or add `data-verbatim` to get past a rule. Th
 
 ## Spanish
 
-The Spanish pages are built from the English HTML by swapping each text string for its saved translation in `src/i18n/es.json`. The first draft of those strings was machine-translated and it shows: a bayou became "pantano" (a swamp), the crew became "la tripulación" (a ship's crew), and the text switches between "tú" and "usted" inside one page.
+The Spanish pages are built from the English HTML by swapping each text string for its saved translation in `src/i18n/es.json`. The first draft of those strings was machine-translated and published as it came: yards became "yardas" (the unit of length), the crew became "la tripulación" (a ship's crew), Tanglewood became "madera de enredo", and the text switched between "tú" and "usted" inside one page. Those are fixed. Several hundred body paragraphs are still in "usted".
 
-Before writing or reviewing any Spanish, read `references/spanish.md`. It has the glossary, the register rule and the mechanics of adding strings. The short version: write to the reader as "tú", use the glossary term every time, keep "bayou" as "bayou", and write each translation yourself. `npm run translations:sync` calls a translation service and produces a draft, not copy. Anything it writes needs a line-by-line pass against the glossary before it is committed.
+Before writing or reviewing any Spanish, read `references/spanish.md`. It has the glossary, the register rule and the mechanics of adding strings. The short version: write to the reader as "tú", use the glossary term every time, leave place names alone, and write each translation yourself with `npm run translations:missing` and `npm run translations:add`. `npm run translations:sync` calls a translation service and produces a draft, not copy. Anything it writes needs a line-by-line pass against the glossary before it is committed.
 
 ## Auditing the site
 
