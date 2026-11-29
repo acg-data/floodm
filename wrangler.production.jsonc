@@ -1,5 +1,6 @@
 {
   "name": "floodmitigators-site",
+  "account_id": "1ea7319004fe32698e91e7ce17c93979",
   "main": "worker.production.mjs",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat"],

@@ -9,7 +9,7 @@ export default {
   }
   if(url.hostname==='floodmitigators.com'&&/^\/(?:wp-content(?:\/|$)|wp-includes(?:\/|$)|wp-admin(?:\/|$)|wp-json(?:\/|$)|wp-login\.php$|xmlrpc\.php$)/.test(url.pathname)){
    // Route subrequests reach the existing origin without invoking this Worker.
-   return fetch(request);
+   return fetch(request,{cf:{resolveOverride:'wordpress-origin.floodmitigators.com'}});
   }
   const response=await env.ASSETS.fetch(request);
   if(url.hostname.endsWith('.workers.dev')){
