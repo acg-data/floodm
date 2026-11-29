@@ -1,4 +1,4 @@
-import {chromium} from 'playwright';
+import {chromium} from './browser.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {startServer} from './serve.mjs';

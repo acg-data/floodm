@@ -1,4 +1,4 @@
-import {chromium} from 'playwright';
+import {chromium} from './browser.mjs';
 import {readFile,mkdir,writeFile,readdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {load} from 'cheerio';

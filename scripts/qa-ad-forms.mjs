@@ -1,4 +1,4 @@
-import {chromium} from 'playwright';import fs from 'node:fs/promises';import path from 'node:path';
+import {chromium} from './browser.mjs';import fs from 'node:fs/promises';import path from 'node:path';
 import {services} from '../src/data/services.ts';import {expandedServices} from '../src/data/expansion.ts';import {startServer} from './serve.mjs';
 const all=[...services,...expandedServices],server=await startServer(4402,'127.0.0.1'),browser=await chromium.launch();
 const receipts=[],results={forms:[],errors:[],tracking:[]},assert=(ok,message)=>{if(!ok)throw Error(message)};

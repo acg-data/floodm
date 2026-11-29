@@ -1,4 +1,4 @@
-import {chromium} from 'playwright';import {startServer} from './serve.mjs';import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from './browser.mjs';import {startServer} from './serve.mjs';import {mkdir,writeFile} from 'node:fs/promises';
 await mkdir('qa-bilingual',{recursive:true});const server=await startServer(4393,'127.0.0.1');const browser=await chromium.launch();const errors=[];const base='http://127.0.0.1:4393';const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));await p.route('mailto:*',r=>r.abort());await p.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.body.dataset.leadEndpoint='';}));
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 try{
