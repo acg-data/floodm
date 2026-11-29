@@ -63,6 +63,7 @@
 
 /* ---- Sub-page hero (shares .hero) ---- */
 .hero-sub h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.hero-kicker{margin:-6px 0 0;font-size:clamp(1.3rem,2.3vw,1.7rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--blue);text-wrap:balance;max-width:22em}
 .hero-sub .wrap{padding-block:clamp(36px,5vw,64px) clamp(48px,6vw,80px)}
 .hero-sub.solo .wrap{grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:0}
 .hero-actions{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center}
@@ -139,6 +140,7 @@ a.mini{text-decoration:none}
 
 /* ---- Area chips + area cards ---- */
 .area-list a{color:inherit;text-decoration:none}
+h2+.area-list{margin-top:20px}
 .area-list li:has(a):hover{border-color:var(--blue)}
 .region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .region{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:grid;gap:12px;align-content:start}

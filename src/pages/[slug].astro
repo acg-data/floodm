@@ -45,7 +45,7 @@ const serviceLd = {
 ---
 
 <Base title={s.metaTitle} description={s.metaDescription} jsonLd={[serviceLd, breadcrumbLd(crumbs), faqLd(s.faqs)]}>
-  <PageHero crumbs={crumbs} eyebrow={s.eyebrow} headline={[`${s.navName} in Houston.`, s.headline[0]]} lede={s.lede}>
+  <PageHero crumbs={crumbs} eyebrow={s.eyebrow} headline={[`${s.navName} in Houston.`]} kicker={s.headline.join(' ')} lede={s.lede}>
     <div class="hero-actions">
       <button class="btn btn-primary" data-book="install" data-svc={s.name}>{isInstall ? 'Get an install quote' : 'Book this service'} <svg><use href="#i-arrow"/></svg></button>
       <a class="link-arrow" href={site.phone.href}>Talk with our Houston team <svg><use href="#i-arrow"/></svg></a>

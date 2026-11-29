@@ -6,10 +6,12 @@ interface Props {
   eyebrow: string;
   /** One line, or two: the second is set in the accent color. */
   headline: [string, string] | [string];
+  /** A short line in the accent color between the headline and the lede. */
+  kicker?: string;
   lede?: string;
   crumbs?: Crumb[];
 }
-const { eyebrow, headline, lede, crumbs = [] } = Astro.props;
+const { eyebrow, headline, kicker, lede, crumbs = [] } = Astro.props;
 const solo = !Astro.slots.has('visual');
 ---
 <section class:list={['hero', 'hero-sub', { solo }]}>
@@ -18,6 +20,7 @@ const solo = !Astro.slots.has('visual');
       {crumbs.length > 0 && <Crumbs crumbs={crumbs} />}
       <span class="eyebrow">{eyebrow}</span>
       <h1><span>{headline[0]}</span>{headline[1] && <span class="accent">{headline[1]}</span>}</h1>
+      {kicker && <p class="hero-kicker">{kicker}</p>}
       {lede && <p class="lede">{lede}</p>}
       <slot />
     </div>
