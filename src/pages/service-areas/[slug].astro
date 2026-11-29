@@ -26,9 +26,10 @@ const svc = a.services.map(serviceBySlug).filter((s) => s !== undefined);
 const nearby = a.nearby.map(areaBySlug).filter((n) => n !== undefined);
 // "Barker Reservoir (nearby)" and "Brays Bayou watershed" are labels for the hero tags. In a sentence, use the plain name.
 const nearestWater = a.waterways[0]?.replace(/\s*\(.*?\)/g, '').replace(/ watershed$/, '');
+const waterName = nearestWater && /River$/.test(nearestWater) ? `the ${nearestWater}` : nearestWater;
 const faqs: FaqItem[] = [
   { q: `Do you serve ${a.name}?`, a: `Yes. Our team provides onsite drainage assessments and installation in ${a.name} and the surrounding area. Call or text ${site.phone.display} to confirm service for your street.` },
-  { q: `Will a drainage system keep ${a.name} floodwater out?`, a: `Yard drainage handles the water that falls on and runs across your lot. It won’t hold back ${nearestWater ? `${nearestWater}, or any` : 'a'} bayou, creek or street that’s overtopped. During your onsite assessment, we explain what a proposed system can handle and where its limits are.` },
+  { q: `Will a drainage system keep ${a.name} floodwater out?`, a: `Yard drainage handles the water that falls on and runs across your lot. It won’t hold back ${waterName ? `${waterName}, or any` : 'a'} bayou, creek or street that’s overtopped. During your onsite assessment, we explain what a proposed system can handle and where its limits are.` },
   { q: 'How do I start?', a: 'Call or text (281) 849-1082, or request a free estimate. We arrange an onsite drainage assessment, inspect the problem areas and propose a solution before scheduling installation.' },
 ];
 if(newAreaEvidence[a.slug])faqs.unshift({q:newAreaEvidence[a.slug].question,a:newAreaEvidence[a.slug].answer});

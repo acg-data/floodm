@@ -5,8 +5,9 @@
 //   npm run slop -- --rule=em-dash    only one rule (implies --verbose)
 //   npm run slop -- --update-baseline record today's debt as the new ceiling
 //
-// What it reads: every built English page for wording and structure, and the
-// saved Spanish strings (src/i18n/es.json) that the current build uses.
+// What it reads: every built English page for wording and structure, the saved
+// Spanish strings (src/i18n/es.json) that the current build uses, and the
+// Spanish search descriptions (src/i18n/es-meta-descriptions.json).
 // Rules live in slop-rules.mjs; the reasoning is in .claude/skills/anti-slop/.
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
@@ -153,8 +154,13 @@ const es = JSON.parse(await readFile(join(repo, 'src/i18n/es.json'), 'utf8'));
 const active = (await collectStrings()).filter((key) => es[key] !== undefined);
 const glossaryHits = [];
 const formal = [];
-for (const key of active) {
-  const value = es[key];
+// Spanish search descriptions are saved per page; pair each with the English description it replaces.
+const metaEs = JSON.parse(await readFile(join(repo, 'src/i18n/es-meta-descriptions.json'), 'utf8'));
+const spanishPairs = [
+  ...active.map((key) => ({ key, value: es[key] })),
+  ...pages.filter((p) => metaEs[p.path]).map((p) => ({ key: p.head.find((h) => h.where === 'search description')?.text || '', value: metaEs[p.path] })),
+];
+for (const { key, value } of spanishPairs) {
   for (const g of spanishGlossary) if (g.en.test(key) && g.bad.test(value) && !g.unless?.test(key)) glossaryHits.push({ g, key, value, hit: value.match(g.bad)[0] });
   const { yourNouns, formalImperative, explicit } = spanishRegister;
   if (explicit.test(value) || formalImperative.test(value) || (/\byour\b/i.test(key) && yourNouns.test(value))) formal.push({ key, value });
