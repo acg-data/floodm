@@ -9,7 +9,7 @@ readMinutes: 6
 related: ["downspout-catch-basin-houston", "french-drain-installation-houston", "grading-drainage-houston"]
 ---
 
-Gutters get the attention, but downspouts decide where your roof water ends up. In Houston, with heavy clay and flat yards, a downspout that dumps at the corner of the house can do more damage than almost anything else on the lot. This guide covers the math, the options and the mistakes to avoid.
+Gutters get the attention, but downspouts decide where your roof water ends up. In Houston, with heavy clay and flat yards, a downspout that dumps at the corner of the house can do more damage than almost anything else on the lot. Here’s the math, the options and the mistakes to avoid.
 
 ## The math: how much water your roof sheds
 
@@ -37,7 +37,7 @@ For most Houston homes, buried solid pipe is the long-term answer. It takes roof
 
 ## How a good downspout system is built
 
-- **Solid pipe, not perforated.** Roof water should travel in a sealed pipe to its outlet. Perforated pipe belongs in French drains, where you want water to enter the pipe — not leak out of it next to the foundation.
+- **Solid pipe, not perforated.** Roof water should travel in a sealed pipe to its outlet. Perforated pipe belongs in French drains, where you want water to enter the pipe. Next to the foundation, it would let roof water leak back out.
 - **Consistent slope.** The pipe needs to fall steadily toward the outlet so water and debris keep moving.
 - **A real outlet.** Curb outlet, pop-up emitter, or a tie-in to a properly designed drainage system. Never a dead end in the yard.
 - **Clean-outs.** Access points let you clear the line without digging it up.

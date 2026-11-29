@@ -64,7 +64,7 @@ Call a **foundation engineer or foundation repair specialist** if you’re seein
 - Cracks in brick veneer or gaps between walls and trim.
 - Sloping floors or visible cracks in the slab.
 
-Those can be signs of foundation movement that needs a professional evaluation. If an engineer recommends better drainage as part of the solution, that’s where we come in, and we’re happy to work from their recommendations.
+Those can be signs of foundation movement that needs a professional evaluation. If an engineer recommends better drainage as part of the repair, we can build it from their recommendations.
 
 ## How Flood Mitigators can help
 

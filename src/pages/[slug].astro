@@ -14,6 +14,7 @@ import { areas, areaPath } from '../data/areas';
 import { photos, type Service } from '../data/types';
 import { site } from '../data/site';
 import { breadcrumbLd, faqLd } from '../lib/schema';
+import { midSentence } from '../lib/text';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -29,9 +30,8 @@ const related = s.related.map(serviceBySlug).filter((r) => r !== undefined);
 const localAreas = areas.filter((a) => a.services.includes(s.slug));
 const photo = s.photo ? photos[s.photo] : null;
 const isInstall = s.group === 'install';
-// Mid-sentence form of the name ("French" stays capitalized).
-const lc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
-const mid = s.navName.startsWith('French') ? s.navName : lc(s.navName);
+// Mid-sentence form of the name ("French" and "Root Re-Router" stay capitalized).
+const mid = midSentence(s.navName);
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -113,7 +113,7 @@ const serviceLd = {
         <span class="eyebrow">Why Flood Mitigators</span>
         <h2>One team, from the plan to the cleanup.</h2>
         <ul class="checks">
-          <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Built around your property</b><span>Your lot, your grade, your outlet — not a generic checklist.</span></div></li>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Built around your property</b><span>Designed for your lot, your grade and your outlet.</span></div></li>
           <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Clear scope before work starts</b><span>You know what gets built and why.</span></div></li>
           <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>Family-owned since Harvey</b><span>Started by <a href="/about-us/">Manny</a> after the 2017 floods, still Houston-operated.</span></div></li>
           {isInstall && <li><span class="check"><svg><use href="#i-check"/></svg></span><div><b>3-year parts &amp; labor limited warranty</b><span>On the drainage systems we install.</span></div></li>}
@@ -144,7 +144,7 @@ const serviceLd = {
       <div class="svc-grid">{related.map((r) => <ServiceCard service={r} />)}</div>
       {localAreas.length > 0 && (
         <div class="svc-more">
-          <div class="svc-more-head"><h3>{s.navName} near you</h3><p>Neighborhoods where we often recommend it.</p></div>
+          <div class="svc-more-head"><h3>{s.navName} near you</h3><p>Available across Greater Houston, including these areas.</p></div>
           <ul class="area-list">{localAreas.map((a) => <li><a href={areaPath(a)}><svg aria-hidden="true"><use href="#i-pin"/></svg>{a.name}</a></li>)}<li><a href="/service-areas/">All service areas</a></li></ul>
         </div>
       )}

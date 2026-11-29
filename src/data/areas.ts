@@ -128,7 +128,7 @@ export const areas: Area[] = [
     lede: 'Bellaire is in the Brays Bayou watershed, and many homes have been rebuilt or raised. The yard drainage has to catch up.',
     local: [
       'Bellaire lies in the Brays Bayou watershed, where repeated floods in the last decade led many owners to rebuild, raise or replace their homes. A raised or rebuilt house changes everything around it: new slab heights, new patios and bigger roofs all shift where water goes, and the original yard grading rarely matches. We inspect those changes onsite before recommending drainage work.',
-      'On the lot, we often find yards that now drain toward the house, new downspouts tied into nothing, and low backyards that sit below the street, where only a pump can move the water out. We design those pieces together so roof, patio and lawn water all leave the property by a reliable route.',
+      'A rebuilt lot can leave the yard draining toward the house, new downspouts tied into nothing, and a low backyard that sits below the street, where only a pump can move the water out. We design those pieces together so roof, patio and lawn water all leave the property by a reliable route.',
     ],
     issues: [
       'Rebuilt or raised homes on grading that no longer fits',

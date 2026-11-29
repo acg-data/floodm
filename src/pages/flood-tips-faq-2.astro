@@ -7,6 +7,7 @@ import { services, servicePath } from '../data/services';
 import { onsiteFaqs } from '../data/onsite-faqs';
 import type { Faq as FaqItem } from '../data/types';
 import { breadcrumbLd, faqLd } from '../lib/schema';
+import { midSentence } from '../lib/text';
 
 const crumbs = [{ name: 'FAQ', href: '/flood-tips-faq-2/' }];
 const general: { id: string; topic: string; items: FaqItem[] }[] = [
@@ -18,7 +19,7 @@ const general: { id: string; topic: string; items: FaqItem[] }[] = [
     { q: 'What are your hours?', a: 'Monday to Friday, 6 am to 6 pm Central. We also offer 24/7 emergency response when water is threatening your home.' },
   ] },
   { id: 'drainage-basics', topic: 'Drainage basics', items: [
-    { q: 'Why does my Houston yard flood when it rains?', a: 'Houston combines heavy rain, nearly flat ground and dense clay soil that takes in water slowly. Water that can’t soak in and can’t run off just sits — in the lawn, the beds and against the foundation.' },
+    { q: 'Why does my Houston yard flood when it rains?', a: 'Houston combines heavy rain, nearly flat ground and dense clay soil that takes in water slowly. Water that can’t soak in and can’t run off just sits in the lawn, in the beds and against the foundation.' },
     { q: 'What drainage problems do you help with?', a: 'Standing water in the yard, water pooling at the foundation, soggy side yards, overflowing gutters and downspouts, water reaching the garage or patio, and runoff coming from a neighbor’s lot.' },
     { q: 'Do I need a French drain or a sump pump?', a: 'If water can flow downhill from the problem spot to the street or another outlet, a gravity drain usually works. If the low spot sits below every outlet, a sump pump lifts the water out. Many yards need both.' },
     { q: 'Does yard drainage protect my foundation?', a: 'Houston clay swells when it’s wet and shrinks as it dries. Keeping water from collecting at the slab helps reduce the moisture swings that stress foundations. For structural concerns, talk to a foundation engineer.' },
@@ -42,7 +43,7 @@ const all = [...general.flatMap((g) => g.items), ...byService.flatMap((g) => g.i
 ---
 
 <Base title="Flood & Drainage FAQ for Houston Homeowners" description="Answers about onsite Houston drainage assessments, French drains, sump pumps, grading, culverts, drain cleaning, warranties and emergency drainage help." jsonLd={[breadcrumbLd(crumbs), faqLd(all)]}>
-  <PageHero crumbs={crumbs} eyebrow="FAQ" headline={['Straight answers,', 'no sales pitch.']} lede={`${all.length} questions Houston homeowners ask us — about onsite assessments, drainage installation, maintenance and what to do when it storms.`} />
+  <PageHero crumbs={crumbs} eyebrow="FAQ" headline={['Straight answers,', 'no sales pitch.']} lede={`${all.length} answers about onsite assessments, drainage installation, maintenance and what to do when it storms.`} />
   <section class="section band-ice">
     <div class="wrap faq-grid">
       <nav class="toc" aria-label="FAQ topics">
@@ -51,7 +52,7 @@ const all = [...general.flatMap((g) => g.items), ...byService.flatMap((g) => g.i
       </nav>
       <div>
         {general.map((g) => <section class="faq-group" id={g.id}><h2>{g.topic}</h2><Faq items={g.items} openFirst={false} /></section>)}
-        {byService.map(({ s, items }) => <section class="faq-group" id={s.slug}><h2>{s.name}</h2><Faq items={items} openFirst={false} /><a class="link-arrow" href={servicePath(s)}>More about {s.navName.startsWith('French') ? s.navName : s.navName.toLowerCase()} <svg><use href="#i-arrow"/></svg></a></section>)}
+        {byService.map(({ s, items }) => <section class="faq-group" id={s.slug}><h2>{s.name}</h2><Faq items={items} openFirst={false} /><a class="link-arrow" href={servicePath(s)}>More about {midSentence(s.navName)} <svg><use href="#i-arrow"/></svg></a></section>)}
       </div>
     </div>
   </section>

@@ -4,7 +4,8 @@ import Crumbs from './Crumbs.astro';
 import type { Crumb } from '../lib/schema';
 interface Props {
   eyebrow: string;
-  headline: [string, string];
+  /** One line, or two: the second is set in the accent color. */
+  headline: [string, string] | [string];
   lede?: string;
   crumbs?: Crumb[];
 }
@@ -16,7 +17,7 @@ const solo = !Astro.slots.has('visual');
     <div class="hero-copy">
       {crumbs.length > 0 && <Crumbs crumbs={crumbs} />}
       <span class="eyebrow">{eyebrow}</span>
-      <h1><span>{headline[0]}</span><span class="accent">{headline[1]}</span></h1>
+      <h1><span>{headline[0]}</span>{headline[1] && <span class="accent">{headline[1]}</span>}</h1>
       {lede && <p class="lede">{lede}</p>}
       <slot />
     </div>

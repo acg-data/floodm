@@ -75,7 +75,7 @@ export const services: Service[] = [
     eyebrow: 'Sump pump systems · Houston, TX',
     headline: ['When gravity can’t move it,', 'we pump it out.'],
     lede: 'Some lots sit lower than every place water could drain. A yard sump system collects that water in a buried basin and pumps it out to the street.',
-    summary: 'Reliable protection when heavy rain has nowhere to drain.',
+    summary: 'Pumps water out when the yard sits too low to drain on its own.',
     intro: [
       'A drain only works if water can flow downhill to somewhere. On plenty of Houston lots, the back yard sits lower than the street, the alley and the neighbor’s yard. Water that collects there has no gravity path out, so it waits for the clay to soak it up. In a heavy rain, that can take days, and the whole time it sits against the foundation and drowns the grass.',
       'A yard sump system solves the elevation problem. Drains and low spots feed a buried basin by gravity. When the water level rises, a float switch starts the pump, which pushes water through a solid discharge line to the curb or another safe outlet. A check valve keeps the line from draining back into the basin. Everything is buried except the service lid.',

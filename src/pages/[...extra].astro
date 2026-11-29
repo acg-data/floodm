@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import ExpandedService from '../components/ExpandedService.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { expandedServices } from '../data/expansion';
+import { services } from '../data/services';
 import { planningGuides } from '../data/planning-guides';
 import { breadcrumbLd } from '../lib/schema';
 import { site } from '../data/site';
@@ -12,22 +13,24 @@ export function getStaticPaths(){
 }
 interface Props { service:(typeof expandedServices)[number]|null; guide:(typeof planningGuides)[number]|null }
 const {service,guide:g}=Astro.props;
+const related=g?[...services,...expandedServices].find(s=>s.slug===g[6]):undefined;
 const crumbs=g?[{name:'Resources',href:'/resources/'},{name:g[1],href:`/resources/${g[0]}/`}]:[];
-const description=g?`${g[2]} Houston planning advice and a practical checklist from Flood Mitigators.`:'';
+// The longer ending is dropped when it would push the search description past the 170-character limit.
+const withChecklist=g?`${g[2]} Houston planning advice and a practical checklist from Flood Mitigators.`:'';
+const description=g?(withChecklist.length<=165?withChecklist:`${g[2]} A Houston drainage guide from Flood Mitigators.`):'';
 const article=g?{'@context':'https://schema.org','@type':'Article',headline:g[1],description:g[2],mainEntityOfPage:`${site.url}/resources/${g[0]}/`,author:{'@type':'Organization',name:site.name,url:site.url},publisher:{'@id':`${site.url}/#business`},dateModified:'2026-11-27',image:`${site.url}/assets/og.jpg`}:null;
 ---
 {service&&<ExpandedService service={service}/>}
 {g&&article&&<Base title={g[1]} description={description} jsonLd={[breadcrumbLd(crumbs),article]}>
- <PageHero crumbs={crumbs} eyebrow="Houston homeowner planning guide" headline={[g[1],'Start with a clear plan.']} lede={g[2]}/>
+ <PageHero crumbs={crumbs} eyebrow="Houston homeowner planning guide" headline={[g[1]]} lede={g[2]}/>
  <section class="section band-white"><article class="wrap prose" style="max-width:850px">
   <p class="small">By Flood Mitigators · Reviewed November 27, 2026</p>
-  <h2>What to understand before choosing the work</h2><p class="lead-in">{g[3]}</p><p>{g[4]}</p>
-  <h2>Bring these points to the assessment</h2><ul>{g[5].split('|').map(item=><li>{item}</li>)}</ul>
-  <h2>Turn the observation into a defined scope</h2><p>Describe the symptom, when it happens and what has already been tried. Share safe photographs and any survey or prior system drawing. An onsite assessment compares those observations with the accessible components, elevations and proposed work area.</p>
-  <p>Ask the proposal to identify the collection route, destination, construction access and restoration limits that apply to the work. If further investigation is needed, separate that step from the repair or installation so the decision is based on what has actually been established.</p>
-  <p>For help with this topic, review <a href={`/${g[6]}/`}>the relevant Flood Mitigators service</a> or <a href="/contact-us/">request an assessment</a>. We serve <a href="/service-areas/">Greater Houston communities</a> from our Houston business.</p>
-  <h2>Check the appropriate official resource</h2><p>Use <a href="https://www.hcfcd.org/Resources/Interactive-Mapping-Tools">Harris County Flood Control District mapping tools</a> for regional and address context. For work involving excavation, consult the <a href="https://texas811.org/">current Texas811 process</a>. Public connections, irrigation, electrical and structural work may require specific approvals or appropriately qualified professionals; responsibilities are confirmed for the actual scope.</p>
+  <h2>What to know first</h2><p class="lead-in">{g[3]}</p><p>{g[4]}</p>
+  <h2>Checklist</h2><ul>{g[5].split('|').map(item=><li>{item}</li>)}</ul>
+  <h2>Next step</h2><p>Tell us what you are seeing and when it happens. Photos help, and so does a survey or an old drainage drawing if you have one.</p>
+  <p>{related&&<>Related service: <a href={`/${related.slug}/`}>{related.name}</a>. </>}<a href="/contact-us/">Request an assessment</a> anywhere in <a href="/service-areas/">Greater Houston</a>.</p>
+  <p>Planning to dig yourself? <a href="https://texas811.org/">Call 811 first</a> so buried utilities are marked. To look up flood maps for your address, use the <a href="https://www.hcfcd.org/Resources/Interactive-Mapping-Tools">Harris County Flood Control District mapping tools</a>.</p>
  </article></section>
- <section class="section band-ice"><div class="wrap"><h2>Continue planning your property work</h2><ul class="area-list">{planningGuides.filter(x=>x[0]!==g[0]).slice(Math.max(0,planningGuides.findIndex(x=>x[0]===g[0])-2),Math.max(0,planningGuides.findIndex(x=>x[0]===g[0])-2)+4).map(x=><li><a href={`/resources/${x[0]}/`}>{x[1]}</a></li>)}<li><a href="/resources/">All homeowner resources</a></li></ul></div></section>
- <FinalCta title="Discuss the conditions on your property."/>
+ <section class="section band-ice"><div class="wrap"><h2>More drainage guides</h2><ul class="area-list">{planningGuides.filter(x=>x[0]!==g[0]).slice(Math.max(0,planningGuides.findIndex(x=>x[0]===g[0])-2),Math.max(0,planningGuides.findIndex(x=>x[0]===g[0])-2)+4).map(x=><li><a href={`/resources/${x[0]}/`}>{x[1]}</a></li>)}<li><a href="/resources/">All homeowner resources</a></li></ul></div></section>
+ <FinalCta title="Have a question about your yard?"/>
 </Base>}

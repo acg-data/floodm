@@ -9,7 +9,7 @@ readMinutes: 7
 related: ["french-drain-installation-houston", "sump-pump-installation-houston", "grading-drainage-houston"]
 ---
 
-Drainage contractors tend to recommend whatever they install most. The better approach is to start from the water: where it collects, how long it stays, where it’s coming from and where it can go. This guide walks through the common Houston yard problems and the fixes that usually solve them.
+Drainage contractors tend to recommend whatever they install most. The better approach is to start from the water: where it collects, how long it stays, where it’s coming from and where it can go. Below are the common Houston yard problems and the fixes that usually solve them.
 
 ## Start with three questions
 

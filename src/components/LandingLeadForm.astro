@@ -4,8 +4,8 @@ interface Props { service:string; area?:string }
 const {service,area='Greater Houston'}=Astro.props;
 ---
 <aside class="lp-form-panel" id="request-estimate" aria-labelledby="lp-form-title">
- <p class="eyebrow">{area} property services</p>
- <h2 id="lp-form-title">Request your {service.toLowerCase()} estimate.</h2>
+ <p class="eyebrow"><span>{service}</span><span aria-hidden="true"> · </span><span>{area}</span></p>
+ <h2 id="lp-form-title">Request your free estimate.</h2>
  <p>Tell us about your property. Our Houston team will contact you to discuss the work.</p>
  <form data-landing-lead action={site.leadEndpoint} method="post">
   <input type="hidden" name="service" value={service}>
@@ -18,7 +18,7 @@ const {service,area='Greater Houston'}=Astro.props;
   <label class="lp-consent"><input name="contactConsent" type="checkbox" value="yes" required><span>You may contact me by phone or email about this request. <a href="/privacy/">Privacy policy</a>.</span></label>
   <p class="lp-form-error" role="alert" hidden></p>
   <button class="btn btn-primary" type="submit">Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-  <p class="lp-form-note">No obligation. Scope and pricing are confirmed before work starts.</p>
+  <p class="lp-form-note">No obligation. We confirm the work and the price with you before anything starts.</p>
  </form>
  <div class="lp-form-success" role="status" tabindex="-1" hidden><h3>Request received.</h3><p>We have saved your request. Our team will contact you to discuss your property and the next step.</p></div>
  <a class="lp-call" href={site.phone.href}>Prefer to talk? Call {site.phone.display}</a>

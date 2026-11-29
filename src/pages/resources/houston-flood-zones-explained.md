@@ -11,7 +11,7 @@ related: ["french-drain-installation-houston", "grading-drainage-houston", "sump
 
 Almost every Houston homeowner has heard a neighbor say, “We’re not in the floodplain.” After Harvey, a lot of people learned that sentence doesn’t mean what it sounds like. Flood zones are a useful starting point for understanding risk, but they’re a map of probabilities, not a promise.
 
-This guide walks through the zones you’ll see on a FEMA flood map, what they mean for insurance, and how they relate to the water that collects in your own yard.
+Below are the zones you’ll see on a FEMA flood map, what they mean for insurance, and how they relate to the water that collects in your own yard.
 
 ## What a flood zone is
 
