@@ -66,7 +66,7 @@ try{for(const slug of Object.keys(campaigns)){
    try{let file=path.join('dist',url.pathname);if((await fs.stat(file)).isDirectory())file=path.join(file,'index.html');const type=file.endsWith('.html')?'text/html':file.endsWith('.js')?'application/javascript':file.endsWith('.css')?'text/css':undefined;await route.fulfill({status:200,body:await fs.readFile(file),contentType:type});}catch{await route.fulfill({status:404,body:'Not found'});}
   });
   await page.goto(`https://floodmitigators.com/${slug}/?utm_source=google&gclid=isolated-test`,{waitUntil:'networkidle'});
-  const counts=()=>page.evaluate(()=>({google:(window.dataLayer||[]).filter(x=>Array.isArray(x)&&x[0]==='event'&&x[1]==='conversion').length,meta:(window.fbq?.queue||[]).filter(x=>x[0]==='trackSingle'&&x[2]==='Lead').length}));
+  const counts=()=>page.evaluate(()=>({google:(window.dataLayer||[]).filter(x=>Object.prototype.toString.call(x)==='[object Arguments]'&&x[0]==='event'&&x[1]==='conversion').length,meta:(window.fbq?.queue||[]).filter(x=>x[0]==='trackSingle'&&x[2]==='Lead').length}));
   assert.deepEqual(await counts(),{google:0,meta:0});
   const form=page.locator('[data-landing-lead]');await form.locator('select').selectOption({index:1});await form.locator('[name=name]').fill('QA private test');await form.locator('[name=phone]').fill('2025550199');await form.locator('[name=zip]').fill('77063');await form.locator('[name=contactConsent]').check();
   await form.locator('[type=submit]').click();await page.locator('.lp-form-error').waitFor({state:'visible'});assert.deepEqual(await counts(),{google:0,meta:0});
