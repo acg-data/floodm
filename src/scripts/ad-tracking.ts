@@ -11,7 +11,7 @@ export function initializeAdTracking(){
  const safe=new Set(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','gbraid','wbraid','fbclid','book','svc']);
  if([...new URLSearchParams(location.search).keys()].some(k=>!safe.has(k)))return;
  w().dataLayer=w().dataLayer||[];
- w().gtag=function(...args:unknown[]){w().dataLayer!.push(args);};
+ w().gtag=function(){w().dataLayer!.push(arguments);};
  w().gtag!('js',new Date());w().gtag!('config',GOOGLE,{allow_enhanced_conversions:false});
  const google=document.createElement('script');google.async=true;google.src=`https://www.googletagmanager.com/gtag/js?id=${GOOGLE}`;document.head.append(google);
  const pixel:any=function(...args:unknown[]){if(pixel.callMethod)pixel.callMethod(...args);else pixel.queue.push(args);};pixel.queue=[];pixel.push=pixel;pixel.loaded=true;pixel.version='2.0';
