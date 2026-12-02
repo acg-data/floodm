@@ -93,3 +93,4 @@ xml = xml.replace(/<url>[\s\S]*?<\/url>/g, (node) => node.includes(`<loc>${origi
 xml = xml.replace('</urlset>', [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => '<url>'+m[1].replace(/<loc>(.*?)<\/loc>/, (_, url) => `<loc>${origin}/es${url.slice(origin.length)}</loc>`)+'</url>').join('')+'</urlset>');
 await writeFile(sitemapPath,xml);
 console.log(`Built ${pages.length} English + ${pages.length} Spanish pages from saved translations.`);
+await import('./prepare-landing-pages.mjs');
