@@ -5,7 +5,9 @@ import { englishPages, visitTranslatable, normalize, origin } from './locale-sha
 
 const translations = JSON.parse(await readFile(new URL('../src/i18n/es.json', import.meta.url), 'utf8'));
 const descriptionOverrides = JSON.parse(await readFile(new URL('../src/i18n/es-meta-descriptions.json', import.meta.url), 'utf8'));
-const pages = await englishPages();
+const allPages = await englishPages();
+const pages = [];
+for(const page of allPages){if(!(await readFile(page.file,'utf8')).includes('data-english-only-landing="true"'))pages.push(page);}
 const paths = new Set(pages.map((p) => p.path));
 const missing = new Set();
 const translate = (text) => {

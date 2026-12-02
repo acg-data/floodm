@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import LandingLeadForm from './LandingLeadForm.astro';
+import Faq from './Faq.astro';
+import {campaigns,campaignPhone} from '../data/campaigns';
+import {projectPhotos} from '../data/media';
+import {reviews} from '../data/reviews';
+import {site} from '../data/site';
+import {responsiveImage} from '../lib/media';
+import '../styles/campaign-landing.css';
+interface Props {campaign:keyof typeof campaigns}
+const {campaign}=Astro.props,s=campaigns[campaign];
+const photo=projectPhotos.find(p=>p.id===s.photo);
+const path=`/${campaign}/`;
+const serviceLd={'@context':'https://schema.org','@type':'Service','@id':`${site.url}${path}#service`,name:s.name,serviceType:s.name,url:`${site.url}${path}`,description:s.lede,provider:{'@id':`${site.url}/#business`},areaServed:{'@type':'City',name:'Houston'}};
+---
+<Base title={s.title} description={s.description} noindex englishOnlyLanding jsonLd={[serviceLd]}>
+ <div class="campaign-page">
+  <section class="campaign-hero"><div class="wrap campaign-hero-grid">
+   <div class="campaign-intro"><p class="eyebrow">{s.name} · Greater Houston</p><h1>{s.headline[0]}<span>{s.headline[1]}</span></h1><p class="campaign-lede">{s.lede}</p><div class="campaign-actions"><a class="btn btn-primary" href="#request-estimate">Request an estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="campaign-call" href={campaignPhone.href}>Call {campaignPhone.display}</a></div><p class="campaign-assurance">Local Houston team · Clear scope before work starts</p></div>
+   <LandingLeadForm service={s.formService} choices={[...s.choices]}/>
+  </div></section>
+  <section class="section band-white"><div class="wrap"><p class="eyebrow">Start with what you need</p><h2>{s.name} for your property.</h2><div class="campaign-options">{s.options.map(([title,value,body])=><button type="button" data-campaign-choice={`${s.formService}: ${value}`}><span>{title}</span><p>{body}</p><small>Discuss this work <svg aria-hidden="true"><use href="#i-arrow"/></svg></small></button>)}</div></div></section>
+  <section class="section band-ice"><div class="wrap campaign-detail"><div><p class="eyebrow">Plan the right work</p><h2>{s.detailTitle}</h2><p>{s.detail}</p><h3>What we review</h3><ul class="ticks">{s.scope.map(item=><li>{item}</li>)}</ul></div><figure class="campaign-visual">
+   {photo ? <><img {...responsiveImage(photo.file,'cards','(max-width: 768px) 92vw, 520px')} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy"/><figcaption>{photo.caption}. From the Flood Mitigators project library.</figcaption></> : <>
+    <svg viewBox="0 0 640 430" role="img" aria-labelledby="wall-plan-title wall-plan-desc"><title id="wall-plan-title">Plan a retaining wall with drainage behind it</title><desc id="wall-plan-desc">Conceptual cutaway showing retained soil, the wall, a drainage layer and a pipe leading toward a planned outlet. This is not a construction specification.</desc><defs><pattern id="wall-gravel" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4" fill="#a8c0c7"/><circle cx="19" cy="19" r="3" fill="#c3d6da"/></pattern></defs><rect width="640" height="430" rx="20" fill="#eef7fb"/><path d="M280 95H602V350H280Z" fill="#d5c29b"/><path d="M40 305H280V350H40Z" fill="#d5c29b"/><path d="M280 95H602" stroke="#70a24a" stroke-width="18"/><path d="M40 305H258" stroke="#70a24a" stroke-width="13"/><rect x="310" y="120" width="60" height="205" fill="url(#wall-gravel)"/><rect x="240" y="275" width="70" height="38" rx="4" fill="#3e6477"/><rect x="240" y="234" width="70" height="38" rx="4" fill="#507d91"/><rect x="240" y="193" width="70" height="38" rx="4" fill="#3e6477"/><rect x="240" y="152" width="70" height="38" rx="4" fill="#507d91"/><rect x="234" y="134" width="82" height="15" rx="4" fill="#23495e"/><rect x="225" y="315" width="155" height="24" rx="5" fill="#bccbd0"/><path d="M340 280V304L505 345" fill="none" stroke="#147abc" stroke-width="13" stroke-linecap="round"/><path d="m491 333 24 15-29 4" fill="#147abc"/><g fill="#102f46" font-family="sans-serif" font-size="18"><text x="55" y="198">Wall</text><text x="410" y="62">Retained soil</text><text x="396" y="187">Drainage layer</text><text x="386" y="399">Planned outlet</text></g><g stroke="#547487" stroke-width="2" fill="none"><path d="M100 204H235"/><path d="M450 69V87"/><path d="M390 191H373"/><path d="M440 378V345"/></g></svg>
+    <figcaption>Concept illustration only. Wall design and drainage requirements depend on the site.</figcaption>
+   </>}
+  </figure></div></section>
+  <section class="section band-white"><div class="wrap"><h2>From your first call to a clear scope.</h2><div class="campaign-steps">{s.steps.map(([title,body],i)=><article><span>0{i+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+  <section class="section band-ice"><div class="wrap"><h2>Customer comments about our team.</h2><p class="campaign-review-note">Selected Google review excerpts, recorded October 29, 2026.</p><div class="campaign-reviews">{reviews.map(review=><figure><blockquote>“{review.excerpt}”</blockquote><figcaption>{review.author}</figcaption></figure>)}</div></div></section>
+  <section class="section faq"><div class="wrap faq-grid"><div><p class="eyebrow">Your questions</p><h2>{s.name}: planning your project.</h2><p>Call <a href={campaignPhone.href}>{campaignPhone.display}</a> to discuss your property.</p></div><Faq items={s.faqs.map(([q,a])=>({q,a}))}/></div></section>
+  <section class="section campaign-final"><div class="wrap"><h2>Tell us about your {s.name.toLowerCase()} project.</h2><p>Request an estimate. Scope, pricing and any site-visit fees are confirmed before you commit.</p><div class="campaign-actions"><a class="btn btn-primary" href="#request-estimate">Request my estimate</a><a class="campaign-call" href={campaignPhone.href}>Call {campaignPhone.display}</a></div></div></section>
+ </div>
+</Base>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('[data-campaign-choice]').forEach(button=>button.addEventListener('click',()=>{
+  const select=document.querySelector<HTMLSelectElement>('#lp-service');if(select){select.value=button.dataset.campaignChoice||'';select.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#request-estimate')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});select.focus({preventScroll:true});}
+ }));
+</script>

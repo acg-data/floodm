@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "purpose": "Dedicated paid-ad landing pages; existing organic service URLs remain unchanged.",
+  "indexing": "noindex, follow; self-canonical; excluded from the organic sitemap to avoid competing with existing service pages",
+  "phone": "+13465224469",
+  "paths": ["/yard-drainage/", "/excavation/", "/retaining-walls/"]
+}

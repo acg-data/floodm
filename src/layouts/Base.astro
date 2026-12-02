@@ -27,8 +27,9 @@ interface Props {
   noindex?: boolean;
   canonicalPath?: string | false;
   jsonLd?: Record<string, unknown>[];
+  englishOnlyLanding?: boolean;
 }
-const { title, description, rawTitle = false, image = '/assets/og.jpg', noindex = false, canonicalPath, jsonLd = [] } = Astro.props;
+const { title, description, rawTitle = false, image = '/assets/og.jpg', noindex = false, canonicalPath, jsonLd = [], englishOnlyLanding = false } = Astro.props;
 const excludeFromIndex = noindex || import.meta.env.PUBLIC_SITE_ENV === 'preview';
 const legacyTitles: Record<string,string> = {
  '/':'Landscape Drainage Contractor in Houston, TX | Flood Mitigators',
@@ -103,7 +104,7 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
 <script type="application/ld+json" set:html={ld(business)} />
 {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': `${site.url}/#business` }, inLanguage: ['en-US', 'es-US'] })} />}
 {jsonLd.map((d) => <script type="application/ld+json" set:html={ld(d)} />)}
-{!excludeFromIndex && <script is:inline>
+{(!excludeFromIndex || englishOnlyLanding) && <script is:inline>
   // Preserve the analytics property present on the existing production site.
   if (location.hostname === 'floodmitigators.com' || location.hostname === 'www.floodmitigators.com') {
     const analytics = document.createElement('script');
@@ -114,7 +115,7 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
   }
 </script>}
 </head>
-<body data-lead-endpoint={site.leadEndpoint} data-lead-email={site.email} data-phone={site.phone.display} data-tel={site.phone.href}>
+<body data-english-only-landing={englishOnlyLanding || undefined} data-lead-endpoint={site.leadEndpoint} data-lead-email={site.email} data-phone={site.phone.display} data-tel={site.phone.href}>
 <Sprite />
 <Header />
 <main id="top">
@@ -122,7 +123,7 @@ const ld = (d: unknown) => JSON.stringify(d).replace(/</g, '\\u003c');
 </main>
 <Footer />
 <MobileBar />
-<BookDialog />
+{!englishOnlyLanding && <BookDialog />}
 <script>
   import '../scripts/site';
   import { captureAttribution } from '../scripts/lead';

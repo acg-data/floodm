@@ -2,6 +2,8 @@
 
 Updated December 2, 2026. There are 27 English service LPs (12 original + 15 expanded services), plus 35 English location LPs.
 
+Three additional short-URL English ad variants are documented in [three-service-campaigns.md](three-service-campaigns.md). They reuse existing service families, bringing the focused English URL total to 65 without changing the 250-URL organic sitemap.
+
 After bilingual generation, `scripts/prepare-landing-pages.mjs` applies the advertising layout to these 62 English pages. It updates visible call numbers, telephone links, body contact attributes, and structured data to the owner-supplied tracking number **(346) 522-4469**. The central business number remains unchanged on other pages and Spanish versions.
 
 The focused layout retains the logo, a prominent call button, inline lead form, booking dialog, mobile contact bar, privacy links, and same-page language selection. It removes site menus, the linked logo, broad footer navigation, and cross-page/external browsing links. Buttons formerly linking elsewhere open the existing request dialog. Page content and incoming crawlable links from the service/location hubs remain available.

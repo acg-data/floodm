@@ -7,6 +7,7 @@ const root=arg('dir')||'dist',environment=arg('environment')||'staging',origin='
 if(!['production','staging'].includes(environment))throw Error('Use --environment=production or staging');
 const plan=JSON.parse(await readFile('seo/page-plan.json','utf8'));
 const legacy=JSON.parse(await readFile('seo/legacy-urls.json','utf8'));
+const campaignPaths=new Set(JSON.parse(await readFile('seo/ad-landing-pages.json','utf8')).paths);
 const pages=[],errors=[],warnings=[];
 const error=(path,issue)=>errors.push({path,issue});
 async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true})){const file=join(dir,e.name);if(e.isDirectory())await walk(file);else if(e.name.endsWith('.html')){
@@ -15,7 +16,7 @@ async function walk(dir){for(const e of await readdir(dir,{withFileTypes:true}))
  pages.push({path,file,$,canonical,isError,title:$('head > title').text(),description:$('meta[name=description]').attr('content')||'',noindex:($('meta[name=robots]').attr('content')||'').includes('noindex'),lang:$('html').attr('lang'),alternates:$('link[rel=alternate][hreflang]').map((_i,e)=>({lang:$(e).attr('hreflang'),href:$(e).attr('href')})).get(),links:$('a[href]').map((_i,e)=>$(e).attr('href')).get()});
 }}}await walk(root);
 const byPath=new Map(pages.map(p=>[p.path,p])),byCanonical=new Map(pages.filter(p=>p.canonical).map(p=>[p.canonical,p]));
-const isUtility=path=>/^\/(?:es\/)?(?:privacy|thank-you)\/$/.test(path);
+const isUtility=path=>/^\/(?:es\/)?(?:privacy|thank-you)\/$/.test(path)||campaignPaths.has(path);
 const planByPath=new Map(plan.rows.flatMap(p=>[[p.path,p],[p.spanishPath,p]]));
 for(const p of pages){
  const {$,path}=p;
@@ -35,10 +36,11 @@ for(const p of pages){
   const expectedNoindex=environment==='staging'||isUtility(path);
   if(p.noindex!==expectedNoindex)error(path,'Indexing state does not match environment/utility policy');
   const entry=planByPath.get(path);
-  if(!entry)error(path,'Built page missing from the editorial inventory');
+  if(!entry&&!campaignPaths.has(path))error(path,'Built page missing from the editorial inventory');
   if(environment==='production'&&entry&&!['existing','approved'].includes(entry.status))error(path,'Proposed page built before evidence approval');
   const english=path.startsWith('/es/')?path.slice(3):path;
-  for(const [lang,href]of [['en-US',origin+english],['es-US',origin+'/es'+english],['x-default',origin+english]]){
+  if(campaignPaths.has(path)&&p.alternates.length)error(path,'English-only campaign must not publish language alternatives');
+  for(const [lang,href]of campaignPaths.has(path)?[]:[['en-US',origin+english],['es-US',origin+'/es'+english],['x-default',origin+english]]){
    if(!p.alternates.some(a=>a.lang===lang&&a.href===href))error(path,'Missing or incorrect '+lang+' alternate');
   }
   for(const a of p.alternates){

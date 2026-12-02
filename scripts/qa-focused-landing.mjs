@@ -15,7 +15,7 @@ for(const {file,path} of await englishPages()){
  assert.equal($('[data-landing-lead]').length,1,path+' form missing');
  for(const el of $('a[href]').toArray()){const a=$(el),href=a.attr('href');assert(href.startsWith('tel:')||href.startsWith('#')||href==='/privacy/'||a.is('[data-language]'),path+' exit: '+href);}
 }
-assert.equal(focused,62);
+assert.equal(focused,65);
 for(const file of ['dist/index.html','dist/es/retaining-walls-houston/index.html']){const html=await fs.readFile(file,'utf8');assert(!html.includes('data-focused-landing="english"'));assert(html.includes('tel:+12818491082'));}
 const server=await startServer(4412,'127.0.0.1');
 const browser=await chromium.launch().catch(()=>chromium.launch({channel:'chrome'}));
