@@ -2,7 +2,11 @@
 const PIXEL='1380813787057500';
 const GOOGLE='AW-583776088';
 const LEAD='AW-583776088/wkvLCKfw4vAcENjurpYC';
-const YARD_DRAINAGE_LEAD='AW-583776088/qexICIOnqvEZENjurpYC';
+const LEAD_BY_PATH:Record<string,{send_to:string;value?:number;currency?:string}|undefined>={
+ '/yard-drainage':{send_to:'AW-583776088/qexICIOnqvEZENjurpYC'},
+ '/excavation':{send_to:'AW-583776088/LrtuCNSbqcQdENjurpYC',value:1.0,currency:'USD'},
+ '/retaining-walls':{send_to:'AW-583776088/JR6vCKCpqcQdENjurpYC',value:1.0,currency:'USD'},
+};
 type TrackerWindow=Window&{fbq?:any;_fbq?:any;dataLayer?:unknown[];gtag?:(...args:unknown[])=>void;fmTrackingReady?:boolean};
 const w=()=>window as TrackerWindow;
 const production=()=>location.hostname==='floodmitigators.com'||location.hostname==='www.floodmitigators.com';
@@ -26,8 +30,8 @@ export function trackLeadReceipt(receipt:{accepted?:boolean;leadId?:string;testM
  const slug=service.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,80);
  w().dataLayer!.push({event:'fm_lead_submit',service:slug,lead_id:receipt.leadId});
  w().gtag!('event','generate_lead',{service:slug});
- const conversion=location.pathname.replace(/\/$/,'')==='/yard-drainage'?YARD_DRAINAGE_LEAD:LEAD;
- w().gtag!('event','conversion',{send_to:conversion,transaction_id:receipt.leadId});
+ const conversion=LEAD_BY_PATH[location.pathname.replace(/\/$/,'')]??{send_to:LEAD};
+ w().gtag!('event','conversion',{...conversion,transaction_id:receipt.leadId});
  w().fbq('trackSingle',PIXEL,'Lead',{content_name:slug},{eventID:receipt.leadId});
  try{sessionStorage.setItem('fm-conversion:'+receipt.leadId,'1');}catch{}
 }
